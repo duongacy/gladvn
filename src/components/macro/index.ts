@@ -21,6 +21,7 @@ export * from "./radio-group-preset";
 export * from "./select-preset";
 export * from "./slider-preset";
 export * from "./switch-preset";
+export * from "./table-preset";
 export * from "./tabs-preset";
 export * from "./textarea-preset";
 

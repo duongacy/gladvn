@@ -22,36 +22,27 @@ import {
 import { type Size } from "../../lib/types";
 import { cn } from "../../lib/utils";
 
-// ---------------------------------------------------------------------------
-// Types
-// ---------------------------------------------------------------------------
-
-export interface CommandPresetItem {
-  /** Unique identifier — also used as the value passed to onSelect */
+export type CommandPresetItem = {
   value: string;
   label: string;
   icon?: React.ReactNode;
   shortcut?: string;
   disabled?: boolean;
-}
+};
 
-export interface CommandPresetGroup {
+export type CommandPresetGroup = {
   heading?: string;
   items: CommandPresetItem[];
-}
+};
 
-export interface CommandPresetProps {
+export type CommandPresetProps = {
   groups: CommandPresetGroup[];
   placeholder?: string;
   emptyText?: string;
   size?: Size;
   className?: string;
   onSelect?: (value: string) => void;
-}
-
-// ---------------------------------------------------------------------------
-// CommandPreset (data-driven Macro)
-// ---------------------------------------------------------------------------
+};
 
 function CommandPreset({
   groups,
@@ -65,7 +56,7 @@ function CommandPreset({
     <Command
       size={size}
       className={cn(
-        "border border-border rounded-xl shadow-sm overflow-hidden bg-background",
+        "overflow-hidden rounded-xl border border-neutral-200 bg-white dark:border-neutral-800 dark:bg-neutral-900",
         className,
       )}
     >
@@ -98,10 +89,6 @@ function CommandPreset({
   );
 }
 CommandPreset.displayName = "CommandPreset";
-
-// ---------------------------------------------------------------------------
-// CommandDialog (Macro — wraps Dialog + Command for Cmd+K palette UX)
-// ---------------------------------------------------------------------------
 
 type CommandDialogProps = Omit<
   React.ComponentProps<typeof Dialog>,

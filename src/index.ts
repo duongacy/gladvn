@@ -66,3 +66,7 @@ export {
   PasswordInputPreset,
   type PasswordInputPresetProps,
 } from "./components/macro/password-input-preset";
+export {
+  TablePreset,
+  type TablePresetProps,
+} from "./components/macro/table-preset";

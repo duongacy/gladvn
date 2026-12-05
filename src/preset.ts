@@ -21,6 +21,7 @@ export * from "./components/macro/radio-group-preset";
 export * from "./components/macro/select-preset";
 export * from "./components/macro/slider-preset";
 export * from "./components/macro/switch-preset";
+export * from "./components/macro/table-preset";
 export * from "./components/macro/tabs-preset";
 export * from "./components/macro/textarea-preset";
 

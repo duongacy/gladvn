@@ -178,8 +178,8 @@ Whenever the user requests to pair program on a specific component, you MUST pro
 
 ## 26. Feature Freeze: CLI and Core CSS Files
 
-- **Strict Lock**: The file `bin/cli.js` and any CSS files under `src/styles/` (like `gladvn.css`) are considered completely stable, production-ready, and feature-frozen.
-- **Prohibition**: You MUST NOT modify, edit, or refactor these files under any circumstance. If a user request seems to imply changing them, politely decline and cite this rule, unless the user explicitly forces a bypass (e.g. "bypass freeze").
+- **CLI Lock**: The file `bin/cli.js` remains stable, production-ready, and feature-frozen.
+- **v2 Refactor Unlock (`src/styles/*`)**: Per the confirmed Design System v2 Scale-First Refactor Plan (`_bmad-output/plans/design-system-v2-scale-first-refactor.md`), `src/styles/tokens.css` and `src/styles/gladvn.css` are explicitly unlocked for the v2 Scale-First token migration. All edits must follow the Scale-First 8×11 OKLCH token architecture with zero `.light`/`.dark` implicit overrides and zero global `@layer base` border-color resets.
 
 ## 27. Component Selection Hierarchy in Blocks
 
@@ -188,10 +188,14 @@ When creating or modifying components within the `src/blocks` directory (e.g., p
 2. **Micro Second**: If a Macro component does not exist for the specific use case or cannot be reasonably adapted, then construct the UI using Micro primitives (e.g., `Input`, `Label`, `Button`).
 3. **Manual HTML/Tailwind Last**: Only as a last resort, if neither Macro nor Micro components are available or suitable, should you manually create elements using raw HTML tags and Tailwind classes (e.g., `<input className="...">`).
 
-## 28. Strict Read-Only Policy & Review Process
+## 28. Directory Edit Scope & Review Process
 
-- **Read-Only Directories**: While working, you are strictly limited to READ-ONLY access for the `src/components/` and `src/blocks/` directories. You absolutely MUST NOT modify any files within these directories.
-- **Auto-Review Process**: Before reporting back to the user at the end of a task batch, you MUST automatically scan your work 3 times and review what you just did to ensure no rules were violated during that batch.
+- **v2 Refactor Unlock (`src/components/` & `src/blocks/`)**: Per the confirmed Design System v2 Scale-First Refactor Plan (`_bmad-output/plans/design-system-v2-scale-first-refactor.md`), `src/components/` and `src/blocks/` are explicitly unlocked for the full v2 Scale-First + explicit `dark:` + border audit refactor.
+- **Scale-First & Explicit Border Color Laws**:
+  - Replace all legacy semantic tokens (`bg-background`, `bg-card`, `bg-popover`, `bg-muted`, `bg-accent`, `text-foreground`, `text-muted-foreground`, `border-border`, `border-input`, `ring-ring`, `sidebar-*`, `chart-*`) with explicit 8×11 scale utilities (`neutral-*`, `secondary-*`, `primary-*`, `destructive-*`, `warning-*`, `success-*`, `info-*`, `tertiary-*`).
+  - Every element using any `border*`, `divide*`, `ring*`, or `outline*` utility MUST explicitly declare BOTH Light and `dark:` color classes (or `border-transparent` when intentionally hidden). Never rely on global `@layer base` border-color resets or browser `currentColor`.
+  - Never hardcode root `w-full` on `micro`/`macro` primitives, never use `ring-offset-*`, never place static `shadow-*` on flat surfaces, and never shift `font-weight` on hover/active.
+- **Auto-Review Process**: Before committing a completed batch, automatically scan modified files for static compliance (`0` legacy tokens, `0` uncolored borders/divides/rings, `0` ternaries in `className`/`cn()`, `0` root `w-full`, `0` 3-layer boundary violations) and run `typecheck` + targeted tests.
 
 ## 29. Showcase Preview Gap & Truthfulness
 

@@ -1,5 +1,6 @@
 import { defineConfig } from "vite";
-import react from "@vitejs/plugin-react";
+import react, { reactCompilerPreset } from "@vitejs/plugin-react";
+import babel from "@rolldown/plugin-babel";
 import tailwindcss from "@tailwindcss/vite";
 import dts from "vite-plugin-dts";
 import { resolve } from "path";
@@ -22,6 +23,9 @@ export default defineConfig(({ command }) => ({
   },
   plugins: [
     react(),
+    babel({
+      presets: [reactCompilerPreset()],
+    }),
     // Tailwind only needed for dev mode (playground)
     tailwindcss(),
     // DTS only needed for build

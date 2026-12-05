@@ -73,7 +73,8 @@ const ConfirmContent = React.forwardRef<
         data-slot="confirm-content"
         data-size={size}
         className={cn(
-          "group/confirm-content fixed top-1/2 left-1/2 z-50 flex max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-[calc(100%-2rem)] min-w-0 -translate-x-1/2 -translate-y-1/2 flex-col gap-4 overflow-y-auto rounded-xl bg-white p-4 text-neutral-900 shadow-xl ring-1 ring-neutral-200 duration-100 outline-none *:min-w-0 dark:bg-neutral-900 dark:text-neutral-100 dark:ring-neutral-700/80",
+          "group/confirm-content fixed top-1/2 left-1/2 z-50 flex max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] min-w-0 -translate-x-1/2 -translate-y-1/2 flex-col gap-4 overflow-y-auto rounded-xl bg-white p-4 text-neutral-900 shadow-xl ring-1 ring-neutral-200 duration-100 outline-none *:min-w-0 dark:bg-neutral-900 dark:text-neutral-100 dark:ring-neutral-700/80",
+          "[:where(&)]:max-w-[calc(100%-2rem)]",
           "[:where(&[data-size=sm])]:sm:max-w-xs",
           "[:where(&[data-size=md])]:sm:max-w-sm",
           "[:where(&[data-size=lg])]:sm:max-w-md",

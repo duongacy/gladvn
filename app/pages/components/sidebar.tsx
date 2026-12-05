@@ -79,7 +79,7 @@ return (
                 </div>
               </div>
 
-              <div className="p-2 border-t border-sidebar-border mt-auto">
+              <div className="p-2 border-t border-neutral-200 dark:border-neutral-800 mt-auto">
                 <SidebarLabel icon={<SettingsIcon />} text="Settings" />
               </div>
             </Sidebar>

@@ -223,7 +223,7 @@ const InputGroupInput = React.forwardRef<
       ref={ref}
       data-slot="input-group-control"
       className={cn(
-        "min-w-0 flex-1 bg-transparent text-neutral-900 outline-none placeholder:text-neutral-400 disabled:cursor-not-allowed dark:text-neutral-100 dark:placeholder:text-neutral-500",
+        "min-w-0 flex-1 bg-transparent text-neutral-900 outline-none placeholder:text-neutral-500 disabled:cursor-not-allowed dark:text-neutral-100 dark:placeholder:text-neutral-400",
         "[:where([data-slot=input-group][data-size=sm]_&)]:px-2",
         "[:where([data-slot=input-group][data-size=sm]_&)]:py-0.5",
         "[:where([data-slot=input-group][data-size=sm]_&)]:text-xs",
@@ -251,7 +251,7 @@ const InputGroupTextarea = React.forwardRef<
       ref={ref}
       data-slot="input-group-control"
       className={cn(
-        "min-w-0 flex-1 resize-none bg-transparent py-2 text-neutral-900 outline-none placeholder:text-neutral-400 disabled:cursor-not-allowed dark:text-neutral-100 dark:placeholder:text-neutral-500",
+        "min-w-0 flex-1 resize-none bg-transparent py-2 text-neutral-900 outline-none placeholder:text-neutral-500 disabled:cursor-not-allowed dark:text-neutral-100 dark:placeholder:text-neutral-400",
         "[:where([data-slot=input-group][data-size=sm]_&)]:px-2",
         "[:where([data-slot=input-group][data-size=sm]_&)]:text-xs",
         "[:where([data-slot=input-group][data-size=md]_&)]:px-2.5",

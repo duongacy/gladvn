@@ -59,7 +59,6 @@ const CommandInput = React.forwardRef<
     <div
       data-slot="command-input-wrapper"
       className={cn(
-        "p-2",
         "[:where([data-slot=command][data-size=sm]_&)]:p-1",
         "[:where([data-slot=command][data-size=md]_&)]:p-2",
         "[:where([data-slot=command][data-size=lg]_&)]:p-3",
@@ -67,7 +66,7 @@ const CommandInput = React.forwardRef<
     >
       <InputGroup
         className={cn(
-          "h-10 rounded-lg border-neutral-200 bg-neutral-50 dark:border-neutral-800 dark:bg-neutral-800/50",
+          "rounded-lg border-neutral-200 bg-neutral-50 dark:border-neutral-800 dark:bg-neutral-800/50",
           "[:where([data-slot=command][data-size=sm]_&)]:h-8",
           "[:where([data-slot=command][data-size=md]_&)]:h-10",
           "[:where([data-slot=command][data-size=lg]_&)]:h-11",
@@ -76,14 +75,18 @@ const CommandInput = React.forwardRef<
         <InputGroupAddon
           align="start"
           className={cn(
-            "shrink-0 pr-2",
+            "shrink-0",
+            "[:where([data-slot=command][data-size=sm]_&)]:pr-2",
+            "[:where([data-slot=command][data-size=md]_&)]:pr-2",
             "[:where([data-slot=command][data-size=lg]_&)]:pr-3",
           )}
         >
           <SearchIcon
             aria-hidden="true"
             className={cn(
-              "size-4 text-neutral-400 dark:text-neutral-500",
+              "text-neutral-500 dark:text-neutral-400",
+              "[:where([data-slot=command][data-size=sm]_&)]:size-4",
+              "[:where([data-slot=command][data-size=md]_&)]:size-4",
               "[:where([data-slot=command][data-size=lg]_&)]:size-5",
             )}
           />
@@ -92,7 +95,9 @@ const CommandInput = React.forwardRef<
           ref={ref}
           data-slot="input-group-control"
           className={cn(
-            "min-w-0 flex-1 bg-transparent text-sm text-neutral-900 outline-hidden placeholder:text-neutral-400 disabled:cursor-not-allowed disabled:opacity-50 dark:text-neutral-100 dark:placeholder:text-neutral-500",
+            "min-w-0 flex-1 bg-transparent text-neutral-900 outline-hidden placeholder:text-neutral-500 disabled:cursor-not-allowed disabled:opacity-50 dark:text-neutral-100 dark:placeholder:text-neutral-400",
+            "[:where([data-slot=command][data-size=sm]_&)]:text-sm",
+            "[:where([data-slot=command][data-size=md]_&)]:text-sm",
             "[:where([data-slot=command][data-size=lg]_&)]:text-base",
             className,
           )}
@@ -130,7 +135,7 @@ const CommandEmpty = React.forwardRef<
       ref={ref}
       data-slot="command-empty"
       className={cn(
-        "py-6 text-center text-sm text-neutral-500 dark:text-neutral-400",
+        "text-center text-neutral-500 dark:text-neutral-400",
         "[:where([data-slot=command][data-size=sm]_&)]:py-4 [:where([data-slot=command][data-size=sm]_&)]:text-xs",
         "[:where([data-slot=command][data-size=md]_&)]:py-6 [:where([data-slot=command][data-size=md]_&)]:text-sm",
         "[:where([data-slot=command][data-size=lg]_&)]:py-8 [:where([data-slot=command][data-size=lg]_&)]:text-base",
@@ -152,11 +157,12 @@ const CommandGroup = React.forwardRef<
       ref={ref}
       data-slot="command-group"
       className={cn(
-        "overflow-hidden p-2 text-neutral-900 dark:text-neutral-100",
-        "[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-neutral-500 dark:[&_[cmdk-group-heading]]:text-neutral-400",
-        "[&_[cmdk-group-items]]:flex [&_[cmdk-group-items]]:flex-col [&_[cmdk-group-items]]:gap-1",
-        "[:where([data-slot=command][data-size=sm]_&)]:p-1 [:where([data-slot=command][data-size=sm]_&_[cmdk-group-items])]:gap-0.5",
-        "[:where([data-slot=command][data-size=lg]_&)]:p-3 [:where([data-slot=command][data-size=lg]_&_[cmdk-group-heading])]:py-2 [:where([data-slot=command][data-size=lg]_&_[cmdk-group-heading])]:text-sm",
+        "overflow-hidden text-neutral-900 dark:text-neutral-100",
+        "[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-neutral-500 dark:[&_[cmdk-group-heading]]:text-neutral-400",
+        "[&_[cmdk-group-items]]:flex [&_[cmdk-group-items]]:flex-col",
+        "[:where([data-slot=command][data-size=sm]_&)]:p-1 [:where([data-slot=command][data-size=sm]_&_[cmdk-group-heading])]:py-1.5 [:where([data-slot=command][data-size=sm]_&_[cmdk-group-heading])]:text-xs [:where([data-slot=command][data-size=sm]_&_[cmdk-group-items])]:gap-0.5",
+        "[:where([data-slot=command][data-size=md]_&)]:p-2 [:where([data-slot=command][data-size=md]_&_[cmdk-group-heading])]:py-1.5 [:where([data-slot=command][data-size=md]_&_[cmdk-group-heading])]:text-xs [:where([data-slot=command][data-size=md]_&_[cmdk-group-items])]:gap-1",
+        "[:where([data-slot=command][data-size=lg]_&)]:p-3 [:where([data-slot=command][data-size=lg]_&_[cmdk-group-heading])]:py-2 [:where([data-slot=command][data-size=lg]_&_[cmdk-group-heading])]:text-sm [:where([data-slot=command][data-size=lg]_&_[cmdk-group-items])]:gap-1",
         className,
       )}
       {...props}
@@ -188,13 +194,14 @@ const CommandItem = React.forwardRef<
       ref={ref}
       data-slot="command-item"
       className={cn(
-        "group/command-item relative flex cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-sm text-neutral-700 transition-colors outline-hidden select-none dark:text-neutral-200",
+        "group/command-item relative flex cursor-default items-center rounded-sm text-neutral-700 transition-colors outline-hidden select-none dark:text-neutral-200",
         "aria-disabled:pointer-events-none aria-disabled:opacity-50",
         "hover:bg-neutral-100 hover:text-neutral-900 dark:hover:bg-neutral-800 dark:hover:text-neutral-100",
         "aria-selected:bg-neutral-100 aria-selected:text-neutral-900 dark:aria-selected:bg-neutral-800 dark:aria-selected:text-neutral-100",
-        "[:where(&>svg)]:pointer-events-none [:where(&>svg)]:size-4 [:where(&>svg)]:shrink-0 [:where(&>svg)]:opacity-70",
+        "[:where(&>svg)]:pointer-events-none [:where(&>svg)]:shrink-0 [:where(&>svg)]:opacity-70",
         "aria-selected:[:where(&>svg)]:opacity-100 hover:[:where(&>svg)]:opacity-100",
         "[:where([data-slot=command][data-size=sm]_&)]:gap-1.5 [:where([data-slot=command][data-size=sm]_&)]:px-2 [:where([data-slot=command][data-size=sm]_&)]:py-1 [:where([data-slot=command][data-size=sm]_&)]:text-xs [:where([data-slot=command][data-size=sm]_&>svg)]:size-3.5",
+        "[:where([data-slot=command][data-size=md]_&)]:gap-2 [:where([data-slot=command][data-size=md]_&)]:px-2 [:where([data-slot=command][data-size=md]_&)]:py-1.5 [:where([data-slot=command][data-size=md]_&)]:text-sm [:where([data-slot=command][data-size=md]_&>svg)]:size-4",
         "[:where([data-slot=command][data-size=lg]_&)]:gap-3 [:where([data-slot=command][data-size=lg]_&)]:rounded-md [:where([data-slot=command][data-size=lg]_&)]:px-3 [:where([data-slot=command][data-size=lg]_&)]:py-2.5 [:where([data-slot=command][data-size=lg]_&)]:text-base [:where([data-slot=command][data-size=lg]_&>svg)]:size-5",
         className,
       )}

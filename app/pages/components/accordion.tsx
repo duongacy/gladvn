@@ -48,7 +48,7 @@ function useAccordionExamples() {
         "Only one item can be open at a time."
       ),
       macroCode: `<AccordionPreset
-  className="divide-y divide-border"
+  className="divide-y divide-neutral-200 dark:divide-neutral-800"
   defaultValue={["faq-1"]}
   items={[
     {
@@ -70,13 +70,13 @@ function useAccordionExamples() {
 />`,
       macroPreview: (
         <AccordionPreset
-          className="divide-y divide-border"
+          className="divide-y divide-neutral-200 dark:divide-neutral-800"
           defaultValue={["faq-1"]}
           items={FAQ_ITEMS}
         />
       ),
       microCode: `<Accordion
-  className="divide-y divide-border"
+  className="divide-y divide-neutral-200 dark:divide-neutral-800"
   defaultValue={["faq-1"]}
 >
   <AccordionItem value="faq-1">
@@ -100,7 +100,7 @@ function useAccordionExamples() {
 </Accordion>`,
       microPreview: (
         <Accordion
-          className="divide-y divide-border"
+          className="divide-y divide-neutral-200 dark:divide-neutral-800"
           defaultValue={["faq-1"]}
         >
           {FAQ_ITEMS.map((item) => (
@@ -120,7 +120,7 @@ function useAccordionExamples() {
         "Multiple items can be open simultaneously."
       ),
       macroCode: `<AccordionPreset
-  className="divide-y divide-border"
+  className="divide-y divide-neutral-200 dark:divide-neutral-800"
   multiple
   defaultValue={["faq-1", "faq-2"]}
   items={[
@@ -143,14 +143,14 @@ function useAccordionExamples() {
 />`,
       macroPreview: (
         <AccordionPreset
-          className="divide-y divide-border"
+          className="divide-y divide-neutral-200 dark:divide-neutral-800"
           multiple
           defaultValue={["faq-1", "faq-2"]}
           items={FAQ_ITEMS}
         />
       ),
       microCode: `<Accordion
-  className="divide-y divide-border"
+  className="divide-y divide-neutral-200 dark:divide-neutral-800"
   multiple
   defaultValue={["faq-1", "faq-2"]}
 >
@@ -175,7 +175,7 @@ function useAccordionExamples() {
 </Accordion>`,
       microPreview: (
         <Accordion
-          className="divide-y divide-border"
+          className="divide-y divide-neutral-200 dark:divide-neutral-800"
           multiple
           defaultValue={["faq-1", "faq-2"]}
         >
@@ -195,7 +195,7 @@ function useAccordionExamples() {
         "Một AccordionItem có background riêng để nổi bật.",
         "A specific AccordionItem with its own background to stand out."
       ),
-      microCode: `<Accordion className="divide-y divide-border">
+      microCode: `<Accordion className="divide-y divide-neutral-200 dark:divide-neutral-800">
   <AccordionItem value="featured" className="rounded-lg bg-primary-50/70 dark:bg-primary-950/40 px-2">
     <AccordionTrigger>Featured Plan</AccordionTrigger>
     <AccordionContent>
@@ -216,7 +216,7 @@ function useAccordionExamples() {
   </AccordionItem>
 </Accordion>`,
       microPreview: (
-        <Accordion className="divide-y divide-border">
+        <Accordion className="divide-y divide-neutral-200 dark:divide-neutral-800">
           <AccordionItem value="featured" className="rounded-lg bg-primary-50/70 dark:bg-primary-950/40 px-2">
             <AccordionTrigger>Featured Plan</AccordionTrigger>
             <AccordionContent>
@@ -245,11 +245,11 @@ function useAccordionExamples() {
         "AccordionContent không có padding để chứa danh sách tràn viền.",
         "AccordionContent with no padding for a full-bleed list."
       ),
-      microCode: `<Accordion className="divide-y divide-border" defaultValue={["activity"]}>
+      microCode: `<Accordion className="divide-y divide-neutral-200 dark:divide-neutral-800" defaultValue={["activity"]}>
   <AccordionItem value="activity">
     <AccordionTrigger>Recent Activity</AccordionTrigger>
     <AccordionContent className="p-0">
-      <div className="divide-y divide-border">
+      <div className="divide-y divide-neutral-200 dark:divide-neutral-800">
         <div className="flex items-center justify-between px-6 py-3">
           <span className="text-sm">New signup</span>
           <span className="text-xs text-neutral-500 dark:text-neutral-400">2 min ago</span>
@@ -267,11 +267,11 @@ function useAccordionExamples() {
   </AccordionItem>
 </Accordion>`,
       microPreview: (
-        <Accordion className="divide-y divide-border" defaultValue={["activity"]}>
+        <Accordion className="divide-y divide-neutral-200 dark:divide-neutral-800" defaultValue={["activity"]}>
           <AccordionItem value="activity">
             <AccordionTrigger>Recent Activity</AccordionTrigger>
             <AccordionContent className="p-0">
-              <div className="divide-y divide-border">
+              <div className="divide-y divide-neutral-200 dark:divide-neutral-800">
                 <div className="flex items-center justify-between px-6 py-3">
                   <span className="text-sm">New signup</span>
                   <span className="text-xs text-neutral-500 dark:text-neutral-400">2 min ago</span>

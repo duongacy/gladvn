@@ -194,6 +194,41 @@ describe("Navigation and Picker Macro Presets", () => {
     expect(handleValueChange).toHaveBeenCalled();
   });
 
+  it("DatePicker inside a form does not accidentally submit on trigger, cancel, or apply", async () => {
+    const user = userEvent.setup();
+    const handleSubmit = vi.fn((e: React.FormEvent) => e.preventDefault());
+    const handleValueChange = vi.fn();
+
+    render(
+      <form onSubmit={handleSubmit}>
+        <DatePicker
+          data-testid="form-date-picker"
+          label="Scheduled Date"
+          labels={{ cancel: "Dismiss", confirm: "Save Date" }}
+          onValueChange={handleValueChange}
+        />
+      </form>,
+    );
+
+    const trigger = screen.getByTestId("form-date-picker");
+    expect(trigger).toHaveAttribute("type", "button");
+
+    await user.click(trigger);
+    await waitFor(() => {
+      expect(screen.getByRole("button", { name: "Dismiss" })).toBeInTheDocument();
+    });
+    await user.click(screen.getByRole("button", { name: "Dismiss" }));
+    expect(handleSubmit).not.toHaveBeenCalled();
+
+    await user.click(trigger);
+    await waitFor(() => {
+      expect(screen.getByRole("button", { name: "Save Date" })).toBeInTheDocument();
+    });
+    await user.click(screen.getByRole("button", { name: "Save Date" }));
+    expect(handleSubmit).not.toHaveBeenCalled();
+    expect(handleValueChange).toHaveBeenCalledTimes(1);
+  });
+
   it("InputOTPPreset renders grouped slots and field metadata", () => {
     const { container } = render(
       <InputOTPPreset

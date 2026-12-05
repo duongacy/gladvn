@@ -39,10 +39,10 @@ function useChartExamples() {
 const chartConfig = {
   desktop: {
     label: "Desktop",
-    color: "hsl(var(--chart-1))" },
+    color: "var(--primary-600)" },
   mobile: {
     label: "Mobile",
-    color: "hsl(var(--chart-2))" } } satisfies ChartConfig
+    color: "var(--info-400)" } } satisfies ChartConfig
 
 <ChartContainer
   config={chartConfig}
@@ -68,11 +68,11 @@ const chartConfig = {
             config={{
               desktop: {
                 label: "Desktop",
-                color: "hsl(var(--chart-1))",
+                color: "var(--primary-600)",
               },
               mobile: {
                 label: "Mobile",
-                color: "hsl(var(--chart-2))",
+                color: "var(--info-400)",
               },
             }}
             className="min-h-50 w-full max-w-lg"

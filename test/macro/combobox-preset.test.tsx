@@ -85,13 +85,14 @@ describe("ComboboxPreset", () => {
     ).toBeInTheDocument();
   });
 
-  it("provides accessible aria-labels without visible label and avoids leaking raw async UUIDs", () => {
-    render(
+  it("provides accessible aria-labels without visible label, avoids leaking raw async UUIDs, and resolves label once options load", async () => {
+    const uuid = "550e8400-e29b-41d4-a716-446655440000";
+    const { rerender } = render(
       <ComboboxPreset
         data-testid="combo-async"
         placeholder="Choose user"
         loadingPlaceholder="Loading user..."
-        value="550e8400-e29b-41d4-a716-446655440000"
+        value={uuid}
         options={[]}
       />,
     );
@@ -103,5 +104,132 @@ describe("ComboboxPreset", () => {
     expect(
       screen.getByRole("button", { name: "Toggle options" }),
     ).toBeInTheDocument();
+
+    rerender(
+      <ComboboxPreset
+        data-testid="combo-async"
+        placeholder="Choose user"
+        loadingPlaceholder="Loading user..."
+        value={uuid}
+        options={[{ value: uuid, label: "Alice Nguyen" }]}
+      />,
+    );
+
+    await waitFor(() => {
+      expect(input.value).toBe("Alice Nguyen");
+    });
+    expect(input).toHaveAttribute("placeholder", "Choose user");
+  });
+
+  it("filters options client-side when uncontrolled and shows emptyText when no match", async () => {
+    const user = userEvent.setup();
+
+    render(
+      <ComboboxPreset
+        label="City"
+        emptyText="No matching city."
+        options={SAMPLE_OPTIONS}
+      />,
+    );
+
+    const input = screen.getByLabelText("City");
+    await user.click(input);
+    await user.type(input, "tok");
+
+    await waitFor(() => {
+      expect(screen.getByRole("option", { name: "Tokyo" })).toBeInTheDocument();
+      expect(
+        screen.queryByRole("option", { name: "Hanoi" }),
+      ).not.toBeInTheDocument();
+    });
+
+    await user.clear(input);
+    await user.type(input, "zzzz");
+
+    await waitFor(() => {
+      expect(screen.getByText("No matching city.")).toBeInTheDocument();
+    });
+  });
+
+  it("disables client-side filtering by default when onInputValueChange/inputValue is provided for async search", async () => {
+    const user = userEvent.setup();
+    const handleInputChange = vi.fn();
+
+    render(
+      <ComboboxPreset
+        label="Product"
+        options={[{ value: "prod-1", label: "Cordless Drill" }]}
+        inputValue="SKU-999"
+        onInputValueChange={handleInputChange}
+      />,
+    );
+
+    const input = screen.getByLabelText("Product");
+    await user.click(input);
+
+    await waitFor(() => {
+      expect(
+        screen.getByRole("option", { name: "Cordless Drill" }),
+      ).toBeInTheDocument();
+    });
+  });
+
+  it("respects an explicit custom filter function even with controlled inputValue", async () => {
+    const user = userEvent.setup();
+
+    render(
+      <ComboboxPreset
+        label="City"
+        options={SAMPLE_OPTIONS}
+        inputValue="hanoi"
+        onInputValueChange={vi.fn()}
+        filter={(option, query) => option.value === query}
+      />,
+    );
+
+    const input = screen.getByLabelText("City");
+    await user.click(input);
+
+    await waitFor(() => {
+      expect(screen.getByRole("option", { name: "Hanoi" })).toBeInTheDocument();
+      expect(
+        screen.queryByRole("option", { name: "Tokyo" }),
+      ).not.toBeInTheDocument();
+    });
+  });
+
+  it("shows all options when reopening after selection in uncontrolled single mode and respects explicit filter={null}", async () => {
+    const user = userEvent.setup();
+
+    render(
+      <div>
+        <ComboboxPreset label="SelectedCity" options={SAMPLE_OPTIONS} />
+        <ComboboxPreset
+          label="UnfilteredCity"
+          options={SAMPLE_OPTIONS}
+          filter={null}
+        />
+      </div>,
+    );
+
+    const selectedInput = screen.getByLabelText("SelectedCity");
+    await user.click(selectedInput);
+    await user.click(await screen.findByRole("option", { name: "Tokyo" }));
+    await user.click(selectedInput);
+
+    await waitFor(() => {
+      expect(screen.getByRole("option", { name: "Hanoi" })).toBeInTheDocument();
+      expect(screen.getByRole("option", { name: "Tokyo" })).toBeInTheDocument();
+      expect(screen.getByRole("option", { name: "Seoul" })).toBeInTheDocument();
+    });
+
+    const unfilteredInput = screen.getByLabelText("UnfilteredCity");
+    await user.click(unfilteredInput);
+    await user.type(unfilteredInput, "zzz");
+
+    await waitFor(() => {
+      expect(screen.getByRole("option", { name: "Hanoi" })).toBeInTheDocument();
+      expect(screen.getByRole("option", { name: "Tokyo" })).toBeInTheDocument();
+    });
   });
 });

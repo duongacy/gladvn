@@ -113,10 +113,9 @@ const CardContent = React.forwardRef<
       ref={ref}
       data-slot="card-content"
       className={cn(
-        "[:where([data-slot=card][data-size=sm]_&)]:p-4",
-        "[:where([data-slot=card][data-size=md]_&)]:p-6",
-        "[:where([data-slot=card][data-size=lg]_&)]:p-8",
-        "[:where([data-slot=card-header]+&)]:pt-0",
+        "[:where([data-slot=card][data-size=sm]_&)]:px-4 [:where([data-slot=card][data-size=sm]_&)]:pb-4 [:where([data-slot=card][data-size=sm]_&:not([data-slot=card-header]+*))]:pt-4",
+        "[:where([data-slot=card][data-size=md]_&)]:px-6 [:where([data-slot=card][data-size=md]_&)]:pb-6 [:where([data-slot=card][data-size=md]_&:not([data-slot=card-header]+*))]:pt-6",
+        "[:where([data-slot=card][data-size=lg]_&)]:px-8 [:where([data-slot=card][data-size=lg]_&)]:pb-8 [:where([data-slot=card][data-size=lg]_&:not([data-slot=card-header]+*))]:pt-8",
         className,
       )}
       {...props}
@@ -136,11 +135,9 @@ const CardFooter = React.forwardRef<
       data-slot="card-footer"
       className={cn(
         "flex items-center gap-2",
-        "[:where([data-slot=card][data-size=sm]_&)]:p-4",
-        "[:where([data-slot=card][data-size=md]_&)]:p-6",
-        "[:where([data-slot=card][data-size=lg]_&)]:p-8",
-        "[:where([data-slot=card-header]+&)]:pt-0",
-        "[:where([data-slot=card-content]+&)]:pt-0",
+        "[:where([data-slot=card][data-size=sm]_&)]:px-4 [:where([data-slot=card][data-size=sm]_&)]:pb-4 [:where([data-slot=card][data-size=sm]_&:not([data-slot=card-header]+*,[data-slot=card-content]+*))]:pt-4",
+        "[:where([data-slot=card][data-size=md]_&)]:px-6 [:where([data-slot=card][data-size=md]_&)]:pb-6 [:where([data-slot=card][data-size=md]_&:not([data-slot=card-header]+*,[data-slot=card-content]+*))]:pt-6",
+        "[:where([data-slot=card][data-size=lg]_&)]:px-8 [:where([data-slot=card][data-size=lg]_&)]:pb-8 [:where([data-slot=card][data-size=lg]_&:not([data-slot=card-header]+*,[data-slot=card-content]+*))]:pt-8",
         className,
       )}
       {...props}

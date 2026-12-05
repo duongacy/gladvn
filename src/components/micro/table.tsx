@@ -44,7 +44,7 @@ const TableHeader = React.forwardRef<
     <thead
       ref={ref}
       data-slot="table-header"
-      className={cn("bg-neutral-100 dark:bg-neutral-800/80", className)}
+      className={cn("bg-neutral-100 dark:bg-neutral-800", className)}
       {...props}
     />
   );
@@ -97,10 +97,10 @@ const TableRow = React.forwardRef<
       data-slot="table-row"
       className={cn(
         "transition-colors",
-        "in-[tbody]:hover:bg-neutral-50/90 dark:in-[tbody]:hover:bg-neutral-800/50",
-        "in-[tbody]:has-aria-expanded:bg-neutral-50 dark:in-[tbody]:has-aria-expanded:bg-neutral-800/60",
-        "in-[tbody]:data-[state=selected]:bg-primary-50/60 dark:in-[tbody]:data-[state=selected]:bg-primary-950/40",
-        "group-data-striped/table:in-[tbody]:odd:bg-white group-data-striped/table:in-[tbody]:even:bg-neutral-50/70 dark:group-data-striped/table:in-[tbody]:odd:bg-neutral-900 dark:group-data-striped/table:in-[tbody]:even:bg-neutral-800/40",
+        "[:where([data-striped]_tbody>&:nth-child(odd))]:bg-white [:where([data-striped]_tbody>&:nth-child(even))]:bg-neutral-50/70 dark:[:where([data-striped]_tbody>&:nth-child(odd))]:bg-neutral-900 dark:[:where([data-striped]_tbody>&:nth-child(even))]:bg-neutral-800/40",
+        "in-[tbody]:hover:bg-neutral-100/70 dark:in-[tbody]:hover:bg-neutral-800/70",
+        "in-[tbody]:has-aria-expanded:bg-neutral-100/70 dark:in-[tbody]:has-aria-expanded:bg-neutral-800/70",
+        "in-[tbody]:data-[state=selected]:bg-primary-50/70 dark:in-[tbody]:data-[state=selected]:bg-primary-950/50",
         className,
       )}
       {...props}
@@ -144,7 +144,7 @@ const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps>(
         ref={ref}
         data-slot="table-head"
         className={cn(
-          "h-10 border-b border-neutral-200 bg-neutral-100 px-3 text-left align-middle font-medium whitespace-nowrap text-neutral-700 has-[[role=checkbox]]:pr-0 dark:border-neutral-700 dark:bg-neutral-800/80 dark:text-neutral-200",
+          "h-10 border-b border-neutral-200 bg-neutral-100 px-3 text-left align-middle font-medium whitespace-nowrap text-neutral-700 has-[[role=checkbox]]:pr-0 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-200",
           "data-[column=actions]:w-px data-[column=actions]:border-l data-[column=actions]:border-l-neutral-200 data-[column=actions]:text-right data-[column=actions]:whitespace-nowrap dark:data-[column=actions]:border-l-neutral-700",
           className,
         )}

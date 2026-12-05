@@ -160,39 +160,39 @@ export default function SeparatorShowcase() {
             )}
           </DocsP>
 
-          <div className="mt-6 rounded-lg border border-amber-500/20 bg-amber-500/10 p-4">
-            <h4 className="mb-2 text-sm font-semibold text-amber-900 dark:text-amber-400">
+          <div className="mt-6 rounded-lg border border-warning-200 bg-warning-50 p-4 dark:border-warning-800/70 dark:bg-warning-950/50">
+            <h4 className="mb-2 text-sm font-semibold text-warning-800 dark:text-warning-200">
               {t(
                 "⚠️ Lưu ý quan trọng về Layout",
                 "⚠️ Important Note on Layout (Auto Layout/Flexbox)",
               )}
             </h4>
-            <p className="mb-3 text-sm text-amber-900/90 dark:text-amber-200/90">
+            <p className="mb-3 text-sm text-warning-700 dark:text-warning-300">
               {t(
                 'Separator rất "nhạy cảm" với cấu trúc flex bên ngoài. Nếu bạn thấy đường kẻ "biến mất" (kích thước bị bóp về 0px), hãy chú ý:',
                 'Separator is highly "sensitive" to the outer flex structure. If you see the line "disappear" (size squeezed to 0px), please note:',
               )}
             </p>
-            <DocsUl className="mb-0 text-sm text-amber-900/90 dark:text-amber-200/90">
+            <DocsUl className="mb-0 text-sm text-warning-700 dark:text-warning-300">
               <DocsLi>
                 {t(
                   <>
                     <strong>Kẻ ngang:</strong> Component này mặc định chỉ cấp
                     `h-px`. Vì là thẻ block nên nó tự giãn full ngang, tuy nhiên
                     nếu ném vào{" "}
-                    <DocsCode className="bg-transparent border-amber-500/30">
+                    <DocsCode className="bg-transparent border-warning-300 dark:border-warning-700">
                       flex-row
                     </DocsCode>{" "}
                     tự do mà không set flex basis, width sẽ bị ép thành{" "}
-                    <DocsCode className="bg-transparent border-amber-500/30">
+                    <DocsCode className="bg-transparent border-warning-300 dark:border-warning-700">
                       0px
                     </DocsCode>
                     . Hãy bổ sung{" "}
-                    <DocsCode className="bg-transparent border-amber-500/30">
+                    <DocsCode className="bg-transparent border-warning-300 dark:border-warning-700">
                       w-full
                     </DocsCode>{" "}
                     hoặc{" "}
-                    <DocsCode className="bg-transparent border-amber-500/30">
+                    <DocsCode className="bg-transparent border-warning-300 dark:border-warning-700">
                       flex-1
                     </DocsCode>{" "}
                     nếu cần thiết.
@@ -201,19 +201,19 @@ export default function SeparatorShowcase() {
                     <strong>Horizontal:</strong> This component by default only
                     provides `h-px`. Since it's a block tag, it stretches full
                     width automatically, but if thrown into a free{" "}
-                    <DocsCode className="bg-transparent border-amber-500/30">
+                    <DocsCode className="bg-transparent border-warning-300 dark:border-warning-700">
                       flex-row
                     </DocsCode>{" "}
                     without setting a flex basis, its width will be squeezed to{" "}
-                    <DocsCode className="bg-transparent border-amber-500/30">
+                    <DocsCode className="bg-transparent border-warning-300 dark:border-warning-700">
                       0px
                     </DocsCode>
                     . Please add{" "}
-                    <DocsCode className="bg-transparent border-amber-500/30">
+                    <DocsCode className="bg-transparent border-warning-300 dark:border-warning-700">
                       w-full
                     </DocsCode>{" "}
                     or{" "}
-                    <DocsCode className="bg-transparent border-amber-500/30">
+                    <DocsCode className="bg-transparent border-warning-300 dark:border-warning-700">
                       flex-1
                     </DocsCode>{" "}
                     if necessary.
@@ -227,19 +227,19 @@ export default function SeparatorShowcase() {
                     hoàn toàn <strong>KHÔNG</strong> tự nội suy chiều cao. Do
                     đó, bạn <strong>BẮT BUỘC</strong> phải truyền chiều cao rõ
                     ràng từ bên ngoài thông qua{" "}
-                    <DocsCode className="bg-transparent border-amber-500/30">
+                    <DocsCode className="bg-transparent border-warning-300 dark:border-warning-700">
                       className
                     </DocsCode>{" "}
                     (Ví dụ:{" "}
-                    <DocsCode className="bg-transparent border-amber-500/30">
+                    <DocsCode className="bg-transparent border-warning-300 dark:border-warning-700">
                       h-5
                     </DocsCode>
                     ,{" "}
-                    <DocsCode className="bg-transparent border-amber-500/30">
+                    <DocsCode className="bg-transparent border-warning-300 dark:border-warning-700">
                       h-full
                     </DocsCode>
                     , hoặc{" "}
-                    <DocsCode className="bg-transparent border-amber-500/30">
+                    <DocsCode className="bg-transparent border-warning-300 dark:border-warning-700">
                       self-stretch
                     </DocsCode>
                     ).
@@ -249,19 +249,19 @@ export default function SeparatorShowcase() {
                     `w-px`. It does NOT auto-interpolate height (no
                     self-stretch, no h-full). Therefore, you MUST explicitly
                     pass the height from the outside via{" "}
-                    <DocsCode className="bg-transparent border-amber-500/30">
+                    <DocsCode className="bg-transparent border-warning-300 dark:border-warning-700">
                       className
                     </DocsCode>{" "}
                     (e.g.,{" "}
-                    <DocsCode className="bg-transparent border-amber-500/30">
+                    <DocsCode className="bg-transparent border-warning-300 dark:border-warning-700">
                       h-5
                     </DocsCode>
                     ,{" "}
-                    <DocsCode className="bg-transparent border-amber-500/30">
+                    <DocsCode className="bg-transparent border-warning-300 dark:border-warning-700">
                       h-full
                     </DocsCode>
                     , or{" "}
-                    <DocsCode className="bg-transparent border-amber-500/30">
+                    <DocsCode className="bg-transparent border-warning-300 dark:border-warning-700">
                       self-stretch
                     </DocsCode>
                     ).

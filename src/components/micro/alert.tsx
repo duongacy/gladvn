@@ -19,7 +19,7 @@ function useAlertContext(componentName: string) {
 }
 
 const alertVariants = cva(
-  "group/alert relative rounded-lg border border-neutral-200 bg-white text-left text-neutral-900 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-100 [&:has(>[data-slot=alert-icon])]:grid [&:has(>[data-slot=alert-icon])]:grid-cols-[auto_1fr] [&:has(>[data-slot=alert-icon])]:items-start",
+  "@container/alert group/alert relative rounded-lg border border-neutral-200 bg-white text-left text-neutral-900 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-100 [&:has(>[data-slot=alert-icon])]:grid [&:has(>[data-slot=alert-icon])]:grid-cols-[auto_1fr] [&:has(>[data-slot=alert-icon])]:items-start",
   {
     variants: {
       color: {

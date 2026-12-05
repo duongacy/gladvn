@@ -230,7 +230,7 @@ const DatePicker = React.forwardRef<HTMLButtonElement, DatePickerProps>(
             disabled={disabled}
             aria-invalid={isInvalid || undefined}
             className={cn(triggerVariants({ size }), {
-              "text-neutral-400 dark:text-neutral-500": !hasValue,
+              "text-neutral-500 dark:text-neutral-400": !hasValue,
             })}
           >
             <CalendarIcon

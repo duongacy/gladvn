@@ -57,6 +57,7 @@ type ComboboxPresetBaseProps = {
   size?: Size;
   inputValue?: string;
   onInputValueChange?: (value: string) => void;
+  filter?: null | ((option: ComboboxOption, query: string) => boolean);
   onBlur?: React.FocusEventHandler<HTMLInputElement>;
   "data-testid"?: string;
   triggerAriaLabel?: string;
@@ -103,6 +104,7 @@ const ComboboxPreset = React.forwardRef<HTMLInputElement, ComboboxPresetProps>(
       multiple,
       inputValue,
       onInputValueChange,
+      filter,
       onBlur,
       "data-testid": dataTestId,
       triggerAriaLabel,
@@ -139,11 +141,21 @@ const ComboboxPreset = React.forwardRef<HTMLInputElement, ComboboxPresetProps>(
     const itemToStringLabel = React.useCallback(
       (val: unknown) => {
         if (val == null) return "";
+        if (typeof val === "object" && "label" in val && typeof (val as ComboboxOption).label === "string") {
+          return (val as ComboboxOption).label;
+        }
         const match = options.find((o) => o.value === val);
         return match ? match.label : "";
       },
       [options],
     );
+
+    const resolvedFilter =
+      filter !== undefined
+        ? filter
+        : inputValue !== undefined || onInputValueChange !== undefined
+          ? null
+          : undefined;
 
     return (
       <Field
@@ -157,7 +169,7 @@ const ComboboxPreset = React.forwardRef<HTMLInputElement, ComboboxPresetProps>(
           <Combobox
             name={name}
             items={options}
-            filter={null}
+            filter={resolvedFilter as never}
             itemToStringLabel={itemToStringLabel}
             value={value as never}
             defaultValue={defaultValue as never}

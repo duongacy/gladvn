@@ -131,7 +131,7 @@ function useCardExamples() {
       <CardTitle>Team Members</CardTitle>
       <CardDescription>Manage your team and permissions.</CardDescription>
     </CardHeader>
-    <CardContent className="divide-y divide-border">
+    <CardContent className="divide-y divide-neutral-200 dark:divide-neutral-800">
       <div className="flex items-center gap-3 py-3">
         <div className="flex size-8 items-center justify-center rounded-full bg-primary-100 dark:bg-primary-900/60 text-primary-700 dark:text-primary-300 text-xs font-bold">JD</div>
         <div>
@@ -156,7 +156,7 @@ function useCardExamples() {
                 <CardTitle>Team Members</CardTitle>
                 <CardDescription>Manage your team and permissions.</CardDescription>
               </CardHeader>
-              <CardContent className="divide-y divide-border">
+              <CardContent className="divide-y divide-neutral-200 dark:divide-neutral-800">
                 <div className="flex items-center gap-3 py-3">
                   <div className="flex size-8 items-center justify-center rounded-full bg-primary-100 dark:bg-primary-900/60 text-primary-700 dark:text-primary-300 text-xs font-bold">JD</div>
                   <div>
@@ -190,7 +190,7 @@ function useCardExamples() {
       <CardDescription>Last 24 hours</CardDescription>
     </CardHeader>
     <CardContent className="p-0">
-      <div className="divide-y divide-border">
+      <div className="divide-y divide-neutral-200 dark:divide-neutral-800">
         <div className="flex items-center justify-between px-6 py-3">
           <span className="text-sm">New signups</span>
           <span className="text-sm font-semibold">+24</span>
@@ -215,7 +215,7 @@ function useCardExamples() {
                 <CardDescription>Last 24 hours</CardDescription>
               </CardHeader>
               <CardContent className="p-0">
-                <div className="divide-y divide-border">
+                <div className="divide-y divide-neutral-200 dark:divide-neutral-800">
                   <div className="flex items-center justify-between px-6 py-3">
                     <span className="text-sm">New signups</span>
                     <span className="text-sm font-semibold">+24</span>

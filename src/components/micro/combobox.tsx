@@ -88,7 +88,7 @@ function ComboboxTrigger({
     <ComboboxPrimitive.Trigger
       data-slot="combobox-trigger"
       className={cn(
-        "inline-flex min-w-0 items-center justify-between rounded-lg border border-neutral-200 bg-white whitespace-nowrap text-neutral-900 transition-colors outline-none select-none hover:border-neutral-300 hover:bg-neutral-50 focus-visible:border-primary-600 focus-visible:ring-3 focus-visible:ring-primary-500/20 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive-500 aria-invalid:focus-visible:border-destructive-600 aria-invalid:focus-visible:ring-3 aria-invalid:focus-visible:ring-destructive-500/20 data-placeholder:text-neutral-400 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-100 dark:hover:border-neutral-700 dark:hover:bg-neutral-800 dark:focus-visible:border-primary-400 dark:focus-visible:ring-primary-400/25 dark:aria-invalid:border-destructive-500 dark:aria-invalid:focus-visible:border-destructive-400 dark:aria-invalid:focus-visible:ring-destructive-400/25 dark:data-placeholder:text-neutral-500 [&_[data-slot=combobox-value]]:min-w-0 [&_[data-slot=combobox-value]]:truncate [:where(&>svg)]:pointer-events-none [:where(&>svg)]:size-4 [:where(&>svg)]:shrink-0",
+        "inline-flex min-w-0 items-center justify-between rounded-lg border border-neutral-200 bg-white whitespace-nowrap text-neutral-900 transition-colors outline-none select-none hover:border-neutral-300 hover:bg-neutral-50 focus-visible:border-primary-600 focus-visible:ring-3 focus-visible:ring-primary-500/20 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive-500 aria-invalid:focus-visible:border-destructive-600 aria-invalid:focus-visible:ring-3 aria-invalid:focus-visible:ring-destructive-500/20 data-placeholder:text-neutral-500 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-100 dark:hover:border-neutral-700 dark:hover:bg-neutral-800 dark:focus-visible:border-primary-400 dark:focus-visible:ring-primary-400/25 dark:aria-invalid:border-destructive-500 dark:aria-invalid:focus-visible:border-destructive-400 dark:aria-invalid:focus-visible:ring-destructive-400/25 dark:data-placeholder:text-neutral-400 [&_[data-slot=combobox-value]]:min-w-0 [&_[data-slot=combobox-value]]:truncate [:where(&>svg)]:pointer-events-none [:where(&>svg)]:size-4 [:where(&>svg)]:shrink-0",
         {
           "h-7 gap-1 px-2 py-0.5 text-xs": size === "sm",
           "h-8 gap-1.5 px-2.5 py-1 text-sm": size === "md",
@@ -186,7 +186,7 @@ function ComboboxInput({
     <ComboboxPrimitive.Input
       data-slot="combobox-input"
       className={cn(
-        "flex min-w-0 flex-1 rounded-lg border border-neutral-200 bg-white text-neutral-900 transition-colors outline-none hover:border-neutral-300 file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-neutral-400 focus-visible:border-primary-600 focus-visible:ring-3 focus-visible:ring-primary-500/20 disabled:cursor-not-allowed disabled:opacity-50 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-100 dark:hover:border-neutral-700 dark:placeholder:text-neutral-500 dark:focus-visible:border-primary-400 dark:focus-visible:ring-primary-400/25",
+        "flex min-w-0 flex-1 rounded-lg border border-neutral-200 bg-white text-neutral-900 transition-colors outline-none hover:border-neutral-300 file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-neutral-500 focus-visible:border-primary-600 focus-visible:ring-3 focus-visible:ring-primary-500/20 disabled:cursor-not-allowed disabled:opacity-50 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-100 dark:hover:border-neutral-700 dark:placeholder:text-neutral-400 dark:focus-visible:border-primary-400 dark:focus-visible:ring-primary-400/25",
         {
           "h-7 px-2 py-0.5 text-xs": size === "sm",
           "h-8 px-2.5 py-1 text-sm": size === "md",
@@ -393,8 +393,9 @@ function ComboboxChip<T = unknown>({
     <ComboboxPrimitive.Chip
       data-slot="combobox-chip"
       className={cn(
-        "flex h-5 w-fit items-center justify-center gap-1 rounded-sm bg-neutral-100 px-1.5 text-xs font-medium whitespace-nowrap text-neutral-800 has-disabled:pointer-events-none has-disabled:cursor-not-allowed has-disabled:opacity-50 has-data-[slot=combobox-chip-remove]:pr-0.5 dark:bg-neutral-800 dark:text-neutral-200",
-        "[:where([data-slot=combobox-chips][data-size=sm]_&)]:h-4",
+        "flex w-fit items-center justify-center gap-1 rounded-sm bg-neutral-100 px-1.5 font-medium whitespace-nowrap text-neutral-800 has-disabled:pointer-events-none has-disabled:cursor-not-allowed has-disabled:opacity-50 has-data-[slot=combobox-chip-remove]:pr-0.5 dark:bg-neutral-800 dark:text-neutral-200",
+        "[:where([data-slot=combobox-chips][data-size=sm]_&)]:h-4 [:where([data-slot=combobox-chips][data-size=sm]_&)]:text-xs",
+        "[:where([data-slot=combobox-chips][data-size=md]_&)]:h-5 [:where([data-slot=combobox-chips][data-size=md]_&)]:text-xs",
         "[:where([data-slot=combobox-chips][data-size=lg]_&)]:h-6 [:where([data-slot=combobox-chips][data-size=lg]_&)]:text-sm",
         className,
       )}
@@ -429,8 +430,9 @@ function ComboboxChipsInput({
     <ComboboxPrimitive.Input
       data-slot="combobox-chip-input"
       className={cn(
-        "h-5 min-w-16 flex-1 bg-transparent text-neutral-900 outline-none placeholder:text-neutral-400 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-100 dark:text-neutral-100 dark:placeholder:text-neutral-500",
+        "min-w-16 flex-1 bg-transparent text-neutral-900 outline-none placeholder:text-neutral-500 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-100 dark:text-neutral-100 dark:placeholder:text-neutral-400",
         "[:where([data-slot=combobox-chips][data-size=sm]_&)]:h-4",
+        "[:where([data-slot=combobox-chips][data-size=md]_&)]:h-5",
         "[:where([data-slot=combobox-chips][data-size=lg]_&)]:h-6",
         className,
       )}

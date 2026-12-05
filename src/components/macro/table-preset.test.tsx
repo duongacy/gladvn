@@ -1,6 +1,6 @@
 import * as React from "react";
 
-import { render, screen } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
 import {
@@ -14,7 +14,7 @@ import { EmptyPreset } from "./empty-preset";
 import { TablePreset } from "./table-preset";
 
 describe("TablePreset", () => {
-  it("renders unified Page Shell slots: header (h1/h2), tabs, banner, filter, fetching, table, pagination", () => {
+  it("renders unified Page Shell slots: header (h1/h2), tabs, banner, filter, fetching, table, pagination", async () => {
     const ref = React.createRef<HTMLDivElement>();
     const { container } = render(
       <TablePreset
@@ -48,6 +48,10 @@ describe("TablePreset", () => {
       </TablePreset>,
     );
 
+    await act(async () => {
+      await Promise.resolve();
+    });
+
     expect(ref.current).toBeInstanceOf(HTMLDivElement);
     expect(screen.getByTestId("table-orders")).toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 1, name: "Orders" })).toBeInTheDocument();
@@ -64,7 +68,7 @@ describe("TablePreset", () => {
     expect(viewport).toHaveAttribute("data-striped", "");
   });
 
-  it("defaults titleAs to h2 and renders empty state outside native table with stripped borders", () => {
+  it("defaults titleAs to h2 and renders empty state outside native table with stripped borders", async () => {
     const { container } = render(
       <TablePreset
         title="Invoices"
@@ -90,6 +94,10 @@ describe("TablePreset", () => {
         </TableBody>
       </TablePreset>,
     );
+
+    await act(async () => {
+      await Promise.resolve();
+    });
 
     expect(screen.getByRole("heading", { level: 2, name: "Invoices" })).toBeInTheDocument();
     expect(screen.getByTestId("empty-state")).toBeInTheDocument();

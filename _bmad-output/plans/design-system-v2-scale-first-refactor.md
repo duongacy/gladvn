@@ -3,6 +3,7 @@
 **Role:** Principal Design System Engineer responsible for upgrading `@gladvn` across `src/styles/*`, `src/components/micro/*`, `src/components/macro/*`, `src/components/blocks/*`, `app/*`, and test suites.
 **Baseline Branch:** `main` (`v0.2.72`)
 **Status:** Completed (31 / 31 batches completed)
+**Handoff Report & Migration Guide:** [`_bmad-output/reports/design-system-v2-handoff-report.md`](../reports/design-system-v2-handoff-report.md)
 
 ---
 

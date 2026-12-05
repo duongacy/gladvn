@@ -1,12 +1,5 @@
 "use client";
 
-/**
- * ✅ AUDITED & REFACTORED
- * - Design System Compliant (22 Commandments)
- * - WCAG AAA/AA
- * - Form Control Parity
- * - CSS Delegated Logic
- */
 import * as React from "react";
 
 import { Slider as SliderPrimitive } from "@base-ui/react/slider";
@@ -16,11 +9,11 @@ import { type Size } from "../../lib/types";
 import { cn } from "../../lib/utils";
 
 const sliderVariants = cva(
-  "peer group/slider data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full",
+  "peer group/slider data-[orientation=vertical]:h-full",
 );
 
 const trackVariants = cva(
-  "relative grow overflow-hidden rounded-full bg-muted select-none data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full",
+  "relative grow overflow-hidden rounded-full bg-neutral-200 select-none dark:bg-neutral-800 data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full",
   {
     variants: {
       size: {
@@ -33,7 +26,7 @@ const trackVariants = cva(
 );
 
 const thumbVariants = cva(
-  "relative block shrink-0 rounded-full border border-ring bg-background ring-ring/50 transition-[color,box-shadow] select-none after:absolute after:-inset-2 focus-visible:ring-3 focus-visible:ring-offset-1 focus-visible:ring-offset-background has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-offset-1 has-[:focus-visible]:ring-offset-background focus-visible:outline-none has-[:focus-visible]:outline-none disabled:pointer-events-none group-aria-invalid/slider:border-destructive group-aria-invalid/slider:focus-visible:border-destructive group-aria-invalid/slider:has-[:focus-visible]:border-destructive group-aria-invalid/slider:focus-visible:ring-destructive/50 group-aria-invalid/slider:has-[:focus-visible]:ring-destructive/50 dark:group-aria-invalid/slider:focus-visible:ring-destructive/50 dark:group-aria-invalid/slider:has-[:focus-visible]:ring-destructive/50",
+  "relative block shrink-0 rounded-full border border-primary-600 bg-white transition-colors select-none outline-none after:absolute after:-inset-2 focus-visible:ring-3 focus-visible:ring-primary-500/20 has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-primary-500/20 has-[:focus-visible]:outline-none disabled:pointer-events-none dark:border-primary-400 dark:bg-neutral-950 dark:focus-visible:ring-primary-400/25 dark:has-[:focus-visible]:ring-primary-400/25 group-aria-invalid/slider:border-destructive-600 group-aria-invalid/slider:focus-visible:border-destructive-600 group-aria-invalid/slider:has-[:focus-visible]:border-destructive-600 group-aria-invalid/slider:focus-visible:ring-destructive-500/20 group-aria-invalid/slider:has-[:focus-visible]:ring-destructive-500/20 dark:group-aria-invalid/slider:border-destructive-400 dark:group-aria-invalid/slider:focus-visible:ring-destructive-400/25 dark:group-aria-invalid/slider:has-[:focus-visible]:ring-destructive-400/25",
   {
     variants: {
       size: {
@@ -57,7 +50,7 @@ const Slider = React.forwardRef<
     <SliderContext.Provider value={{ size }}>
       <SliderPrimitive.Root
         ref={ref}
-        className={cn(sliderVariants({ className }))}
+        className={cn(sliderVariants(), className)}
         data-slot="slider"
         thumbAlignment="edge"
         {...props}
@@ -76,7 +69,7 @@ const SliderControl = React.forwardRef<
       ref={ref}
       data-slot="slider-control"
       className={cn(
-        "relative flex w-full touch-none items-center select-none data-disabled:opacity-50 data-disabled:cursor-not-allowed data-[orientation=vertical]:h-full data-[orientation=vertical]:min-h-40 data-[orientation=vertical]:w-auto data-[orientation=vertical]:flex-col",
+        "relative flex w-full touch-none items-center select-none data-disabled:cursor-not-allowed data-disabled:opacity-50 data-[orientation=vertical]:h-full data-[orientation=vertical]:min-h-40 data-[orientation=vertical]:w-auto data-[orientation=vertical]:flex-col",
         className,
       )}
       {...props}
@@ -110,7 +103,7 @@ const SliderIndicator = React.forwardRef<
       ref={ref}
       data-slot="slider-indicator"
       className={cn(
-        "group-aria-invalid/slider:bg-destructive bg-primary select-none data-[orientation=horizontal]:h-full data-[orientation=vertical]:w-full",
+        "bg-primary-600 select-none dark:bg-primary-500 group-aria-invalid/slider:bg-destructive-600 dark:group-aria-invalid/slider:bg-destructive-500 data-[orientation=horizontal]:h-full data-[orientation=vertical]:w-full",
         className,
       )}
       {...props}

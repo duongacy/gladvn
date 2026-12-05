@@ -7,10 +7,6 @@ import { Checkbox as CheckboxPrimitive } from "@base-ui/react/checkbox";
 import { type Size } from "../../lib/types";
 import { cn } from "../../lib/utils";
 
-// ---------------------------------------------------------------------------
-// Defensive Context
-// ---------------------------------------------------------------------------
-
 const CheckboxContext = React.createContext(false);
 
 function useCheckboxContext(componentName: string) {
@@ -21,10 +17,6 @@ function useCheckboxContext(componentName: string) {
     );
   }
 }
-
-// ---------------------------------------------------------------------------
-// Checkbox (Root)
-// ---------------------------------------------------------------------------
 
 const Checkbox = React.forwardRef<
   React.ComponentRef<typeof CheckboxPrimitive.Root>,
@@ -38,33 +30,21 @@ const Checkbox = React.forwardRef<
       data-slot="checkbox"
       data-size={size}
       className={cn(
-        // Layout & appearance — no size values here
-        "group/checkbox peer relative flex shrink-0 items-center justify-center rounded-sm border border-input transition-colors outline-none",
-        // Hit area via ::after pseudo-element
+        "group/checkbox peer relative flex shrink-0 items-center justify-center rounded-sm border border-neutral-300 bg-white transition-colors outline-none hover:border-neutral-400 dark:border-neutral-700 dark:bg-neutral-900 dark:hover:border-neutral-600",
         "after:absolute after:content-['']",
-        // Focus-visible ring
-        "focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-offset-1 focus-visible:ring-offset-background",
-        // Disabled state
+        "focus-visible:border-primary-600 focus-visible:ring-3 focus-visible:ring-primary-500/20 dark:focus-visible:border-primary-400 dark:focus-visible:ring-primary-400/25",
         "disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50",
-        // aria-invalid states
-        "aria-invalid:border-destructive aria-invalid:focus-visible:border-destructive aria-invalid:focus-visible:ring-3 aria-invalid:focus-visible:ring-destructive/50 aria-invalid:data-checked:border-destructive aria-invalid:data-checked:bg-destructive aria-invalid:data-checked:text-destructive-foreground",
-        // Dark mode
-        "dark:bg-input/30 dark:aria-invalid:border-destructive/50 dark:aria-invalid:focus-visible:ring-destructive/50",
-        // Checked states
-        "data-checked:border-primary data-checked:bg-primary data-checked:text-primary-foreground dark:data-checked:bg-primary",
-        // ── Contextual Sizing (specificity = 0) ──────────────────────────────
-        // sm
-        "group-data-[size=sm]/checkbox:size-3.5",
-        "group-data-[size=sm]/checkbox:after:-inset-x-2.5",
-        "group-data-[size=sm]/checkbox:after:-inset-y-2.5",
-        // md
-        "group-data-[size=md]/checkbox:size-4",
-        "group-data-[size=md]/checkbox:after:-inset-x-3",
-        "group-data-[size=md]/checkbox:after:-inset-y-2",
-        // lg
-        "group-data-[size=lg]/checkbox:size-5",
-        "group-data-[size=lg]/checkbox:after:-inset-x-4",
-        "group-data-[size=lg]/checkbox:after:-inset-y-3",
+        "aria-invalid:border-destructive-500 aria-invalid:focus-visible:border-destructive-600 aria-invalid:focus-visible:ring-3 aria-invalid:focus-visible:ring-destructive-500/20 aria-invalid:data-checked:border-destructive-600 aria-invalid:data-checked:bg-destructive-600 aria-invalid:data-checked:text-white dark:aria-invalid:border-destructive-500 dark:aria-invalid:focus-visible:border-destructive-400 dark:aria-invalid:focus-visible:ring-destructive-400/25 dark:aria-invalid:data-checked:border-destructive-500 dark:aria-invalid:data-checked:bg-destructive-500 dark:aria-invalid:data-checked:text-white",
+        "data-checked:border-primary-600 data-checked:bg-primary-600 data-checked:text-white dark:data-checked:border-primary-500 dark:data-checked:bg-primary-500 dark:data-checked:text-white",
+        "[:where(&[data-size=sm])]:size-3.5",
+        "[:where(&[data-size=sm])]:after:-inset-x-2.5",
+        "[:where(&[data-size=sm])]:after:-inset-y-2.5",
+        "[:where(&[data-size=md])]:size-4",
+        "[:where(&[data-size=md])]:after:-inset-x-3",
+        "[:where(&[data-size=md])]:after:-inset-y-2",
+        "[:where(&[data-size=lg])]:size-5",
+        "[:where(&[data-size=lg])]:after:-inset-x-4",
+        "[:where(&[data-size=lg])]:after:-inset-y-3",
         className,
       )}
       {...props}
@@ -74,10 +54,6 @@ const Checkbox = React.forwardRef<
   );
 });
 Checkbox.displayName = "Checkbox";
-
-// ---------------------------------------------------------------------------
-// CheckboxIndicator
-// ---------------------------------------------------------------------------
 
 const CheckboxIndicator = React.forwardRef<
   React.ComponentRef<typeof CheckboxPrimitive.Indicator>,
@@ -90,15 +66,10 @@ const CheckboxIndicator = React.forwardRef<
       ref={ref}
       data-slot="checkbox-indicator"
       className={cn(
-        // No default icon size — all sizing via zero-specificity context below
         "grid place-content-center text-current transition-none",
-        // ── Contextual Icon Sizing (specificity = 0) ─────────────────────────
-        // sm
-        "group-data-[size=sm]/checkbox:[:where(&>svg)]:size-3",
-        // md
-        "group-data-[size=md]/checkbox:[:where(&>svg)]:size-3.5",
-        // lg
-        "group-data-[size=lg]/checkbox:[:where(&>svg)]:size-4",
+        "[:where([data-slot=checkbox][data-size=sm]_&>svg)]:size-3",
+        "[:where([data-slot=checkbox][data-size=md]_&>svg)]:size-3.5",
+        "[:where([data-slot=checkbox][data-size=lg]_&>svg)]:size-4",
         className,
       )}
       {...props}

@@ -1,11 +1,3 @@
-/**
- * ✅ AUDITED & REFACTORED
- * - Design System Compliant (22 Commandments)
- * - WCAG AAA/AA
- * - Form Control Parity
- * - Zero-Specificity Contextual Sizing Architecture
- * - Defensive Context Pattern
- */
 "use client";
 
 import * as React from "react";
@@ -14,10 +6,6 @@ import { type VariantProps, cva } from "class-variance-authority";
 import { OTPInput, OTPInputContext } from "input-otp";
 
 import { cn } from "../../lib/utils";
-
-// ---------------------------------------------------------------------------
-// Defensive Context
-// ---------------------------------------------------------------------------
 
 const InputOTPContext = React.createContext(false);
 
@@ -30,15 +18,8 @@ function useInputOTPContext(componentName: string) {
   }
 }
 
-// ---------------------------------------------------------------------------
-// InputOTP Root
-// ---------------------------------------------------------------------------
-
 const inputOTPVariants = cva(
-  // ⚠️ ZERO-SPECIFICITY TRAP: text-xs/text-sm removed.
-  // Children define their own text size via :where() selectors.
-  // min-h is structural (on root only), safe to keep.
-  "group/otp cn-input-otp inline-flex items-center has-disabled:opacity-50 has-disabled:cursor-not-allowed has-disabled:pointer-events-none",
+  "group/otp cn-input-otp inline-flex items-center has-disabled:pointer-events-none has-disabled:cursor-not-allowed has-disabled:opacity-50",
   {
     variants: {
       size: {
@@ -50,7 +31,7 @@ const inputOTPVariants = cva(
   },
 );
 
-type DistributiveOmit<T, K extends keyof any> = T extends any
+type DistributiveOmit<T, K extends keyof unknown> = T extends unknown
   ? Omit<T, K>
   : never;
 
@@ -61,13 +42,9 @@ const InputOTP = React.forwardRef<
       containerClassName?: string;
       children?: React.ReactNode;
     }
->((
-  { className, containerClassName, size = "md", children, ...props },
-  ref,
-) => {
-  // `children` is already separated from `props` in the signature above.
-  // Passing `render` + `{...props}` (which has no `children`) satisfies
-  // OTPInputProps's discriminated union: { render } | { children }.
+>(({ className, containerClassName, size = "md", children, ...props }, ref) => {
+  const renderSlots = React.useCallback(() => <>{children}</>, [children]);
+
   return (
     <InputOTPContext.Provider value={true}>
       <div
@@ -83,7 +60,7 @@ const InputOTP = React.forwardRef<
             "disabled:cursor-not-allowed disabled:opacity-100",
             className,
           )}
-          render={() => <>{children}</>}
+          render={renderSlots}
           {...props}
         />
       </div>
@@ -91,10 +68,6 @@ const InputOTP = React.forwardRef<
   );
 });
 InputOTP.displayName = "InputOTP";
-
-// ---------------------------------------------------------------------------
-// InputOTPGroup
-// ---------------------------------------------------------------------------
 
 const InputOTPGroup = React.forwardRef<
   HTMLDivElement,
@@ -112,17 +85,14 @@ const InputOTPGroup = React.forwardRef<
 });
 InputOTPGroup.displayName = "InputOTPGroup";
 
-// ---------------------------------------------------------------------------
-// InputOTPSlot
-// ---------------------------------------------------------------------------
-
 const InputOTPSlot = React.forwardRef<
   HTMLDivElement,
   React.ComponentProps<"div"> & { index: number }
 >(({ index, className, ...props }, ref) => {
   useInputOTPContext("InputOTPSlot");
   const inputOTPContext = React.useContext(OTPInputContext);
-  const { char, hasFakeCaret, isActive } = inputOTPContext?.slots?.[index] ?? {};
+  const { char, hasFakeCaret, isActive } =
+    inputOTPContext?.slots?.[index] ?? {};
 
   return (
     <div
@@ -130,17 +100,13 @@ const InputOTPSlot = React.forwardRef<
       data-slot="input-otp-slot"
       data-active={isActive ? "" : undefined}
       className={cn(
-        // ⚠️ ZERO-SPECIFICITY TRAP: Removed hardcoded size-8 from base.
-        // All size classes moved to :where() selectors below.
-        "relative flex items-center justify-center border border-input rounded-lg bg-transparent transition-colors outline-none",
-        "aria-invalid:border-destructive dark:aria-invalid:border-destructive/50",
-        "data-active:z-10 data-active:border-ring data-active:ring-3 data-active:ring-ring/50 data-active:ring-offset-1 data-active:ring-offset-background",
-        "data-active:aria-invalid:border-destructive data-active:aria-invalid:ring-3 data-active:aria-invalid:ring-destructive/50",
-        "dark:bg-input/30 dark:data-active:aria-invalid:ring-destructive/50",
-        // ── Contextual Sizing (specificity = 0) ──────────────────────────
-        "group-data-[size=sm]/otp:size-7",
-        "group-data-[size=md]/otp:size-8",
-        "group-data-[size=lg]/otp:size-9",
+        "relative flex items-center justify-center rounded-lg border border-neutral-200 bg-white text-neutral-900 transition-colors outline-none dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-100",
+        "aria-invalid:border-destructive-500 dark:aria-invalid:border-destructive-500",
+        "data-active:z-10 data-active:border-primary-600 data-active:ring-3 data-active:ring-primary-500/20 dark:data-active:border-primary-400 dark:data-active:ring-primary-400/25",
+        "data-active:aria-invalid:border-destructive-600 data-active:aria-invalid:ring-3 data-active:aria-invalid:ring-destructive-500/20 dark:data-active:aria-invalid:border-destructive-400 dark:data-active:aria-invalid:ring-destructive-400/25",
+        "[:where([data-slot=otp][data-size=sm]_&)]:size-7",
+        "[:where([data-slot=otp][data-size=md]_&)]:size-8",
+        "[:where([data-slot=otp][data-size=lg]_&)]:size-9",
         className,
       )}
       {...props}
@@ -148,17 +114,13 @@ const InputOTPSlot = React.forwardRef<
       {char}
       {hasFakeCaret && (
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-          <div className="h-4 w-px animate-caret-blink bg-foreground duration-1000" />
+          <div className="h-4 w-px animate-caret-blink bg-neutral-900 duration-1000 dark:bg-neutral-100" />
         </div>
       )}
     </div>
   );
 });
 InputOTPSlot.displayName = "InputOTPSlot";
-
-// ---------------------------------------------------------------------------
-// InputOTPSeparator
-// ---------------------------------------------------------------------------
 
 const InputOTPSeparator = React.forwardRef<
   HTMLDivElement,
@@ -170,11 +132,10 @@ const InputOTPSeparator = React.forwardRef<
       ref={ref}
       data-slot="input-otp-separator"
       className={cn(
-        "flex items-center text-muted-foreground",
-        // Icon sizing via :where() — overrideable by consumer
-        "group-data-[size=sm]/otp:[:where(&>svg)]:size-3.5",
-        "group-data-[size=md]/otp:[:where(&>svg)]:size-4",
-        "group-data-[size=lg]/otp:[:where(&>svg)]:size-4",
+        "flex items-center text-neutral-500 dark:text-neutral-400",
+        "[:where([data-slot=otp][data-size=sm]_&>svg)]:size-3.5",
+        "[:where([data-slot=otp][data-size=md]_&>svg)]:size-4",
+        "[:where([data-slot=otp][data-size=lg]_&>svg)]:size-4",
         className,
       )}
       role="separator"

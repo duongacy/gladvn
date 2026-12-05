@@ -1,11 +1,3 @@
-/**
- * ✅ AUDITED & REFACTORED
- * - Design System Compliant (22 Commandments)
- * - Zero-Specificity Contextual Sizing
- * - Defensive Context
- * - WCAG AAA/AA
- * - Form Control Parity
- */
 "use client";
 
 import * as React from "react";
@@ -15,10 +7,6 @@ import { RadioGroup as RadioGroupPrimitive } from "@base-ui/react/radio-group";
 
 import { type Size } from "../../lib/types";
 import { cn } from "../../lib/utils";
-
-// ---------------------------------------------------------------------------
-// Defensive Context
-// ---------------------------------------------------------------------------
 
 const RadioGroupContext = React.createContext(false);
 
@@ -30,10 +18,6 @@ function useRadioGroupContext(componentName: string) {
     );
   }
 }
-
-// ---------------------------------------------------------------------------
-// RadioGroup (Root)
-// ---------------------------------------------------------------------------
 
 const RadioGroup = React.forwardRef<
   React.ComponentRef<typeof RadioGroupPrimitive>,
@@ -55,10 +39,6 @@ const RadioGroup = React.forwardRef<
 });
 RadioGroup.displayName = "RadioGroup";
 
-// ---------------------------------------------------------------------------
-// RadioGroupItem
-// ---------------------------------------------------------------------------
-
 const RadioGroupItem = React.forwardRef<
   React.ComponentRef<typeof RadioPrimitive.Root>,
   React.ComponentProps<typeof RadioPrimitive.Root>
@@ -70,33 +50,21 @@ const RadioGroupItem = React.forwardRef<
       ref={ref}
       data-slot="radio-group-item"
       className={cn(
-        // Layout & appearance — no hardcoded size values here
-        "group/radio peer relative flex aspect-square shrink-0 rounded-full border border-input",
-        // Hit area via ::after pseudo-element
+        "group/radio peer relative flex aspect-square shrink-0 rounded-full border border-neutral-300 bg-white transition-colors outline-none hover:border-neutral-400 dark:border-neutral-700 dark:bg-neutral-900 dark:hover:border-neutral-600",
         "after:absolute after:content-['']",
-        // Focus-visible ring
-        "outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-offset-1 focus-visible:ring-offset-background",
-        // Disabled state
+        "focus-visible:border-primary-600 focus-visible:ring-3 focus-visible:ring-primary-500/20 dark:focus-visible:border-primary-400 dark:focus-visible:ring-primary-400/25",
         "disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50",
-        // aria-invalid states
-        "aria-invalid:border-destructive aria-invalid:focus-visible:border-destructive aria-invalid:focus-visible:ring-3 aria-invalid:focus-visible:ring-destructive/50",
-        // Dark mode
-        "dark:bg-input/30 dark:aria-invalid:border-destructive/50 dark:aria-invalid:focus-visible:ring-destructive/50",
-        // Checked states
-        "data-checked:border-primary data-checked:bg-primary data-checked:text-primary-foreground dark:data-checked:bg-primary",
-        // ── Contextual Sizing (specificity = 0) ──────────────────────────────
-        // sm
-        "group-data-[size=sm]/radio-group:size-3.5",
-        "group-data-[size=sm]/radio-group:after:-inset-x-2.5",
-        "group-data-[size=sm]/radio-group:after:-inset-y-2.5",
-        // md
-        "group-data-[size=md]/radio-group:size-4",
-        "group-data-[size=md]/radio-group:after:-inset-x-3",
-        "group-data-[size=md]/radio-group:after:-inset-y-2",
-        // lg
-        "group-data-[size=lg]/radio-group:size-5",
-        "group-data-[size=lg]/radio-group:after:-inset-x-4",
-        "group-data-[size=lg]/radio-group:after:-inset-y-3",
+        "aria-invalid:border-destructive-500 aria-invalid:focus-visible:border-destructive-600 aria-invalid:focus-visible:ring-3 aria-invalid:focus-visible:ring-destructive-500/20 dark:aria-invalid:border-destructive-500 dark:aria-invalid:focus-visible:border-destructive-400 dark:aria-invalid:focus-visible:ring-destructive-400/25",
+        "data-checked:border-primary-600 data-checked:bg-primary-600 data-checked:text-white dark:data-checked:border-primary-500 dark:data-checked:bg-primary-500 dark:data-checked:text-white",
+        "[:where([data-slot=radio-group][data-size=sm]_&)]:size-3.5",
+        "[:where([data-slot=radio-group][data-size=sm]_&)]:after:-inset-x-2.5",
+        "[:where([data-slot=radio-group][data-size=sm]_&)]:after:-inset-y-2.5",
+        "[:where([data-slot=radio-group][data-size=md]_&)]:size-4",
+        "[:where([data-slot=radio-group][data-size=md]_&)]:after:-inset-x-3",
+        "[:where([data-slot=radio-group][data-size=md]_&)]:after:-inset-y-2",
+        "[:where([data-slot=radio-group][data-size=lg]_&)]:size-5",
+        "[:where([data-slot=radio-group][data-size=lg]_&)]:after:-inset-x-4",
+        "[:where([data-slot=radio-group][data-size=lg]_&)]:after:-inset-y-3",
         className,
       )}
       {...props}
@@ -106,10 +74,6 @@ const RadioGroupItem = React.forwardRef<
   );
 });
 RadioGroupItem.displayName = "RadioGroupItem";
-
-// ---------------------------------------------------------------------------
-// RadioGroupIndicator
-// ---------------------------------------------------------------------------
 
 const RadioGroupIndicator = React.forwardRef<
   React.ComponentRef<typeof RadioPrimitive.Indicator>,
@@ -122,15 +86,10 @@ const RadioGroupIndicator = React.forwardRef<
       ref={ref}
       data-slot="radio-group-indicator"
       className={cn(
-        // No hardcoded size — all sizing via zero-specificity context below
         "flex items-center justify-center",
-        // ── Contextual Sizing (specificity = 0) ──────────────────────────────
-        // sm
-        "group-data-[size=sm]/radio-group:size-3.5",
-        // md
-        "group-data-[size=md]/radio-group:size-4",
-        // lg
-        "group-data-[size=lg]/radio-group:size-5",
+        "[:where([data-slot=radio-group][data-size=sm]_&)]:size-3.5",
+        "[:where([data-slot=radio-group][data-size=md]_&)]:size-4",
+        "[:where([data-slot=radio-group][data-size=lg]_&)]:size-5",
         className,
       )}
       {...props}
@@ -138,15 +97,10 @@ const RadioGroupIndicator = React.forwardRef<
       {children ?? (
         <span
           className={cn(
-            // No hardcoded size — all sizing via zero-specificity context below
-            "absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary-foreground",
-            // ── Contextual Dot Sizing (specificity = 0) ──────────────────────
-            // sm
-            "group-data-[size=sm]/radio-group:size-1.5",
-            // md
-            "group-data-[size=md]/radio-group:size-2",
-            // lg
-            "group-data-[size=lg]/radio-group:size-2.5",
+            "absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white",
+            "[:where([data-slot=radio-group][data-size=sm]_&)]:size-1.5",
+            "[:where([data-slot=radio-group][data-size=md]_&)]:size-2",
+            "[:where([data-slot=radio-group][data-size=lg]_&)]:size-2.5",
           )}
         />
       )}

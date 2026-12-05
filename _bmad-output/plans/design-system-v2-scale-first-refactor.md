@@ -2,7 +2,7 @@
 
 **Role:** Principal Design System Engineer responsible for upgrading `@gladvn` across `src/styles/*`, `src/components/micro/*`, `src/components/macro/*`, `src/components/blocks/*`, `app/*`, and test suites.
 **Baseline Branch:** `main` (`v0.2.72`)
-**Status:** In Progress (21 / 31 batches completed)
+**Status:** In Progress (22 / 31 batches completed)
 
 ---
 
@@ -174,7 +174,7 @@ Every single file in `src/components/micro/*` and `src/components/macro/*` must 
 ### Phase 3 — `src/components/blocks/` & `app/` Showcase (10 Batches)
 - [x] **Batch 3.1 — Blocks (6):** `auth-form.tsx`, `auth-recovery.tsx`, `auth-split.tsx`, `dashboard.tsx`, `pricing.tsx`, `settings.tsx`.
 - [x] **Batch 3.2 — App Shell & Layout (9):** `App.tsx`, `BlockViewer.tsx`, `Container.tsx`, `GladvnLogo.tsx`, `code-highlighter.tsx`, `showcase.tsx`, `CommandMenu.tsx`, `Header.tsx`, `Sidebar.tsx`.
-- [ ] **Batch 3.3 — App Overview I (5):** `overview.tsx`, `HeroSection.tsx`, `ArchitectureSection.tsx`, `PrinciplesSection.tsx`, `TragediesSection.tsx`.
+- [x] **Batch 3.3 — App Overview I (5):** `overview.tsx`, `HeroSection.tsx`, `ArchitectureSection.tsx`, `PrinciplesSection.tsx`, `TragediesSection.tsx`.
 - [ ] **Batch 3.4 — App Overview II (5):** `ColorPaletteSection.tsx` (update to display all 8 scales × 11 stops), `FeatureGridSection.tsx`, `DashboardPreview.tsx`, `CodeBlock.tsx`, `FooterCTA.tsx`.
 - [ ] **Batch 3.5 — Showcases Group 1 (10):** `accordion.tsx`, `aspect-ratio.tsx`, `badge.tsx`, `button.tsx`, `card.tsx`, `collapsible.tsx`, `item.tsx`, `kbd.tsx`, `separator.tsx`, `spinner.tsx`.
 - [ ] **Batch 3.6 — Showcases Group 2 (9):** `checkbox.tsx`, `input-group.tsx`, `input-otp.tsx`, `input.tsx` (include `PasswordInputPreset`), `label.tsx`, `radio-group.tsx`, `slider.tsx`, `switch.tsx`, `textarea.tsx`.

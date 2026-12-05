@@ -107,8 +107,8 @@ export function CustomComplexFilter() {
                      <AvatarFallback>{user.name[0]}</AvatarFallback>
                    </Avatar>
                    <div className="flex flex-col">
-                      <span className="font-medium text-foreground">{user.name}</span>
-                      <span className="text-muted-foreground text-[10px] leading-tight">{user.email}</span>
+                      <span className="font-medium text-neutral-900 dark:text-neutral-100">{user.name}</span>
+                      <span className="text-neutral-500 dark:text-neutral-400 text-[10px] leading-tight">{user.email}</span>
                    </div>
                 </ComboboxItem>
              )}
@@ -156,10 +156,10 @@ export function CustomComplexFilter() {
 
   return (
     <section className={cn("w-full", className)}>
-      <h2 className="font-serif text-4xl sm:text-5xl font-black mb-6 text-foreground tracking-tighter leading-tight">
+      <h2 className="font-serif text-4xl sm:text-5xl font-black mb-6 text-neutral-900 dark:text-neutral-100 tracking-tighter leading-tight">
         {t("Architectural Layers", "Architectural Layers")}
       </h2>
-      <p className="text-lg leading-[1.8] text-muted-foreground mb-12 max-w-3xl">
+      <p className="text-lg leading-[1.8] text-neutral-600 dark:text-neutral-400 mb-12 max-w-3xl">
         {t(
           "Ngừng đánh vật với những file component nguyên khối dài hàng trăm dòng. GLADVN mang đến sức mạnh của sự phân tách rạch ròi thông qua triết lý Micro & Macro.",
           "Stop wrestling with monolithic component files spanning hundreds of lines. GLADVN brings the power of strict separation with the Micro & Macro philosophy."
@@ -167,12 +167,11 @@ export function CustomComplexFilter() {
       </p>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-16">
-        {/* SHADCN / Monolith */}
         <div className="space-y-4">
-           <h3 className="font-bold text-xl text-foreground">
+           <h3 className="font-bold text-xl text-neutral-900 dark:text-neutral-100">
               {t("Các thư viện khác (Kiến trúc Monolith)", "Other Libraries (Monolithic Block)")}
            </h3>
-           <p className="text-muted-foreground min-h-[5.5rem]">
+           <p className="text-neutral-600 dark:text-neutral-400 min-h-[5.5rem]">
               {t("Nhận về một file 200 dòng nhồi nhét cả giao diện lẫn logic. Bạn muốn chế cháo thêm một cái avatar vào menu? Chúc may mắn, vì bạn rất dễ làm gãy luôn tính năng điều hướng bằng bàn phím (keyboard navigation) của nó!", "You get a 200-line file stuffing both UI and logic. Want to hack an avatar into the menu? Good luck, you'll likely break its keyboard navigation in the process!")}
            </p>
            <div className="w-full">
@@ -182,12 +181,11 @@ export function CustomComplexFilter() {
            </div>
         </div>
 
-        {/* GLADVN Micro/Macro */}
         <div className="space-y-4">
-           <h3 className="font-bold text-xl text-foreground">
+           <h3 className="font-bold text-xl text-neutral-900 dark:text-neutral-100">
               {t("Kiến trúc GLADVN (Micro & Macro)", "GLADVN Architecture (Micro & Macro)")}
            </h3>
-           <p className="text-muted-foreground min-h-[5.5rem]">
+           <p className="text-neutral-600 dark:text-neutral-400 min-h-[5.5rem]">
               {t("Chẻ component ra làm 2 tầng để xoá bỏ cấu trúc Monolith. Macro (Preset) đã bọc sẵn logic, gọi 1 dòng là chạy. Micro (Primitive) bóc tách toàn bộ phần nhìn, dùng để tự do xếp hình khi gặp giao diện dị biệt.", "Splits components into 2 layers to break the Monolithic structure. Macro (Instant Noodles) wraps logic for 1-line plug & play. Micro (Lego Bricks) extracts pure UI, letting you freely assemble weird designs without breaking logic.")}
            </p>
            
@@ -227,8 +225,8 @@ export function CustomComplexFilter() {
                                     <AvatarFallback>{item.name[0]}</AvatarFallback>
                                   </Avatar>
                                   <div className="flex flex-col">
-                                     <span className="font-medium text-foreground">{item.name}</span>
-                                     <span className="text-muted-foreground text-[10px] leading-tight">{item.email}</span>
+                                     <span className="font-medium text-neutral-900 dark:text-neutral-100">{item.name}</span>
+                                     <span className="text-neutral-500 dark:text-neutral-400 text-[10px] leading-tight">{item.email}</span>
                                   </div>
                                </ComboboxItem>
                             )}
@@ -245,15 +243,14 @@ export function CustomComplexFilter() {
         </div>
       </div>
       
-      {/* Detail list */}
-      <div className="grid sm:grid-cols-2 gap-x-12 gap-y-10 border-t border-border pt-16">
+      <div className="grid sm:grid-cols-2 gap-x-12 gap-y-10 border-t border-neutral-200 dark:border-neutral-800 pt-16">
         {ARCHITECTURE_LAYERS.map((layer, idx) => (
           <div key={idx} className="space-y-2">
-            <h3 className="font-semibold text-xl text-foreground flex items-baseline gap-2">
-              <span className="font-mono text-sm px-2 py-0.5 rounded-md bg-muted/50 text-muted-foreground">{layer.tag}</span>
+            <h3 className="font-semibold text-xl text-neutral-900 dark:text-neutral-100 flex items-baseline gap-2">
+              <span className="font-mono text-sm px-2 py-0.5 rounded-md bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-400">{layer.tag}</span>
             </h3>
-            <h4 className="font-semibold text-lg">{layer.title}</h4>
-            <p className="text-base leading-[1.8] text-muted-foreground">
+            <h4 className="font-semibold text-lg text-neutral-900 dark:text-neutral-100">{layer.title}</h4>
+            <p className="text-base leading-[1.8] text-neutral-600 dark:text-neutral-400">
               {layer.desc}
             </p>
           </div>

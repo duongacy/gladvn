@@ -18,20 +18,20 @@ export function CodeBlock({
   return (
     <div
       className={cn(
-        "rounded-sm overflow-hidden border shadow-sm bg-background",
+        "rounded-sm overflow-hidden border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900",
         {
-          "border-l-[4px] border-l-success": isSuccess,
-          "border-l-[4px] border-l-destructive": !isSuccess,
+          "border-l-[4px] border-l-success-600 dark:border-l-success-400": isSuccess,
+          "border-l-[4px] border-l-destructive-600 dark:border-l-destructive-400": !isSuccess,
         },
         className
       )}
     >
       <div
         className={cn(
-          "px-4 py-2 font-semibold flex items-center gap-2 border-b border-border/50 bg-muted/20",
+          "px-4 py-2 font-semibold flex items-center gap-2 border-b border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-950/60",
           {
-            "text-success": isSuccess,
-            "text-destructive": !isSuccess,
+            "text-success-700 dark:text-success-400": isSuccess,
+            "text-destructive-700 dark:text-destructive-400": !isSuccess,
           }
         )}
       >
@@ -39,14 +39,14 @@ export function CodeBlock({
       </div>
 
       {preview && (
-        <div className="p-8 flex items-center justify-center border-b border-border/50 bg-background overflow-x-auto">
+        <div className="p-8 flex items-center justify-center border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 overflow-x-auto">
           {preview}
         </div>
       )}
 
       <div
         className={cn(
-          "text-muted-foreground px-4 py-3 leading-relaxed font-mono text-[11px] sm:text-xs overflow-x-auto"
+          "text-neutral-600 dark:text-neutral-400 px-4 py-3 leading-relaxed font-mono text-[11px] sm:text-xs overflow-x-auto"
         )}
       >
         {children}

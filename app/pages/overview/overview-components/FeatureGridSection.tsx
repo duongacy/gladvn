@@ -12,9 +12,9 @@ export function FeatureGridSection({ className }: { className?: string }) {
         <>Enforces strict React Context boundaries. If a child element (like <code>SelectContent</code>) is misplaced outside its parent (<code>SelectRoot</code>), the system proactively throws a warning instead of rendering incorrectly.</>
       ),
       example: (
-        <div className="mt-3 p-3 bg-muted/10 border border-border font-mono text-sm space-y-1">
-          <div className="text-destructive font-semibold">Error: SelectContent must be used within a SelectRoot</div>
-          <div className="text-muted-foreground opacity-70 text-xs">
+        <div className="mt-3 p-3 bg-neutral-100/60 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 font-mono text-sm space-y-1">
+          <div className="text-destructive-600 dark:text-destructive-400 font-semibold">Error: SelectContent must be used within a SelectRoot</div>
+          <div className="text-neutral-500 dark:text-neutral-400 text-xs">
             at SelectContent (src/components/micro/select.tsx:102)
           </div>
         </div>
@@ -27,12 +27,12 @@ export function FeatureGridSection({ className }: { className?: string }) {
         <>Micro components strictly forbid layout-defining classes (like <code>w-full</code>, <code>margin</code>). Layout composition is fully delegated to the Macro layer or external Containers.</>
       ),
       example: (
-        <div className="mt-3 p-3 bg-muted/10 border border-border font-mono text-sm space-y-1 overflow-x-auto">
-          <div className="text-muted-foreground text-xs mb-2">{"// Macro layer determines layout for Micro children"}</div>
-          <div className="text-foreground">{"<ConfirmFooter>"}</div>
-          <div className="text-foreground pl-4">{"<Button variant=\"ghost\">Hủy</Button>"}</div>
-          <div className="text-foreground pl-4 font-bold border-b border-dashed border-foreground inline-block">{"<Button className=\"ml-auto\">Xác nhận</Button>"}</div>
-          <div className="text-foreground">{"</ConfirmFooter>"}</div>
+        <div className="mt-3 p-3 bg-neutral-100/60 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 font-mono text-sm space-y-1 overflow-x-auto">
+          <div className="text-neutral-500 dark:text-neutral-400 text-xs mb-2">{"// Macro layer determines layout for Micro children"}</div>
+          <div className="text-neutral-900 dark:text-neutral-100">{"<ConfirmFooter>"}</div>
+          <div className="text-neutral-900 dark:text-neutral-100 pl-4">{"<Button variant=\"ghost\">Hủy</Button>"}</div>
+          <div className="text-neutral-900 dark:text-neutral-100 pl-4 font-bold border-b border-dashed border-neutral-900 dark:border-neutral-100 inline-block">{"<Button className=\"ml-auto\">Xác nhận</Button>"}</div>
+          <div className="text-neutral-900 dark:text-neutral-100">{"</ConfirmFooter>"}</div>
         </div>
       )
     },
@@ -44,10 +44,10 @@ export function FeatureGridSection({ className }: { className?: string }) {
       ),
       example: (
         <div className="mt-3 grid sm:grid-cols-2 gap-3 font-mono text-sm">
-          <div className="p-3 border border-border bg-muted/5 text-destructive line-through opacity-70">
+          <div className="p-3 border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900/50 text-destructive-600 dark:text-destructive-400 line-through opacity-80">
             [&gt;svg]:w-4
           </div>
-          <div className="p-3 border border-border bg-muted/10 text-foreground font-semibold">
+          <div className="p-3 border border-neutral-200 dark:border-neutral-800 bg-neutral-100/60 dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100 font-semibold">
             [:where(&amp;&gt;svg)]:w-4
           </div>
         </div>
@@ -61,10 +61,10 @@ export function FeatureGridSection({ className }: { className?: string }) {
       ),
       example: (
         <div className="mt-3 grid sm:grid-cols-2 gap-3 font-mono text-sm">
-          <div className="p-3 border border-border bg-muted/5 text-destructive line-through opacity-70">
+          <div className="p-3 border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900/50 text-destructive-600 dark:text-destructive-400 line-through opacity-80">
             [&gt;div&gt;span]:text-red-500
           </div>
-          <div className="p-3 border border-border bg-muted/10 text-foreground font-semibold">
+          <div className="p-3 border border-neutral-200 dark:border-neutral-800 bg-neutral-100/60 dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100 font-semibold">
             [&amp;_[data-slot=icon]]:text-red-500
           </div>
         </div>
@@ -77,9 +77,9 @@ export function FeatureGridSection({ className }: { className?: string }) {
         <>Variant (solid, outline...) and Color (primary, warning...) are orthogonal axes. Combination does not bloat the codebase.</>
       ),
       example: (
-        <div className="mt-3 p-3 bg-muted/10 border border-border font-mono text-sm space-y-1 overflow-x-auto">
-           <div className="text-foreground">{"<Button variant=\"outline\" color=\"primary\" />"}</div>
-           <div className="text-foreground">{"<Button variant=\"outline\" color=\"destructive\" />"}</div>
+        <div className="mt-3 p-3 bg-neutral-100/60 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 font-mono text-sm space-y-1 overflow-x-auto">
+           <div className="text-neutral-900 dark:text-neutral-100">{"<Button variant=\"outline\" color=\"primary\" />"}</div>
+           <div className="text-neutral-900 dark:text-neutral-100">{"<Button variant=\"outline\" color=\"destructive\" />"}</div>
         </div>
       )
     },
@@ -90,9 +90,9 @@ export function FeatureGridSection({ className }: { className?: string }) {
         <>Components render validly even with no props. Reduces cognitive load for developers.</>
       ),
       example: (
-        <div className="mt-3 p-3 bg-muted/10 border border-border font-mono text-sm space-y-2 overflow-x-auto">
-          <div className="text-foreground font-semibold">{"<Button>Click Me</Button>"}</div>
-          <div className="text-muted-foreground line-through opacity-70">{"<Button variant=\"solid\" color=\"primary\" size=\"md\">Click Me</Button>"}</div>
+        <div className="mt-3 p-3 bg-neutral-100/60 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 font-mono text-sm space-y-2 overflow-x-auto">
+          <div className="text-neutral-900 dark:text-neutral-100 font-semibold">{"<Button>Click Me</Button>"}</div>
+          <div className="text-neutral-500 dark:text-neutral-400 line-through opacity-80">{"<Button variant=\"solid\" color=\"primary\" size=\"md\">Click Me</Button>"}</div>
         </div>
       )
     },
@@ -104,10 +104,10 @@ export function FeatureGridSection({ className }: { className?: string }) {
       ),
       example: (
         <div className="mt-3 grid sm:grid-cols-2 gap-3 font-mono text-sm">
-          <div className="p-3 border border-border bg-muted/5 text-destructive line-through opacity-70 overflow-x-auto">
+          <div className="p-3 border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900/50 text-destructive-600 dark:text-destructive-400 line-through opacity-80 overflow-x-auto">
             {"<Button asChild><Link/></Button>"}
           </div>
-          <div className="p-3 border border-border bg-muted/10 text-foreground font-semibold overflow-x-auto">
+          <div className="p-3 border border-neutral-200 dark:border-neutral-800 bg-neutral-100/60 dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100 font-semibold overflow-x-auto">
             {"<Button render={<Link />} />"}
           </div>
         </div>
@@ -120,10 +120,10 @@ export function FeatureGridSection({ className }: { className?: string }) {
         <>State is exposed via <code>data-[state]</code>, allowing direct CSS definition without imperative hooks.</>
       ),
       example: (
-        <div className="mt-3 p-3 bg-muted/10 border border-border font-mono text-sm space-y-1">
-          <div className="text-foreground font-semibold">{"data-[state=open]:rotate-180"}</div>
-          <div className="text-foreground font-semibold">{"data-disabled:opacity-50"}</div>
-          <div className="text-destructive line-through opacity-70 border-t border-border mt-2 pt-2">{"ref.current.isOpen ? 'rotate-180' : ''"}</div>
+        <div className="mt-3 p-3 bg-neutral-100/60 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 font-mono text-sm space-y-1">
+          <div className="text-neutral-900 dark:text-neutral-100 font-semibold">{"data-[state=open]:rotate-180"}</div>
+          <div className="text-neutral-900 dark:text-neutral-100 font-semibold">{"data-disabled:opacity-50"}</div>
+          <div className="text-destructive-600 dark:text-destructive-400 line-through opacity-80 border-t border-neutral-200 dark:border-neutral-800 mt-2 pt-2">{"ref.current.isOpen ? 'rotate-180' : ''"}</div>
         </div>
       )
     }
@@ -131,10 +131,10 @@ export function FeatureGridSection({ className }: { className?: string }) {
 
   return (
     <section className={cn("w-full", className)}>
-      <h2 className="font-serif text-4xl sm:text-5xl font-black mb-8 text-foreground tracking-tighter leading-tight">
+      <h2 className="font-serif text-4xl sm:text-5xl font-black mb-8 text-neutral-900 dark:text-neutral-100 tracking-tighter leading-tight">
         {t("3. Methodology Specifications", "3. Methodology Specifications")}
       </h2>
-      <p className="text-lg leading-[1.8] text-muted-foreground mb-10">
+      <p className="text-lg leading-[1.8] text-neutral-600 dark:text-neutral-400 mb-10">
         {t(
           "Các đặc điểm kỹ thuật đảm bảo tính nhất quán của hệ thống Gladvn.",
           "Technical specifications ensuring the consistency of the Gladvn system."
@@ -143,22 +143,22 @@ export function FeatureGridSection({ className }: { className?: string }) {
 
       <ul className="space-y-12">
         {FEATURES.map((feat, i) => (
-          <li key={i} className="pl-6 border-l-2 border-muted">
-            <h4 className="font-semibold text-foreground text-lg mb-1">{feat.title}</h4>
-            <p className="text-muted-foreground leading-relaxed">{feat.desc}</p>
+          <li key={i} className="pl-6 border-l-2 border-neutral-200 dark:border-neutral-800">
+            <h4 className="font-semibold text-neutral-900 dark:text-neutral-100 text-lg mb-1">{feat.title}</h4>
+            <p className="text-neutral-600 dark:text-neutral-400 leading-relaxed">{feat.desc}</p>
             {feat.example}
           </li>
         ))}
       </ul>
 
-      <div className="mt-16 pt-16 border-t border-border">
-        <h3 className="font-serif text-2xl font-bold text-foreground mb-4">
+      <div className="mt-16 pt-16 border-t border-neutral-200 dark:border-neutral-800">
+        <h3 className="font-serif text-2xl font-bold text-neutral-900 dark:text-neutral-100 mb-4">
           {t("Ghi chú về Scoped Theme Tunnel", "Note on Scoped Theme Tunnel")}
         </h3>
-        <p className="text-lg leading-[1.8] text-muted-foreground">
+        <p className="text-lg leading-[1.8] text-neutral-600 dark:text-neutral-400">
           {t(
-            <>Các phần tử thoát khỏi cây DOM (Portals) như Tooltip và Dialog thường mất ngữ cảnh giao diện. Gladvn sử dụng <strong>Zero-Portal API</strong> để truyền tải (tunnel) chủ đề trực tiếp vào các thành phần nội dung (<code className="bg-muted px-1">Content</code>), loại bỏ nhu cầu bọc bằng <code className="bg-muted px-1">ThemeWrapper</code>.</>,
-            <>Elements escaping the DOM tree (Portals) like Tooltips and Dialogs often lose theme context. Gladvn utilizes the <strong>Zero-Portal API</strong> to tunnel themes directly into content components (<code className="bg-muted px-1">Content</code>), eliminating the need for a <code className="bg-muted px-1">ThemeWrapper</code>.</>
+            <>Các phần tử thoát khỏi cây DOM (Portals) như Tooltip và Dialog thường mất ngữ cảnh giao diện. Gladvn sử dụng <strong>Zero-Portal API</strong> để truyền tải (tunnel) chủ đề trực tiếp vào các thành phần nội dung (<code className="bg-neutral-100 dark:bg-neutral-800 text-neutral-900 dark:text-neutral-100 px-1 rounded-sm">Content</code>), loại bỏ nhu cầu bọc bằng <code className="bg-neutral-100 dark:bg-neutral-800 text-neutral-900 dark:text-neutral-100 px-1 rounded-sm">ThemeWrapper</code>.</>,
+            <>Elements escaping the DOM tree (Portals) like Tooltips and Dialogs often lose theme context. Gladvn utilizes the <strong>Zero-Portal API</strong> to tunnel themes directly into content components (<code className="bg-neutral-100 dark:bg-neutral-800 text-neutral-900 dark:text-neutral-100 px-1 rounded-sm">Content</code>), eliminating the need for a <code className="bg-neutral-100 dark:bg-neutral-800 text-neutral-900 dark:text-neutral-100 px-1 rounded-sm">ThemeWrapper</code>.</>
           )}
         </p>
       </div>

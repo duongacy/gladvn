@@ -58,7 +58,8 @@ const CheckboxPreset = React.forwardRef<
     return (
       <Field
         className={cn("flex flex-row items-start gap-3", className)}
-        data-size={size}
+        size={size}
+        error={!!errorMessage}
       >
         <div className="flex items-center text-sm leading-snug group-data-[size=sm]/field:text-xs group-data-[size=lg]/field:text-base">
           &#8203;

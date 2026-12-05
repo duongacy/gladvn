@@ -1,45 +1,92 @@
+import * as React from "react";
+
 import { InfoIcon, TrashIcon } from "lucide-react";
-import { useState } from "react";
+
+import { ConfirmPreset } from "../macro/confirm-preset";
 import { InputPreset } from "../macro/input-preset";
 import { RadioGroupPreset } from "../macro/radio-group-preset";
 import { SelectPreset } from "../macro/select-preset";
 import { SliderPreset } from "../macro/slider-preset";
 import { SwitchPreset } from "../macro/switch-preset";
 import { TextareaPreset } from "../macro/textarea-preset";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "../micro/accordion";
-import { ConfirmPreset } from "../macro/confirm-preset";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "../micro/accordion";
 import { Button } from "../micro/button";
 import { Separator } from "../micro/separator";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "../micro/tabs";
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "../micro/tooltip";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "../micro/tooltip";
+
+const EMAIL_OPTIONS = [
+  { value: "m@example.com", label: "m@example.com" },
+  { value: "m@google.com", label: "m@google.com" },
+  { value: "m@support.com", label: "m@support.com" },
+];
+
+const THEME_OPTIONS = [
+  { value: "light", label: "Light" },
+  { value: "dark", label: "Dark" },
+  { value: "system", label: "System" },
+];
 
 export default function SettingsBlock() {
-  const [isDeleteOpen, setIsDeleteOpen] = useState(false);
+  const [isDeleteOpen, setIsDeleteOpen] = React.useState(false);
+
+  const handleOpenDelete = React.useCallback(() => {
+    setIsDeleteOpen(true);
+  }, []);
+
+  const handleCloseDelete = React.useCallback(() => {
+    setIsDeleteOpen(false);
+  }, []);
+
   return (
-    <div className="container max-w-4xl py-10 px-4 md:px-6 mx-auto">
-      <div className="space-y-0.5 mb-6">
+    <div className="container mx-auto max-w-4xl px-4 py-10 text-neutral-900 md:px-6 dark:text-neutral-100">
+      <div className="mb-6 space-y-0.5">
         <h2 className="text-3xl font-bold tracking-tight">Settings</h2>
-        <p className="text-muted-foreground">
+        <p className="text-neutral-500 dark:text-neutral-400">
           Manage your account and set email preferences.
         </p>
       </div>
       <Separator className="my-6" />
 
-      <Tabs orientation="vertical" defaultValue="profile" className="flex flex-col md:flex-row gap-8">
-        <aside className="w-full md:w-64 shrink-0">
-          <TabsList className="flex md:flex-col justify-start h-auto bg-transparent p-0 gap-2 w-full">
-            <TabsTrigger value="profile" className="w-full justify-start">Profile</TabsTrigger>
-            <TabsTrigger value="appearance" className="w-full justify-start">Appearance</TabsTrigger>
-            <TabsTrigger value="notifications" className="w-full justify-start">Notifications</TabsTrigger>
-            <TabsTrigger value="advanced" className="w-full justify-start">Advanced</TabsTrigger>
+      <Tabs
+        orientation="vertical"
+        defaultValue="profile"
+        className="flex flex-col gap-8 md:flex-row"
+      >
+        <aside className="w-full shrink-0 md:w-64">
+          <TabsList className="flex h-auto w-full justify-start gap-2 bg-transparent p-0 ring-0 md:flex-col dark:bg-transparent dark:ring-0">
+            <TabsTrigger value="profile" className="w-full justify-start">
+              Profile
+            </TabsTrigger>
+            <TabsTrigger value="appearance" className="w-full justify-start">
+              Appearance
+            </TabsTrigger>
+            <TabsTrigger value="notifications" className="w-full justify-start">
+              Notifications
+            </TabsTrigger>
+            <TabsTrigger value="advanced" className="w-full justify-start">
+              Advanced
+            </TabsTrigger>
           </TabsList>
         </aside>
 
         <div className="flex-1">
           <TabsContent value="profile" className="mt-0">
-            <div className="space-y-4">
+            <div className="space-y-2">
               <h3 className="text-xl font-medium">Profile</h3>
-              <p className="text-sm text-muted-foreground">This is how others will see you on the app.</p>
+              <p className="text-sm text-neutral-500 dark:text-neutral-400">
+                This is how others will see you on the app.
+              </p>
             </div>
             <Separator className="my-6" />
 
@@ -58,11 +105,7 @@ export default function SettingsBlock() {
                 defaultValue="m@example.com"
                 placeholder="Select a verified email to display"
                 description="You can manage these emails in your account settings."
-                options={[
-                  { value: "m@example.com", label: "m@example.com" },
-                  { value: "m@google.com", label: "m@google.com" },
-                  { value: "m@support.com", label: "m@support.com" },
-                ]}
+                options={EMAIL_OPTIONS}
               />
 
               <TextareaPreset
@@ -74,14 +117,19 @@ export default function SettingsBlock() {
                 description="You can @mention other users and organizations to link to them."
               />
 
-              <Button className="w-fit">Update profile</Button>
+              <Button type="button" className="w-fit">
+                Update profile
+              </Button>
             </div>
           </TabsContent>
 
           <TabsContent value="appearance" className="mt-0">
-            <div className="space-y-4">
+            <div className="space-y-2">
               <h3 className="text-xl font-medium">Appearance</h3>
-              <p className="text-sm text-muted-foreground">Customize the appearance of the app. Automatically switch between day and night themes.</p>
+              <p className="text-sm text-neutral-500 dark:text-neutral-400">
+                Customize the appearance of the app. Automatically switch
+                between day and night themes.
+              </p>
             </div>
             <Separator className="my-6" />
 
@@ -89,11 +137,7 @@ export default function SettingsBlock() {
               <RadioGroupPreset
                 label="Theme"
                 defaultValue="light"
-                options={[
-                  { value: "light", label: "Light" },
-                  { value: "dark", label: "Dark" },
-                  { value: "system", label: "System" },
-                ]}
+                options={THEME_OPTIONS}
               />
 
               <SliderPreset
@@ -103,8 +147,14 @@ export default function SettingsBlock() {
                     <span>Interface size</span>
                     <TooltipProvider>
                       <Tooltip>
-                        <TooltipTrigger render={<InfoIcon className="size-4 text-muted-foreground" />} />
-                        <TooltipContent>Adjust the overall size of the UI</TooltipContent>
+                        <TooltipTrigger
+                          render={
+                            <InfoIcon className="size-4 text-neutral-500 dark:text-neutral-400" />
+                          }
+                        />
+                        <TooltipContent>
+                          Adjust the overall size of the UI
+                        </TooltipContent>
                       </Tooltip>
                     </TooltipProvider>
                   </div>
@@ -112,67 +162,101 @@ export default function SettingsBlock() {
                 description={<div className="text-right">Default (100%)</div>}
               />
 
-              <Button className="w-fit">Save preferences</Button>
+              <Button type="button" className="w-fit">
+                Save preferences
+              </Button>
             </div>
           </TabsContent>
 
           <TabsContent value="notifications" className="mt-0">
-            <div className="space-y-4">
+            <div className="space-y-2">
               <h3 className="text-xl font-medium">Notifications</h3>
-              <p className="text-sm text-muted-foreground">Configure how you receive alerts.</p>
+              <p className="text-sm text-neutral-500 dark:text-neutral-400">
+                Configure how you receive alerts.
+              </p>
             </div>
             <Separator className="my-6" />
 
             <div className="flex flex-col gap-4">
               <SwitchPreset
                 id="marketing-emails"
-                label={<span className="text-base cursor-pointer">Marketing emails</span>}
+                label={
+                  <span className="cursor-pointer text-base">
+                    Marketing emails
+                  </span>
+                }
                 description="Receive emails about new products, features, and more."
-                className="items-center justify-between rounded-xl border border-border p-4"
+                className="items-center justify-between rounded-xl border border-neutral-200 bg-white p-4 dark:border-neutral-800 dark:bg-neutral-900"
               />
               <SwitchPreset
                 id="security-emails"
                 defaultChecked
-                label={<span className="text-base cursor-pointer">Security emails</span>}
+                label={
+                  <span className="cursor-pointer text-base">
+                    Security emails
+                  </span>
+                }
                 description="Receive emails about your account activity and security."
-                className="items-center justify-between rounded-xl border border-border p-4"
+                className="items-center justify-between rounded-xl border border-neutral-200 bg-white p-4 dark:border-neutral-800 dark:bg-neutral-900"
               />
             </div>
           </TabsContent>
 
           <TabsContent value="advanced" className="mt-0">
-            <div className="space-y-4">
-              <h3 className="text-xl font-medium text-destructive">Advanced</h3>
-              <p className="text-sm text-muted-foreground">Danger zone and developer settings.</p>
+            <div className="space-y-2">
+              <h3 className="text-xl font-medium text-destructive-600 dark:text-destructive-400">
+                Advanced
+              </h3>
+              <p className="text-sm text-neutral-500 dark:text-neutral-400">
+                Danger zone and developer settings.
+              </p>
             </div>
             <Separator className="my-6" />
 
-            <Accordion className="w-full">
+            <Accordion className="w-full divide-y divide-neutral-200 dark:divide-neutral-800">
               <AccordionItem value="dev-mode">
                 <AccordionTrigger>Developer Mode</AccordionTrigger>
                 <AccordionContent>
-                  Enable advanced debugging features and API access tokens in your dashboard.
+                  Enable advanced debugging features and API access tokens in
+                  your dashboard.
                   <div className="mt-4">
-                    <Button variant="outline" size="sm">Generate Token</Button>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      color="secondary"
+                      size="sm"
+                    >
+                      Generate Token
+                    </Button>
                   </div>
                 </AccordionContent>
               </AccordionItem>
               <AccordionItem value="data-export">
                 <AccordionTrigger>Export Data</AccordionTrigger>
                 <AccordionContent>
-                  Download a complete archive of all your personal data, posts, and settings in JSON format.
+                  Download a complete archive of all your personal data, posts,
+                  and settings in JSON format.
                 </AccordionContent>
               </AccordionItem>
             </Accordion>
 
-            <div className="mt-12 p-6 border border-destructive/20 bg-destructive/5 rounded-xl flex flex-col gap-4 items-start">
+            <div className="mt-12 flex flex-col items-start gap-4 rounded-xl border border-destructive-200 bg-destructive-50 p-6 dark:border-destructive-800/70 dark:bg-destructive-950/50">
               <div className="space-y-1">
-                <h4 className="font-semibold text-destructive">Delete Account</h4>
-                <p className="text-sm text-muted-foreground">Permanently delete your account and all associated data. This action cannot be undone.</p>
+                <h4 className="font-semibold text-destructive-700 dark:text-destructive-300">
+                  Delete Account
+                </h4>
+                <p className="text-sm text-neutral-600 dark:text-neutral-400">
+                  Permanently delete your account and all associated data. This
+                  action cannot be undone.
+                </p>
               </div>
 
-              <Button color="destructive" onClick={() => setIsDeleteOpen(true)}>
-                <TrashIcon className="size-4 mr-2" /> Delete Account
+              <Button
+                type="button"
+                color="destructive"
+                onClick={handleOpenDelete}
+              >
+                <TrashIcon aria-hidden="true" /> Delete Account
               </Button>
               <ConfirmPreset
                 open={isDeleteOpen}
@@ -181,8 +265,8 @@ export default function SettingsBlock() {
                 noLabel="Cancel"
                 yesLabel="Yes, delete account"
                 yesColor="destructive"
-                onNo={() => setIsDeleteOpen(false)}
-                onYes={() => setIsDeleteOpen(false)}
+                onNo={handleCloseDelete}
+                onYes={handleCloseDelete}
               />
             </div>
           </TabsContent>

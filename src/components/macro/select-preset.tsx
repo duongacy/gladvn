@@ -8,51 +8,41 @@ import {
   SelectGroup,
   SelectItem,
   SelectLabel,
-
   SelectTrigger,
-  SelectValue
+  SelectValue,
 } from "../../components/micro/select";
 import { type Size } from "../../lib/types";
 import { FieldPreset } from "./field-preset";
 
-interface SelectPresetOption {
+type SelectPresetOption = {
   value: string;
   label: React.ReactNode;
-  /** Optional label to display inside the dropdown menu (if different from the trigger label) */
   dropdownLabel?: React.ReactNode;
   disabled?: boolean;
   group?: string;
-}
+};
 
-interface SelectPresetProps {
-  /** Flat list of options. Use the `group` field to group items. */
+type SelectPresetProps = {
   options: SelectPresetOption[];
-  /** Placeholder text when no value is selected. */
   placeholder?: string;
-  /** Controlled value. */
   value?: string;
-  /** Uncontrolled default value. */
   defaultValue?: string;
-  /** Called when the value changes. */
   onValueChange?: (value: string) => void;
-  /** Trigger size variant. */
   size?: Size;
-  /** Disable the select. */
   disabled?: boolean;
-  /** Additional className for the FieldPreset wrapper. */
   className?: string;
   label?: React.ReactNode;
   description?: React.ReactNode;
   errorMessage?: React.ReactNode;
   showError?: boolean;
   id?: string;
-}
+  name?: string;
+  onBlur?: React.FocusEventHandler<HTMLButtonElement>;
+  "data-testid"?: string;
+  prefix?: React.ReactNode;
+  leadingIcon?: React.ReactNode;
+};
 
-/**
- * SelectPreset — A monolithic select for simple use cases.
- * Wraps the composition-based Select parts into a single component
- * driven by an `options` prop. Supports flat and grouped options.
- */
 const SelectPreset = React.forwardRef<
   React.ComponentRef<typeof SelectTrigger>,
   SelectPresetProps
@@ -71,11 +61,44 @@ const SelectPreset = React.forwardRef<
       description,
       errorMessage,
       showError = true,
-      id },
+      id,
+      name,
+      onBlur,
+      "data-testid": dataTestId,
+      prefix,
+      leadingIcon,
+    },
     ref,
   ) => {
     const generatedId = React.useId();
     const inputId = id || generatedId;
+    const leading = prefix ?? leadingIcon;
+
+    const handleValueChange = React.useCallback(
+      (v: string | null) => {
+        if (v !== null) onValueChange?.(v);
+      },
+      [onValueChange],
+    );
+
+    const itemsMap = React.useMemo(
+      () => Object.fromEntries(options.map((opt) => [opt.value, opt.label])),
+      [options],
+    );
+
+    const groupedEntries = React.useMemo(() => {
+      const groups = new Map<string | undefined, SelectPresetOption[]>();
+      for (const opt of options) {
+        const key = opt.group;
+        const list = groups.get(key);
+        if (list) {
+          list.push(opt);
+        } else {
+          groups.set(key, [opt]);
+        }
+      }
+      return Array.from(groups.entries());
+    }, [options]);
 
     return (
       <FieldPreset
@@ -89,75 +112,62 @@ const SelectPreset = React.forwardRef<
         size={size}
       >
         <Select
+          name={name}
           value={value}
           defaultValue={defaultValue}
-          onValueChange={
-            onValueChange &&
-            ((v: string | null) => {
-              if (v !== null) onValueChange(v);
-            })
-          }
+          onValueChange={onValueChange ? handleValueChange : undefined}
           disabled={disabled}
-          items={Object.fromEntries(
-            options.map((opt) => [opt.value, opt.label]),
-          )}
+          items={itemsMap}
         >
           <SelectTrigger
             ref={ref}
             id={inputId}
             size={size}
+            data-testid={dataTestId}
+            onBlur={onBlur}
             aria-invalid={!!errorMessage || undefined}
           >
+            {leading && (
+              <span
+                data-slot="select-prefix"
+                className="flex shrink-0 items-center text-neutral-500 dark:text-neutral-400 [:where(&_svg)]:size-4"
+              >
+                {leading}
+              </span>
+            )}
             <SelectValue placeholder={placeholder} />
           </SelectTrigger>
-          
-            <SelectContent>
-                {(() => {
-                  const groups = new Map<
-                    string | undefined,
-                    SelectPresetOption[]
-                  >();
-                  options.forEach((opt) => {
-                    const key = opt.group;
-                    if (!groups.has(key)) {
-                      groups.set(key, []);
-                    }
-                    groups.get(key)!.push(opt);
-                  });
 
-                  return Array.from(groups.entries()).map(
-                    ([groupLabel, opts]) => {
-                      if (groupLabel) {
-                        return (
-                          <SelectGroup key={groupLabel}>
-                            <SelectLabel>{groupLabel}</SelectLabel>
-                            {opts.map((opt) => (
-                              <SelectItem
-                                key={opt.value}
-                                value={opt.value}
-                                disabled={opt.disabled}
-                              >
-                                {opt.dropdownLabel || opt.label}
-                              </SelectItem>
-                            ))}
-                          </SelectGroup>
-                        );
-                      }
-                      
-                      return opts.map((opt) => (
-                        <SelectItem
-                          key={opt.value}
-                          value={opt.value}
-                          disabled={opt.disabled}
-                        >
-                          {opt.dropdownLabel || opt.label}
-                        </SelectItem>
-                      ));
-                    },
-                  );
-                })()}
-            </SelectContent>
-          
+          <SelectContent>
+            {groupedEntries.map(([groupLabel, opts]) => {
+              if (groupLabel) {
+                return (
+                  <SelectGroup key={groupLabel}>
+                    <SelectLabel>{groupLabel}</SelectLabel>
+                    {opts.map((opt) => (
+                      <SelectItem
+                        key={opt.value}
+                        value={opt.value}
+                        disabled={opt.disabled}
+                      >
+                        {opt.dropdownLabel || opt.label}
+                      </SelectItem>
+                    ))}
+                  </SelectGroup>
+                );
+              }
+
+              return opts.map((opt) => (
+                <SelectItem
+                  key={opt.value}
+                  value={opt.value}
+                  disabled={opt.disabled}
+                >
+                  {opt.dropdownLabel || opt.label}
+                </SelectItem>
+              ));
+            })}
+          </SelectContent>
         </Select>
       </FieldPreset>
     );

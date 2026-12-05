@@ -72,4 +72,26 @@ describe("SelectPreset", () => {
     const option = screen.getByRole("option", { name: "React" });
     expect(option.closest(".dark")).toBeInTheDocument();
   });
+
+  it("renders prefix and forwards data-testid and onBlur", async () => {
+    const user = userEvent.setup();
+    const onBlur = vi.fn();
+
+    render(
+      <SelectPreset
+        label="Framework"
+        data-testid="select-framework"
+        onBlur={onBlur}
+        prefix={<span data-testid="select-prefix-icon">#</span>}
+        options={SAMPLE_OPTIONS}
+      />,
+    );
+
+    const trigger = screen.getByTestId("select-framework");
+    expect(screen.getByTestId("select-prefix-icon")).toBeInTheDocument();
+
+    trigger.focus();
+    await user.tab();
+    expect(onBlur).toHaveBeenCalledTimes(1);
+  });
 });

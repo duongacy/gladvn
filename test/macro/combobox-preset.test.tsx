@@ -84,4 +84,24 @@ describe("ComboboxPreset", () => {
       screen.getByRole("option", { name: "Seoul" }).closest(".dark"),
     ).toBeInTheDocument();
   });
+
+  it("provides accessible aria-labels without visible label and avoids leaking raw async UUIDs", () => {
+    render(
+      <ComboboxPreset
+        data-testid="combo-async"
+        placeholder="Choose user"
+        loadingPlaceholder="Loading user..."
+        value="550e8400-e29b-41d4-a716-446655440000"
+        options={[]}
+      />,
+    );
+
+    const input = screen.getByTestId("combo-async") as HTMLInputElement;
+    expect(input).toHaveAttribute("aria-label", "Choose user");
+    expect(input).toHaveAttribute("placeholder", "Loading user...");
+    expect(input.value).toBe("");
+    expect(
+      screen.getByRole("button", { name: "Toggle options" }),
+    ).toBeInTheDocument();
+  });
 });

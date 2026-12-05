@@ -19,12 +19,6 @@ import {
   ComboboxValue,
   useComboboxContext,
 } from "../../components/micro/combobox";
-
-import {
-  InputGroup,
-  InputGroupAddon,
-  InputGroupInput,
-} from "../../components/micro/input-group";
 import {
   Field,
   FieldContent,
@@ -32,19 +26,25 @@ import {
   FieldError,
   FieldLabel,
 } from "../../components/micro/field";
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
+} from "../../components/micro/input-group";
 import { type Size } from "../../lib/types";
 
-export interface ComboboxOption {
+export type ComboboxOption = {
   label: string;
   value: string;
   disabled?: boolean;
-}
+};
 
-interface ComboboxPresetBaseProps {
+type ComboboxPresetBaseProps = {
   options: ComboboxOption[];
   defaultValue?: string;
   placeholder?: string;
   searchPlaceholder?: string;
+  loadingPlaceholder?: string;
   emptyText?: string;
   className?: string;
   disabled?: boolean;
@@ -53,10 +53,16 @@ interface ComboboxPresetBaseProps {
   errorMessage?: React.ReactNode;
   showError?: boolean;
   id?: string;
+  name?: string;
   size?: Size;
   inputValue?: string;
   onInputValueChange?: (value: string) => void;
-}
+  onBlur?: React.FocusEventHandler<HTMLInputElement>;
+  "data-testid"?: string;
+  triggerAriaLabel?: string;
+  clearAriaLabel?: string;
+  inputAriaLabel?: string;
+};
 
 type ComboboxPresetSingleProps = ComboboxPresetBaseProps & {
   multiple?: false;
@@ -83,6 +89,7 @@ const ComboboxPreset = React.forwardRef<HTMLInputElement, ComboboxPresetProps>(
       onValueChange,
       placeholder = "Select an option",
       searchPlaceholder,
+      loadingPlaceholder = "Loading...",
       emptyText = "No results found.",
       className,
       disabled,
@@ -91,10 +98,16 @@ const ComboboxPreset = React.forwardRef<HTMLInputElement, ComboboxPresetProps>(
       errorMessage,
       showError = true,
       id,
+      name,
       size = "md",
       multiple,
       inputValue,
       onInputValueChange,
+      onBlur,
+      "data-testid": dataTestId,
+      triggerAriaLabel,
+      clearAriaLabel = "Clear selection",
+      inputAriaLabel,
     },
     ref,
   ) => {
@@ -106,6 +119,32 @@ const ComboboxPreset = React.forwardRef<HTMLInputElement, ComboboxPresetProps>(
     const ariaDescribedBy =
       [descriptionId, errorId].filter(Boolean).join(" ") || undefined;
 
+    const labelText = typeof label === "string" ? label : undefined;
+    const resolvedTriggerAriaLabel =
+      triggerAriaLabel ??
+      (labelText ? `Toggle ${labelText}` : "Toggle options");
+    const resolvedInputAriaLabel =
+      inputAriaLabel ?? (!label ? (placeholder || "Select an option") : undefined);
+
+    const hasUnresolvedSingleValue =
+      !multiple &&
+      typeof value === "string" &&
+      value.length > 0 &&
+      !options.some((o) => o.value === value);
+
+    const resolvedPlaceholder = hasUnresolvedSingleValue
+      ? loadingPlaceholder
+      : placeholder || searchPlaceholder;
+
+    const itemToStringLabel = React.useCallback(
+      (val: unknown) => {
+        if (val == null) return "";
+        const match = options.find((o) => o.value === val);
+        return match ? match.label : "";
+      },
+      [options],
+    );
+
     return (
       <Field
         className={className}
@@ -116,12 +155,10 @@ const ComboboxPreset = React.forwardRef<HTMLInputElement, ComboboxPresetProps>(
         {label && <FieldLabel htmlFor={inputId}>{label}</FieldLabel>}
         <FieldContent>
           <Combobox
+            name={name}
             items={options}
             filter={null}
-            itemToStringLabel={(val) =>
-              options.find((o) => o.value === val)?.label ??
-              (typeof val === "string" ? val : String(val ?? ""))
-            }
+            itemToStringLabel={itemToStringLabel}
             value={value as never}
             defaultValue={defaultValue as never}
             onValueChange={onValueChange as never}
@@ -129,18 +166,24 @@ const ComboboxPreset = React.forwardRef<HTMLInputElement, ComboboxPresetProps>(
             multiple={multiple as never}
             inputValue={inputValue}
             onInputValueChange={onInputValueChange}
+            className="flex flex-col"
           >
             <ComboboxPresetInner
               ref={ref}
               inputId={inputId}
               size={size}
-              placeholder={placeholder || searchPlaceholder}
+              placeholder={resolvedPlaceholder}
               ariaInvalid={!!errorMessage || undefined}
               ariaDescribedBy={ariaDescribedBy}
               disabled={disabled}
               multiple={!!multiple}
               options={options}
-              value={value}
+              onBlur={onBlur}
+              dataTestId={dataTestId}
+              triggerAriaLabel={resolvedTriggerAriaLabel}
+              clearAriaLabel={clearAriaLabel}
+              inputAriaLabel={resolvedInputAriaLabel}
+              loadingPlaceholder={loadingPlaceholder}
             />
 
             <ComboboxContent>
@@ -164,9 +207,7 @@ const ComboboxPreset = React.forwardRef<HTMLInputElement, ComboboxPresetProps>(
           </Combobox>
         </FieldContent>
         {description && (
-          <FieldDescription id={descriptionId}>
-            {description}
-          </FieldDescription>
+          <FieldDescription id={descriptionId}>{description}</FieldDescription>
         )}
         {showError && errorMessage && (
           <FieldError id={errorId}>{errorMessage}</FieldError>
@@ -190,7 +231,12 @@ const ComboboxPresetInner = React.forwardRef<
     disabled?: boolean;
     multiple: boolean;
     options: ComboboxOption[];
-    value?: string | string[] | null;
+    onBlur?: React.FocusEventHandler<HTMLInputElement>;
+    dataTestId?: string;
+    triggerAriaLabel: string;
+    clearAriaLabel: string;
+    inputAriaLabel?: string;
+    loadingPlaceholder: string;
   }
 >(
   (
@@ -203,7 +249,12 @@ const ComboboxPresetInner = React.forwardRef<
       disabled,
       multiple,
       options,
-      value,
+      onBlur,
+      dataTestId,
+      triggerAriaLabel,
+      clearAriaLabel,
+      inputAriaLabel,
+      loadingPlaceholder,
     },
     ref,
   ) => {
@@ -211,33 +262,30 @@ const ComboboxPresetInner = React.forwardRef<
 
     if (multiple) {
       return (
-        <ComboboxChips
-          ref={(node: HTMLDivElement | null) => {
-            setAnchor(node);
-            if (typeof ref === "function") ref(null);
-            else if (ref) ref.current = null;
-          }}
-          size={size}
-          className="w-full"
-        >
+        <ComboboxChips ref={setAnchor} size={size}>
           <ComboboxValue>
             {(values: string[]) => (
               <React.Fragment>
                 {(values ?? []).map((v) => {
                   const opt = options.find((o) => o.value === v);
+                  const chipLabel = opt?.label ?? loadingPlaceholder;
                   return (
                     <ComboboxChip
                       key={v}
                       value={v}
-                      removeLabel={`Remove ${opt?.label ?? v}`}
+                      removeLabel={`Remove ${chipLabel}`}
                     >
-                      {opt?.label ?? v}
+                      {chipLabel}
                     </ComboboxChip>
                   );
                 })}
                 <ComboboxChipsInput
+                  ref={ref}
                   id={inputId}
+                  data-testid={dataTestId}
+                  onBlur={onBlur}
                   placeholder={(values ?? []).length > 0 ? "" : placeholder}
+                  aria-label={inputAriaLabel}
                   aria-invalid={ariaInvalid}
                   aria-describedby={ariaDescribedBy}
                   disabled={disabled}
@@ -250,34 +298,28 @@ const ComboboxPresetInner = React.forwardRef<
     }
 
     return (
-      <InputGroup
-        ref={setAnchor}
-        size={size}
-        className="w-full"
-      >
+      <InputGroup ref={setAnchor} size={size}>
         <ComboboxInput
           ref={ref}
           id={inputId}
+          data-testid={dataTestId}
+          onBlur={onBlur}
           placeholder={placeholder}
+          aria-label={inputAriaLabel}
           aria-invalid={ariaInvalid}
           aria-describedby={ariaDescribedBy}
           render={<InputGroupInput disabled={disabled} />}
         />
-        <InputGroupAddon align="end" className="h-full py-0 gap-0.5 pr-1">
-          {/*
-            ComboboxClear exposes data-visible when it has a value to clear.
-            We use group-has-[[data-slot=combobox-clear][data-visible]] to hide Chevron
-            when Clear is visible — no manual hasValue tracking needed.
-          */}
+        <InputGroupAddon align="end" className="h-full gap-0.5 py-0 pr-1">
           <ComboboxDropdownIcon
+            aria-label={triggerAriaLabel}
             className="group-has-[[data-slot=combobox-clear][data-visible]]/input-group:hidden"
             disabled={disabled}
           />
-          <ComboboxClear disabled={disabled} />
+          <ComboboxClear aria-label={clearAriaLabel} disabled={disabled} />
         </InputGroupAddon>
       </InputGroup>
     );
   },
 );
 ComboboxPresetInner.displayName = "ComboboxPresetInner";
-

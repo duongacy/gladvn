@@ -89,8 +89,9 @@ function ComboboxFormPreview({ globalSize }: { globalSize: Size }) {
   });
 
   const handleFormSubmit = React.useCallback(
-    form.handleSubmit((v) => alert(JSON.stringify(v))),
-    [form.handleSubmit],
+    (e: React.FormEvent<HTMLFormElement>) =>
+      form.handleSubmit((v) => alert(JSON.stringify(v)))(e),
+    [form],
   );
 
   return (

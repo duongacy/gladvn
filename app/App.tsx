@@ -37,11 +37,22 @@ function ComponentViewer({ id }: { id: string }) {
   );
 }
 
+const blockCache = new Map<
+  string,
+  React.LazyExoticComponent<React.ComponentType>
+>();
+
+function getLazyBlock(blockId: string) {
+  let cached = blockCache.get(blockId);
+  if (!cached) {
+    cached = lazy(() => import(`../src/components/blocks/${blockId}.tsx`));
+    blockCache.set(blockId, cached);
+  }
+  return cached;
+}
+
 function PreviewViewer({ blockId }: { blockId: string }) {
-  const Block = useMemo(
-    () => lazy(() => import(`../src/components/blocks/${blockId}.tsx`)),
-    [blockId],
-  );
+  const Block = getLazyBlock(blockId);
 
   return (
     <Suspense

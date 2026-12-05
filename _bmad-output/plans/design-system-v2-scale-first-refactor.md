@@ -2,7 +2,7 @@
 
 **Role:** Principal Design System Engineer responsible for upgrading `@gladvn` across `src/styles/*`, `src/components/micro/*`, `src/components/macro/*`, `src/components/blocks/*`, `app/*`, and test suites.
 **Baseline Branch:** `main` (`v0.2.72`)
-**Status:** In Progress (29 / 31 batches completed)
+**Status:** In Progress (30 / 31 batches completed)
 
 ---
 
@@ -184,7 +184,7 @@ Every single file in `src/components/micro/*` and `src/components/macro/*` must 
 - [x] **Batch 3.10 — Showcases Group 6 & Blocks (11):** `carousel.tsx`, `chart.tsx`, `resizable.tsx`, `sidebar.tsx`, `theme-provider.tsx`, `auth-form-block.tsx`, `auth-recovery-block.tsx`, `auth-split-block.tsx`, `dashboard-block.tsx`, `pricing-block.tsx`, `settings-block.tsx` (+ `app/config/data.ts` if needed).
 
 ### Phase 4 — Final Verification, Visual QA & Handoff (2 Batches)
-- [ ] **Batch 4.1 — Full Static, Compiler, Build & Test Audit:** Verify 0 legacy tokens, 0 uncolored borders/divides/rings, 0 ternaries in `className`/`cn()`, 0 root `w-full` in `micro`/`macro`, 0 3-layer violations; remove `@radix-ui/react-dialog` if unused; pass `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm build`, and library build with `babel-plugin-react-compiler` (0 `CompileError` / bailout).
+- [x] **Batch 4.1 — Full Static, Compiler, Build & Test Audit:** Verify 0 legacy tokens, 0 uncolored borders/divides/rings, 0 ternaries in `className`/`cn()`, 0 root `w-full` in `micro`/`macro`, 0 3-layer violations; remove `@radix-ui/react-dialog` if unused; pass `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm build`, and library build with `babel-plugin-react-compiler` (0 `CompileError` / bailout).
 - [ ] **Batch 4.2 — Visual QA (Light & Dark × Desktop `1440×900` & Mobile `375×812`) & Final Report:** Inspect `Field` in 2–3 col grids, `Card` with/without `CardHeader`, concentric `Tabs` without weight shift, `Dialog`/`Sheet` at `375px`, `SelectPreset` with `prefix` & long options, `Empty` dashed border, `DatePicker` inside `<form>`, `PasswordInputPreset`, `TablePreset` (sticky header, overlay scrollbar offset, empty state, anchored pagination, `tabs`/`filter`/`banner`/`isFetching`), and WCAG 2.1 contrast + axe-core checks (`button-name`, `scrollable-region-focusable`, `color-contrast` on `Button`); deliver 100% component audit table (54 micro + 26 macro), file-by-file summary, and consumer Migration Guide.
 
 ---

@@ -1,10 +1,3 @@
-/**
- * ✅ AUDITED & REFACTORED
- * - Design System Compliant (22 Commandments)
- * - WCAG AAA/AA
- * - Form Control Parity
- * - CSS Delegated Logic
- */
 import * as React from "react";
 
 import {
@@ -17,30 +10,23 @@ import { Button } from "../../components/micro/button";
 import type { Size } from "../../lib/types";
 import { cn } from "../../lib/utils";
 
-
-
-/**
- * @description Pagination with page navigation, next and previous links.
- * @requires PaginationContent, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious
- */
-const Pagination = React.forwardRef<
-  HTMLElement,
-  React.ComponentProps<"nav">
->(function Pagination({ className, ...props }, ref) {
-  return (
-    <nav
-      ref={ref}
-      role="navigation"
-      aria-label="pagination"
-      data-slot="pagination"
-      className={cn(
-        "group/pagination mx-auto flex justify-center",
-        className,
-      )}
-      {...props}
-    />
-  );
-});
+const Pagination = React.forwardRef<HTMLElement, React.ComponentProps<"nav">>(
+  function Pagination({ className, ...props }, ref) {
+    return (
+      <nav
+        ref={ref}
+        role="navigation"
+        aria-label="pagination"
+        data-slot="pagination"
+        className={cn(
+          "group/pagination mx-auto flex justify-center",
+          className,
+        )}
+        {...props}
+      />
+    );
+  },
+);
 Pagination.displayName = "Pagination";
 
 const PaginationContent = React.forwardRef<
@@ -81,6 +67,7 @@ const PaginationLink = React.forwardRef<
   return (
     <Button
       variant={isActive ? "outline" : "ghost"}
+      color="secondary"
       size={size}
       className={className}
       nativeButton={false}
@@ -162,7 +149,7 @@ const PaginationEllipsis = React.forwardRef<
       aria-hidden
       data-slot="pagination-ellipsis"
       className={cn(
-        "flex items-center justify-center",
+        "flex items-center justify-center text-neutral-500 dark:text-neutral-400",
         {
           "size-7 [:where(&>svg)]:size-3": size === "sm",
           "size-9 [:where(&>svg)]:size-4": size === "md",
@@ -194,4 +181,3 @@ export type {
   PaginationNextProps,
   PaginationEllipsisProps,
 };
-

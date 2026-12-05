@@ -1,10 +1,3 @@
-/**
- * ✅ AUDITED & REFACTORED
- * - Design System Compliant (22 Commandments)
- * - WCAG AAA/AA
- * - Form Control Parity
- * - CSS Delegated Logic
- */
 import * as React from "react";
 
 import { mergeProps } from "@base-ui/react/merge-props";
@@ -13,18 +6,6 @@ import { ChevronRightIcon, MoreHorizontalIcon } from "lucide-react";
 
 import { cn } from "../../lib/utils";
 
-/**
- * @description Displays the path to the current resource using a hierarchy of links.
- * @requires BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbSeparator, BreadcrumbPage
- * @example
- * <Breadcrumb>
- *   <BreadcrumbList>
- *     <BreadcrumbItem><BreadcrumbLink href="/">Home</BreadcrumbLink></BreadcrumbItem>
- *     <BreadcrumbSeparator />
- *     <BreadcrumbItem><BreadcrumbPage>Current</BreadcrumbPage></BreadcrumbItem>
- *   </BreadcrumbList>
- * </Breadcrumb>
- */
 const Breadcrumb = React.forwardRef<HTMLElement, React.ComponentProps<"nav">>(
   ({ className, ...props }, ref) => {
     return (
@@ -49,7 +30,7 @@ const BreadcrumbList = React.forwardRef<
       ref={ref}
       data-slot="breadcrumb-list"
       className={cn(
-        "flex flex-wrap items-center gap-1.5 text-sm wrap-break-word text-muted-foreground",
+        "flex flex-wrap items-center gap-1.5 text-sm wrap-break-word text-neutral-500 dark:text-neutral-400",
         className,
       )}
       {...props}
@@ -79,10 +60,13 @@ const BreadcrumbLink = React.forwardRef<HTMLAnchorElement, BreadcrumbLinkProps>(
   ({ className, render, ...props }, ref) => {
     return useRender({
       defaultTagName: "a",
+      ref,
       props: mergeProps<"a">(
         {
-          ref,
-          className: cn("transition-colors hover:text-foreground", className),
+          className: cn(
+            "text-neutral-600 transition-colors hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100",
+            className,
+          ),
         },
         props,
       ),
@@ -106,7 +90,7 @@ const BreadcrumbPage = React.forwardRef<
       role="link"
       aria-disabled="true"
       aria-current="page"
-      className={cn("font-normal text-foreground", className)}
+      className={cn("font-normal text-neutral-900 dark:text-neutral-100", className)}
       {...props}
     />
   );
@@ -123,7 +107,7 @@ const BreadcrumbSeparator = React.forwardRef<
       data-slot="breadcrumb-separator"
       role="presentation"
       aria-hidden="true"
-      className={cn(className)}
+      className={cn("text-neutral-400 dark:text-neutral-500", className)}
       {...props}
     >
       {children ?? <ChevronRightIcon className="size-3.5" />}
@@ -142,7 +126,10 @@ const BreadcrumbEllipsis = React.forwardRef<
       data-slot="breadcrumb-ellipsis"
       role="presentation"
       aria-hidden="true"
-      className={cn("flex size-5 items-center justify-center", className)}
+      className={cn(
+        "flex size-5 items-center justify-center text-neutral-500 dark:text-neutral-400",
+        className,
+      )}
       {...props}
     >
       <MoreHorizontalIcon className="size-4" />
@@ -159,5 +146,5 @@ export {
   BreadcrumbLink,
   BreadcrumbList,
   BreadcrumbPage,
-  BreadcrumbSeparator
+  BreadcrumbSeparator,
 };

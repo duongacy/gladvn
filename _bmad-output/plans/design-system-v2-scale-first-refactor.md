@@ -2,7 +2,7 @@
 
 **Role:** Principal Design System Engineer responsible for upgrading `@gladvn` across `src/styles/*`, `src/components/micro/*`, `src/components/macro/*`, `src/components/blocks/*`, `app/*`, and test suites.
 **Baseline Branch:** `main` (`v0.2.72`)
-**Status:** In Progress (6 / 31 batches completed)
+**Status:** In Progress (7 / 31 batches completed)
 
 ---
 
@@ -155,7 +155,7 @@ Every single file in `src/components/micro/*` and `src/components/macro/*` must 
 - [x] **Batch 1.2 — Structural & Layout (5):** `card.tsx`, `aspect-ratio.tsx`, `collapsible.tsx`, `direction.tsx`, `theme-provider.tsx` (+ related `*.test.tsx`).
 - [x] **Batch 1.3 — Form Controls I (5):** `label.tsx`, `field.tsx`, `input.tsx`, `textarea.tsx`, `input-group.tsx` (+ related `*.test.tsx`).
 - [x] **Batch 1.4 — Form Controls II (5):** `checkbox.tsx`, `radio-group.tsx`, `switch.tsx`, `slider.tsx`, `input-otp.tsx` (+ related `*.test.tsx`).
-- [ ] **Batch 1.5 — Toggle & Navigation I (5):** `toggle.tsx`, `toggle-group.tsx`, `tabs.tsx`, `breadcrumb.tsx`, `pagination.tsx` (+ related `*.test.tsx`).
+- [x] **Batch 1.5 — Toggle & Navigation I (5):** `toggle.tsx`, `toggle-group.tsx`, `tabs.tsx`, `breadcrumb.tsx`, `pagination.tsx` (+ related `*.test.tsx`).
 - [ ] **Batch 1.6 — Feedback & Status (5):** `alert.tsx`, `empty.tsx`, `progress.tsx`, `skeleton.tsx`, `sonner.tsx` (+ related `*.test.tsx`).
 - [ ] **Batch 1.7 — Display & Data (5):** `avatar.tsx`, `accordion.tsx`, `item.tsx`, `table.tsx`, `scroll-area.tsx` (+ related `*.test.tsx`).
 - [ ] **Batch 1.8 — Overlays I (5):** `dialog.tsx`, `confirm.tsx`, `sheet.tsx`, `drawer.tsx`, `tooltip.tsx` (+ related `*.test.tsx`).

@@ -1,10 +1,3 @@
-/**
- * ✅ AUDITED & REFACTORED
- * - Design System Compliant (22 Commandments)
- * - WCAG AAA/AA
- * - Form Control Parity
- * - CSS Delegated Logic
- */
 "use client";
 
 import * as React from "react";
@@ -12,14 +5,16 @@ import * as React from "react";
 import { Toggle as TogglePrimitive } from "@base-ui/react/toggle";
 import { type VariantProps, cva } from "class-variance-authority";
 
+import { cn } from "../../lib/utils";
+
 const toggleVariants = cva(
-  "group/toggle inline-flex items-center justify-center rounded-lg text-sm font-medium whitespace-nowrap transition-all outline-none hover:bg-muted hover:text-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-offset-1 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:focus-visible:border-destructive aria-invalid:focus-visible:ring-3 aria-invalid:focus-visible:ring-destructive/50 dark:aria-invalid:focus-visible:ring-destructive/50 aria-pressed:bg-muted aria-pressed:text-foreground data-pressed:bg-muted data-pressed:text-foreground [&>svg]:pointer-events-none [&>svg]:shrink-0 [:where(&>svg)]:size-4 bg-transparent",
+  "group/toggle inline-flex items-center justify-center rounded-lg border border-transparent bg-transparent text-sm font-medium whitespace-nowrap text-neutral-700 transition-colors outline-none hover:bg-neutral-100 hover:text-neutral-900 focus-visible:border-primary-600 focus-visible:ring-3 focus-visible:ring-primary-500/20 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive-500 aria-invalid:focus-visible:border-destructive-600 aria-invalid:focus-visible:ring-3 aria-invalid:focus-visible:ring-destructive-500/20 aria-pressed:bg-neutral-100 aria-pressed:text-neutral-900 data-pressed:bg-neutral-100 data-pressed:text-neutral-900 dark:text-neutral-300 dark:hover:bg-neutral-800 dark:hover:text-neutral-100 dark:focus-visible:border-primary-400 dark:focus-visible:ring-primary-400/25 dark:aria-invalid:border-destructive-500 dark:aria-invalid:focus-visible:border-destructive-400 dark:aria-invalid:focus-visible:ring-destructive-400/25 dark:aria-pressed:bg-neutral-800 dark:aria-pressed:text-neutral-100 dark:data-pressed:bg-neutral-800 dark:data-pressed:text-neutral-100 [&>svg]:pointer-events-none [&>svg]:shrink-0 [:where(&>svg)]:size-4",
   {
     variants: {
       variant: {
         default: "",
         outline:
-          "border border-input bg-transparent hover:bg-muted hover:text-foreground",
+          "border-neutral-200 bg-white text-neutral-700 hover:border-neutral-300 hover:bg-neutral-50 hover:text-neutral-900 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:border-neutral-600 dark:hover:bg-neutral-800 dark:hover:text-neutral-100",
       },
       size: {
         sm: "h-7 min-w-7 gap-1 px-2.5 text-xs [:where(&>svg)]:size-3.5",
@@ -32,13 +27,6 @@ const toggleVariants = cva(
 
 type ToggleProps = TogglePrimitive.Props & VariantProps<typeof toggleVariants>;
 
-/**
- * @description A two-state button that can be either on or off.
- * @example
- * <Toggle aria-label="Toggle italic">
- *   <ItalicIcon />
- * </Toggle>
- */
 const Toggle = React.forwardRef<HTMLButtonElement, ToggleProps>(function Toggle(
   { className, variant = "default", size = "md", ...props },
   ref,
@@ -47,7 +35,7 @@ const Toggle = React.forwardRef<HTMLButtonElement, ToggleProps>(function Toggle(
     <TogglePrimitive
       ref={ref}
       data-slot="toggle"
-      className={toggleVariants({ variant, size, className })}
+      className={cn(toggleVariants({ variant, size }), className)}
       {...props}
     />
   );
@@ -56,4 +44,3 @@ Toggle.displayName = "Toggle";
 
 export { Toggle, toggleVariants };
 export type { ToggleProps };
-

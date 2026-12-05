@@ -1,10 +1,3 @@
-/**
- * ✅ AUDITED & REFACTORED
- * - Design System Compliant (22 Commandments)
- * - WCAG AAA/AA
- * - Form Control Parity
- * - CSS Delegated Logic
- */
 "use client";
 
 import * as React from "react";
@@ -13,8 +6,8 @@ import { Toggle as TogglePrimitive } from "@base-ui/react/toggle";
 import { ToggleGroup as ToggleGroupPrimitive } from "@base-ui/react/toggle-group";
 import { type VariantProps } from "class-variance-authority";
 
-import { toggleVariants } from "./toggle";
 import { cn } from "../../lib/utils";
+import { toggleVariants } from "./toggle";
 
 type ToggleGroupContextValue = VariantProps<typeof toggleVariants> & {
   spacing?: number;
@@ -37,14 +30,6 @@ type ToggleGroupProps = ToggleGroupPrimitive.Props &
 type ToggleGroupItemProps = TogglePrimitive.Props &
   VariantProps<typeof toggleVariants>;
 
-/**
- * @description A set of two-state buttons that can be toggled on or off.
- * @requires ToggleGroupItem
- * @example
- * <ToggleGroup>
- *   <ToggleGroupItem value="a">A</ToggleGroupItem>
- * </ToggleGroup>
- */
 const ToggleGroup = React.forwardRef<HTMLDivElement, ToggleGroupProps>(
   function ToggleGroup(
     {
@@ -58,6 +43,11 @@ const ToggleGroup = React.forwardRef<HTMLDivElement, ToggleGroupProps>(
     },
     ref,
   ) {
+    const contextValue = React.useMemo(
+      () => ({ variant, size, spacing, orientation }),
+      [variant, size, spacing, orientation],
+    );
+
     return (
       <ToggleGroupPrimitive
         ref={ref}
@@ -73,9 +63,7 @@ const ToggleGroup = React.forwardRef<HTMLDivElement, ToggleGroupProps>(
         )}
         {...props}
       >
-        <ToggleGroupContext.Provider
-          value={{ variant, size, spacing, orientation }}
-        >
+        <ToggleGroupContext.Provider value={contextValue}>
           {children}
         </ToggleGroupContext.Provider>
       </ToggleGroupPrimitive>
@@ -101,7 +89,7 @@ const ToggleGroupItem = React.forwardRef<
       data-size={context.size ?? size}
       data-spacing={context.spacing}
       className={cn(
-        "shrink-0 group-data-[spacing=0]/toggle-group:rounded-none group-data-[spacing=0]/toggle-group:px-2 focus:z-10 focus-visible:z-10 group-data-[spacing=0]/toggle-group:has-data-[icon=inline-end]:pr-1.5 group-data-[spacing=0]/toggle-group:has-data-[icon=inline-start]:pl-1.5 group-data-horizontal/toggle-group:data-[spacing=0]:first:rounded-l-lg group-data-vertical/toggle-group:data-[spacing=0]:first:rounded-t-lg group-data-horizontal/toggle-group:data-[spacing=0]:last:rounded-r-lg group-data-vertical/toggle-group:data-[spacing=0]:last:rounded-b-lg group-data-horizontal/toggle-group:data-[spacing=0]:data-[variant=outline]:border-l-0 group-data-vertical/toggle-group:data-[spacing=0]:data-[variant=outline]:border-t-0 group-data-horizontal/toggle-group:data-[spacing=0]:data-[variant=outline]:first:border-l group-data-vertical/toggle-group:data-[spacing=0]:data-[variant=outline]:first:border-t",
+        "shrink-0 focus:z-10 focus-visible:z-10 group-data-[spacing=0]/toggle-group:rounded-none group-data-[spacing=0]/toggle-group:px-2 group-data-[spacing=0]/toggle-group:has-data-[icon=inline-end]:pr-1.5 group-data-[spacing=0]/toggle-group:has-data-[icon=inline-start]:pl-1.5 group-data-horizontal/toggle-group:data-[spacing=0]:first:rounded-l-lg group-data-vertical/toggle-group:data-[spacing=0]:first:rounded-t-lg group-data-horizontal/toggle-group:data-[spacing=0]:last:rounded-r-lg group-data-vertical/toggle-group:data-[spacing=0]:last:rounded-b-lg group-data-horizontal/toggle-group:data-[spacing=0]:data-[variant=outline]:border-l-0 group-data-vertical/toggle-group:data-[spacing=0]:data-[variant=outline]:border-t-0 group-data-horizontal/toggle-group:data-[spacing=0]:data-[variant=outline]:first:border-l group-data-vertical/toggle-group:data-[spacing=0]:data-[variant=outline]:first:border-t",
         toggleVariants({
           variant: context.variant ?? variant,
           size: context.size ?? size,
@@ -118,4 +106,3 @@ ToggleGroupItem.displayName = "ToggleGroupItem";
 
 export { ToggleGroup, ToggleGroupItem };
 export type { ToggleGroupProps, ToggleGroupItemProps };
-

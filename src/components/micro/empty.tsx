@@ -1,26 +1,9 @@
-/**
- * ✅ AUDITED & REFACTORED
- * - Design System Compliant (22 Commandments)
- * - WCAG AAA/AA
- * - Form Control Parity
- * - CSS Delegated Logic
- */
 import * as React from "react";
 
 import { type VariantProps, cva } from "class-variance-authority";
 
 import { cn } from "../../lib/utils";
 
-/**
- * @description A placeholder state component for empty data.
- * @requires EmptyHeader, EmptyTitle, EmptyDescription, EmptyMedia, EmptyContent, EmptyAction
- * @example
- * <Empty>
- *   <EmptyHeader>
- *     <EmptyTitle>No data</EmptyTitle>
- *   </EmptyHeader>
- * </Empty>
- */
 const Empty = React.forwardRef<
   HTMLDivElement,
   React.ComponentPropsWithoutRef<"div">
@@ -29,7 +12,7 @@ const Empty = React.forwardRef<
     ref={ref}
     data-slot="empty"
     className={cn(
-      "flex min-w-0 flex-1 flex-col items-center justify-center gap-4 rounded-xl border-dashed p-6 text-center text-balance",
+      "flex min-w-0 flex-1 flex-col items-center justify-center gap-4 rounded-xl border border-dashed border-neutral-200 p-6 text-center text-balance dark:border-neutral-800",
       className,
     )}
     {...props}
@@ -55,7 +38,7 @@ const emptyMediaVariants = cva(
   {
     variants: {
       variant: {
-        icon: "flex size-8 shrink-0 items-center justify-center rounded-lg bg-muted text-foreground [:where(&_svg)]:size-4",
+        icon: "flex size-8 shrink-0 items-center justify-center rounded-lg bg-neutral-100 text-neutral-700 dark:bg-neutral-800 dark:text-neutral-200 [:where(&_svg)]:size-4",
       },
     },
   },
@@ -70,7 +53,7 @@ const EmptyMedia = React.forwardRef<
     ref={ref}
     data-slot="empty-icon"
     data-variant={variant}
-    className={cn(emptyMediaVariants({ variant, className }))}
+    className={cn(emptyMediaVariants({ variant }), className)}
     {...props}
   />
 ));
@@ -83,7 +66,10 @@ const EmptyTitle = React.forwardRef<
   <h3
     ref={ref}
     data-slot="empty-title"
-    className={cn("font-heading text-sm font-medium tracking-tight", className)}
+    className={cn(
+      "font-heading text-sm font-medium tracking-tight text-neutral-900 dark:text-neutral-100",
+      className,
+    )}
     {...props}
   />
 ));
@@ -97,7 +83,7 @@ const EmptyDescription = React.forwardRef<
     ref={ref}
     data-slot="empty-description"
     className={cn(
-      "text-sm/relaxed text-muted-foreground [&_a]:underline [&_a]:underline-offset-4 [&_a:hover]:text-primary",
+      "text-sm/relaxed text-neutral-500 dark:text-neutral-400 [&_a]:underline [&_a]:underline-offset-4 [&_a:hover]:text-primary-600 dark:[&_a:hover]:text-primary-400",
       className,
     )}
     {...props}
@@ -141,5 +127,5 @@ export {
   EmptyDescription,
   EmptyHeader,
   EmptyMedia,
-  EmptyTitle
+  EmptyTitle,
 };

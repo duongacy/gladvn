@@ -1,19 +1,7 @@
-/**
- * ✅ AUDITED & REFACTORED
- * - Design System Compliant (22 Commandments)
- * - WCAG AAA/AA
- * - Form Control Parity
- * - CSS Delegated Logic
- */
 import * as React from "react";
 
 import { cn } from "../../lib/utils";
 
-/**
- * @description Use to show a placeholder while content is loading.
- * @example
- * <Skeleton className="w-25 h-5 rounded-full" />
- */
 const Skeleton = React.forwardRef<
   HTMLDivElement,
   React.ComponentPropsWithoutRef<"div">
@@ -21,7 +9,10 @@ const Skeleton = React.forwardRef<
   <div
     ref={ref}
     data-slot="skeleton"
-    className={cn("animate-pulse rounded-lg bg-muted", className)}
+    className={cn(
+      "animate-pulse rounded-lg bg-neutral-200/80 dark:bg-neutral-800",
+      className,
+    )}
     {...props}
   />
 ));

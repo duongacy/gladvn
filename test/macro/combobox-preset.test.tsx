@@ -232,4 +232,131 @@ describe("ComboboxPreset", () => {
       expect(screen.getByRole("option", { name: "Tokyo" })).toBeInTheDocument();
     });
   });
+
+  it("returns string value (not option object) when selecting via keyboard ArrowDown + Enter in single mode", async () => {
+    const user = userEvent.setup();
+    const handleValueChange = vi.fn();
+
+    render(
+      <ComboboxPreset
+        label="City"
+        size="sm"
+        options={SAMPLE_OPTIONS}
+        onValueChange={handleValueChange}
+      />,
+    );
+
+    const input = screen.getByLabelText("City") as HTMLInputElement;
+    expect(input.closest("[data-slot='combobox']")).toHaveAttribute(
+      "data-size",
+      "sm",
+    );
+
+    await user.click(input);
+    await user.type(input, "tok");
+    await screen.findByRole("option", { name: "Tokyo" });
+
+    await user.keyboard("{ArrowDown}{Enter}");
+
+    await waitFor(() => {
+      expect(handleValueChange).toHaveBeenCalled();
+    });
+    expect(handleValueChange.mock.calls[0]?.[0]).toBe("tokyo");
+    expect(input.value).toBe("Tokyo");
+  });
+
+  it("filters, selects via keyboard/click, removes chips, and resolves async UUID chips in multiple mode", async () => {
+    const user = userEvent.setup();
+    const handleValueChange = vi.fn();
+
+    render(
+      <ComboboxPreset
+        label="Cities"
+        multiple
+        options={SAMPLE_OPTIONS}
+        onValueChange={handleValueChange}
+      />,
+    );
+
+    const input = screen.getByLabelText("Cities");
+    await user.click(input);
+    await user.type(input, "tok");
+
+    await waitFor(() => {
+      expect(screen.getByRole("option", { name: "Tokyo" })).toBeInTheDocument();
+      expect(
+        screen.queryByRole("option", { name: "Hanoi" }),
+      ).not.toBeInTheDocument();
+    });
+
+    await user.keyboard("{ArrowDown}{Enter}");
+
+    await waitFor(() => {
+      expect(handleValueChange).toHaveBeenCalled();
+    });
+    expect(handleValueChange.mock.calls[0]?.[0]).toEqual(["tokyo"]);
+    expect(
+      screen.getByRole("button", { name: "Remove Tokyo" }),
+    ).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "Remove Tokyo" }));
+
+    await waitFor(() => {
+      expect(
+        screen.queryByRole("button", { name: "Remove Tokyo" }),
+      ).not.toBeInTheDocument();
+    });
+    expect(
+      handleValueChange.mock.calls[handleValueChange.mock.calls.length - 1]?.[0],
+    ).toEqual([]);
+  });
+
+  it("shows loadingPlaceholder for unresolved async UUID chips in multiple mode and resolves once options load", async () => {
+    const uuid = "550e8400-e29b-41d4-a716-446655440001";
+    const { rerender } = render(
+      <ComboboxPreset
+        label="Assignees"
+        multiple
+        loadingPlaceholder="Loading assignee..."
+        value={[uuid]}
+        options={[]}
+      />,
+    );
+
+    expect(screen.getByText("Loading assignee...")).toBeInTheDocument();
+    expect(screen.queryByText(uuid)).not.toBeInTheDocument();
+
+    rerender(
+      <ComboboxPreset
+        label="Assignees"
+        multiple
+        loadingPlaceholder="Loading assignee..."
+        value={[uuid]}
+        options={[{ value: uuid, label: "Bob Tran" }]}
+      />,
+    );
+
+    await waitFor(() => {
+      expect(screen.getByText("Bob Tran")).toBeInTheDocument();
+    });
+    expect(screen.queryByText("Loading assignee...")).not.toBeInTheDocument();
+  });
+
+  it("supports string[] defaultValue in multiple mode", () => {
+    render(
+      <ComboboxPreset
+        label="Initial Cities"
+        multiple
+        defaultValue={["hanoi", "seoul"]}
+        options={SAMPLE_OPTIONS}
+      />,
+    );
+
+    expect(
+      screen.getByRole("button", { name: "Remove Hanoi" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Remove Seoul" }),
+    ).toBeInTheDocument();
+  });
 });

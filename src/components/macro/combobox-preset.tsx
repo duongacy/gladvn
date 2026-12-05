@@ -41,7 +41,6 @@ export type ComboboxOption = {
 
 type ComboboxPresetBaseProps = {
   options: ComboboxOption[];
-  defaultValue?: string;
   placeholder?: string;
   searchPlaceholder?: string;
   loadingPlaceholder?: string;
@@ -68,12 +67,14 @@ type ComboboxPresetBaseProps = {
 type ComboboxPresetSingleProps = ComboboxPresetBaseProps & {
   multiple?: false;
   value?: string | null;
+  defaultValue?: string | null;
   onValueChange?: (value: string | null) => void;
 };
 
 type ComboboxPresetMultipleProps = ComboboxPresetBaseProps & {
   multiple: true;
   value?: string[];
+  defaultValue?: string[];
   onValueChange?: (value: string[]) => void;
 };
 
@@ -128,11 +129,21 @@ const ComboboxPreset = React.forwardRef<HTMLInputElement, ComboboxPresetProps>(
     const resolvedInputAriaLabel =
       inputAriaLabel ?? (!label ? (placeholder || "Select an option") : undefined);
 
+    const optionsMap = React.useMemo(
+      () => new Map(options.map((o) => [o.value, o])),
+      [options],
+    );
+
+    const itemValues = React.useMemo(
+      () => options.map((o) => o.value),
+      [options],
+    );
+
     const hasUnresolvedSingleValue =
       !multiple &&
       typeof value === "string" &&
       value.length > 0 &&
-      !options.some((o) => o.value === value);
+      !optionsMap.has(value);
 
     const resolvedPlaceholder = hasUnresolvedSingleValue
       ? loadingPlaceholder
@@ -140,22 +151,24 @@ const ComboboxPreset = React.forwardRef<HTMLInputElement, ComboboxPresetProps>(
 
     const itemToStringLabel = React.useCallback(
       (val: unknown) => {
-        if (val == null) return "";
-        if (typeof val === "object" && "label" in val && typeof (val as ComboboxOption).label === "string") {
-          return (val as ComboboxOption).label;
-        }
-        const match = options.find((o) => o.value === val);
-        return match ? match.label : "";
+        if (typeof val !== "string") return "";
+        return optionsMap.get(val)?.label ?? "";
       },
-      [options],
+      [optionsMap],
     );
 
-    const resolvedFilter =
-      filter !== undefined
-        ? filter
-        : inputValue !== undefined || onInputValueChange !== undefined
-          ? null
-          : undefined;
+    const resolvedFilter = React.useMemo(() => {
+      if (filter === null) return null;
+      if (typeof filter === "function") {
+        return (val: string, query: string) => {
+          const option = optionsMap.get(val);
+          return option ? filter(option, query) : false;
+        };
+      }
+      return inputValue !== undefined || onInputValueChange !== undefined
+        ? null
+        : undefined;
+    }, [filter, inputValue, onInputValueChange, optionsMap]);
 
     return (
       <Field
@@ -168,7 +181,8 @@ const ComboboxPreset = React.forwardRef<HTMLInputElement, ComboboxPresetProps>(
         <FieldContent>
           <Combobox
             name={name}
-            items={options}
+            size={size}
+            items={itemValues}
             filter={resolvedFilter as never}
             itemToStringLabel={itemToStringLabel}
             value={value as never}
@@ -189,7 +203,7 @@ const ComboboxPreset = React.forwardRef<HTMLInputElement, ComboboxPresetProps>(
               ariaDescribedBy={ariaDescribedBy}
               disabled={disabled}
               multiple={!!multiple}
-              options={options}
+              optionsMap={optionsMap}
               onBlur={onBlur}
               dataTestId={dataTestId}
               triggerAriaLabel={resolvedTriggerAriaLabel}
@@ -203,15 +217,19 @@ const ComboboxPreset = React.forwardRef<HTMLInputElement, ComboboxPresetProps>(
               <ComboboxList>
                 <ComboboxGroup>
                   <ComboboxCollection>
-                    {(option: ComboboxOption) => (
-                      <ComboboxItem
-                        key={option.value}
-                        value={option.value}
-                        disabled={option.disabled}
-                      >
-                        {option.label}
-                      </ComboboxItem>
-                    )}
+                    {(val: string) => {
+                      const option = optionsMap.get(val);
+                      if (!option) return null;
+                      return (
+                        <ComboboxItem
+                          key={option.value}
+                          value={option.value}
+                          disabled={option.disabled}
+                        >
+                          {option.label}
+                        </ComboboxItem>
+                      );
+                    }}
                   </ComboboxCollection>
                 </ComboboxGroup>
               </ComboboxList>
@@ -242,7 +260,7 @@ const ComboboxPresetInner = React.forwardRef<
     ariaDescribedBy?: string;
     disabled?: boolean;
     multiple: boolean;
-    options: ComboboxOption[];
+    optionsMap: ReadonlyMap<string, ComboboxOption>;
     onBlur?: React.FocusEventHandler<HTMLInputElement>;
     dataTestId?: string;
     triggerAriaLabel: string;
@@ -260,7 +278,7 @@ const ComboboxPresetInner = React.forwardRef<
       ariaDescribedBy,
       disabled,
       multiple,
-      options,
+      optionsMap,
       onBlur,
       dataTestId,
       triggerAriaLabel,
@@ -279,7 +297,7 @@ const ComboboxPresetInner = React.forwardRef<
             {(values: string[]) => (
               <React.Fragment>
                 {(values ?? []).map((v) => {
-                  const opt = options.find((o) => o.value === v);
+                  const opt = optionsMap.get(v);
                   const chipLabel = opt?.label ?? loadingPlaceholder;
                   return (
                     <ComboboxChip

@@ -52,6 +52,7 @@ const frameworkOptions = [
   { value: "angular", label: "Angular" },
   { value: "svelte", label: "Svelte" },
 ];
+const frameworkValues = frameworkOptions.map((o) => o.value);
 const backendFrameworkOptions = [
   { value: "express", label: "Express" },
   { value: "nestjs", label: "NestJS" },
@@ -63,14 +64,17 @@ const tagOptions = [
   { value: "enhancement", label: "Enhancement" },
   { value: "docs", label: "Documentation" },
 ];
+const tagValues = tagOptions.map((o) => o.value);
 const engineOptions = [
   { value: "v8", label: "V8 (Chrome)" },
   { value: "spidermonkey", label: "SpiderMonkey (Firefox)" },
 ];
+const engineValues = engineOptions.map((o) => o.value);
 const timezoneOptions = Array.from({ length: 50 }).map((_, i) => ({
   value: `utc${i - 12}`,
   label: `UTC ${i - 12 > 0 ? "+" : ""}${i - 12}:00`,
 }));
+const timezoneValues = timezoneOptions.map((o) => o.value);
 const teamOptions = [
   { value: "engineering", label: "Engineering" },
   { value: "design", label: "Design" },
@@ -166,9 +170,8 @@ function useComboboxExamples() {
   <FieldLabel htmlFor="combobox-standard">Framework</FieldLabel>
   <FieldContent>
     <Combobox
-      items={frameworkOptions}
-      filter={null}
-      itemToStringLabel={(val) => frameworkOptions.find((o) => o.value === val)?.label ?? String(val ?? "")}
+      items={frameworkValues}
+      itemToStringLabel={(val) => frameworkOptions.find((o) => o.value === val)?.label ?? ""}
     >
       <ComboboxAnchor className="w-full">
         <InputGroup size="md" className="w-full">
@@ -188,10 +191,16 @@ function useComboboxExamples() {
         <ComboboxList>
           <ComboboxGroup>
             <ComboboxLabel>Frontend</ComboboxLabel>
-            <ComboboxItem value="react">React</ComboboxItem>
-            <ComboboxItem value="vue">Vue</ComboboxItem>
-            <ComboboxItem value="angular">Angular</ComboboxItem>
-            <ComboboxItem value="svelte">Svelte</ComboboxItem>
+            <ComboboxCollection>
+              {(val: string) => {
+                const opt = frameworkOptions.find((o) => o.value === val);
+                return opt ? (
+                  <ComboboxItem key={opt.value} value={opt.value}>
+                    {opt.label}
+                  </ComboboxItem>
+                ) : null;
+              }}
+            </ComboboxCollection>
           </ComboboxGroup>
         </ComboboxList>
       </ComboboxContent>
@@ -205,11 +214,10 @@ function useComboboxExamples() {
             </FieldLabel>
             <FieldContent>
               <Combobox
-                items={frameworkOptions}
-                filter={null}
+                size={globalSize}
+                items={frameworkValues}
                 itemToStringLabel={(val) =>
-                  frameworkOptions.find((o) => o.value === val)?.label ??
-                  String(val ?? "")
+                  frameworkOptions.find((o) => o.value === val)?.label ?? ""
                 }
               >
                 <ComboboxAnchor className="w-full">
@@ -233,10 +241,18 @@ function useComboboxExamples() {
                   <ComboboxList>
                     <ComboboxGroup>
                       <ComboboxLabel>Frontend</ComboboxLabel>
-                      <ComboboxItem value="react">React</ComboboxItem>
-                      <ComboboxItem value="vue">Vue</ComboboxItem>
-                      <ComboboxItem value="angular">Angular</ComboboxItem>
-                      <ComboboxItem value="svelte">Svelte</ComboboxItem>
+                      <ComboboxCollection>
+                        {(val: string) => {
+                          const opt = frameworkOptions.find(
+                            (o) => o.value === val,
+                          );
+                          return opt ? (
+                            <ComboboxItem key={opt.value} value={opt.value}>
+                              {opt.label}
+                            </ComboboxItem>
+                          ) : null;
+                        }}
+                      </ComboboxCollection>
                     </ComboboxGroup>
                   </ComboboxList>
                 </ComboboxContent>
@@ -300,6 +316,7 @@ function useComboboxExamples() {
             </FieldLabel>
             <FieldContent>
               <Combobox
+                size={globalSize}
                 items={allFrameworkOptions}
                 filter={null}
                 itemToStringLabel={(val) =>
@@ -356,11 +373,10 @@ function useComboboxExamples() {
   <FieldLabel>Assign Tags</FieldLabel>
   <FieldContent>
     <Combobox
-      items={tagOptions}
+      items={tagValues}
       multiple
       defaultValue={["bug", "feature"]}
-      filter={null}
-      itemToStringLabel={(val) => tagOptions.find((o) => o.value === val)?.label ?? String(val ?? "")}
+      itemToStringLabel={(val) => tagOptions.find((o) => o.value === val)?.label ?? ""}
     >
       <ComboboxAnchor className="w-full">
         <ComboboxChips size="md">
@@ -388,10 +404,16 @@ function useComboboxExamples() {
       <ComboboxContent>
         <ComboboxEmpty>Tag not found.</ComboboxEmpty>
         <ComboboxList>
-          <ComboboxItem value="bug">Bug</ComboboxItem>
-          <ComboboxItem value="feature">Feature</ComboboxItem>
-          <ComboboxItem value="enhancement">Enhancement</ComboboxItem>
-          <ComboboxItem value="docs">Documentation</ComboboxItem>
+          <ComboboxCollection>
+            {(val: string) => {
+              const opt = tagOptions.find((o) => o.value === val);
+              return opt ? (
+                <ComboboxItem key={opt.value} value={opt.value}>
+                  {opt.label}
+                </ComboboxItem>
+              ) : null;
+            }}
+          </ComboboxCollection>
         </ComboboxList>
       </ComboboxContent>
     </Combobox>
@@ -403,13 +425,12 @@ function useComboboxExamples() {
             <FieldLabel>Assign Tags</FieldLabel>
             <FieldContent>
               <Combobox
-                items={tagOptions}
+                size={globalSize}
+                items={tagValues}
                 multiple
                 defaultValue={["bug", "feature"]}
-                filter={null}
                 itemToStringLabel={(val) =>
-                  tagOptions.find((o) => o.value === val)?.label ??
-                  String(val ?? "")
+                  tagOptions.find((o) => o.value === val)?.label ?? ""
                 }
               >
                 <ComboboxAnchor className="w-full">
@@ -440,10 +461,16 @@ function useComboboxExamples() {
                 <ComboboxContent>
                   <ComboboxEmpty>Tag not found.</ComboboxEmpty>
                   <ComboboxList>
-                    <ComboboxItem value="bug">Bug</ComboboxItem>
-                    <ComboboxItem value="feature">Feature</ComboboxItem>
-                    <ComboboxItem value="enhancement">Enhancement</ComboboxItem>
-                    <ComboboxItem value="docs">Documentation</ComboboxItem>
+                    <ComboboxCollection>
+                      {(val: string) => {
+                        const opt = tagOptions.find((o) => o.value === val);
+                        return opt ? (
+                          <ComboboxItem key={opt.value} value={opt.value}>
+                            {opt.label}
+                          </ComboboxItem>
+                        ) : null;
+                      }}
+                    </ComboboxCollection>
                   </ComboboxList>
                 </ComboboxContent>
               </Combobox>
@@ -481,9 +508,8 @@ function useComboboxExamples() {
   <FieldLabel htmlFor="combobox-timezone">Timezone</FieldLabel>
   <FieldContent>
     <Combobox
-      items={timezoneOptions}
-      filter={null}
-      itemToStringLabel={(val) => timezoneOptions.find((o) => o.value === val)?.label ?? String(val ?? "")}
+      items={timezoneValues}
+      itemToStringLabel={(val) => timezoneOptions.find((o) => o.value === val)?.label ?? ""}
     >
       <ComboboxAnchor className="w-full">
         <InputGroup size="md" className="w-full">
@@ -497,11 +523,16 @@ function useComboboxExamples() {
       <ComboboxContent>
         <ComboboxEmpty>Timezone not found.</ComboboxEmpty>
         <ComboboxList>
-          {timezoneOptions.map((opt) => (
-            <ComboboxItem key={opt.value} value={opt.value}>
-              {opt.label}
-            </ComboboxItem>
-          ))}
+          <ComboboxCollection>
+            {(val: string) => {
+              const opt = timezoneOptions.find((o) => o.value === val);
+              return opt ? (
+                <ComboboxItem key={opt.value} value={opt.value}>
+                  {opt.label}
+                </ComboboxItem>
+              ) : null;
+            }}
+          </ComboboxCollection>
         </ComboboxList>
       </ComboboxContent>
     </Combobox>
@@ -514,11 +545,10 @@ function useComboboxExamples() {
             </FieldLabel>
             <FieldContent>
               <Combobox
-                items={timezoneOptions}
-                filter={null}
+                size={globalSize}
+                items={timezoneValues}
                 itemToStringLabel={(val) =>
-                  timezoneOptions.find((o) => o.value === val)?.label ??
-                  String(val ?? "")
+                  timezoneOptions.find((o) => o.value === val)?.label ?? ""
                 }
               >
                 <ComboboxAnchor className="w-full">
@@ -540,11 +570,18 @@ function useComboboxExamples() {
                 <ComboboxContent>
                   <ComboboxEmpty>Timezone not found.</ComboboxEmpty>
                   <ComboboxList>
-                    {timezoneOptions.map((opt) => (
-                      <ComboboxItem key={opt.value} value={opt.value}>
-                        {opt.label}
-                      </ComboboxItem>
-                    ))}
+                    <ComboboxCollection>
+                      {(val: string) => {
+                        const opt = timezoneOptions.find(
+                          (o) => o.value === val,
+                        );
+                        return opt ? (
+                          <ComboboxItem key={opt.value} value={opt.value}>
+                            {opt.label}
+                          </ComboboxItem>
+                        ) : null;
+                      }}
+                    </ComboboxCollection>
                   </ComboboxList>
                 </ComboboxContent>
               </Combobox>
@@ -562,8 +599,8 @@ function useComboboxExamples() {
   <FieldLabel htmlFor="combobox-collection">Framework</FieldLabel>
   <FieldContent>
     <Combobox
-      items={frameworkOptions}
-      itemToStringLabel={(val) => frameworkOptions.find((o) => o.value === val)?.label ?? String(val ?? "")}
+      items={frameworkValues}
+      itemToStringLabel={(val) => frameworkOptions.find((o) => o.value === val)?.label ?? ""}
     >
       <ComboboxAnchor className="w-full">
         <InputGroup size="md" className="w-full">
@@ -582,11 +619,14 @@ function useComboboxExamples() {
         <ComboboxEmpty>No framework found.</ComboboxEmpty>
         <ComboboxList>
           <ComboboxCollection>
-            {(item) => (
-              <ComboboxItem key={item.value} value={item.value}>
-                {item.label}
-              </ComboboxItem>
-            )}
+            {(val: string) => {
+              const item = frameworkOptions.find((o) => o.value === val);
+              return item ? (
+                <ComboboxItem key={item.value} value={item.value}>
+                  {item.label}
+                </ComboboxItem>
+              ) : null;
+            }}
           </ComboboxCollection>
         </ComboboxList>
       </ComboboxContent>
@@ -600,10 +640,10 @@ function useComboboxExamples() {
             </FieldLabel>
             <FieldContent>
               <Combobox
-                items={frameworkOptions}
+                size={globalSize}
+                items={frameworkValues}
                 itemToStringLabel={(val) =>
-                  frameworkOptions.find((o) => o.value === val)?.label ??
-                  String(val ?? "")
+                  frameworkOptions.find((o) => o.value === val)?.label ?? ""
                 }
               >
                 <ComboboxAnchor className="w-full">
@@ -626,11 +666,16 @@ function useComboboxExamples() {
                   <ComboboxEmpty>No framework found.</ComboboxEmpty>
                   <ComboboxList>
                     <ComboboxCollection>
-                      {(item: { value: string; label: string }) => (
-                        <ComboboxItem key={item.value} value={item.value}>
-                          {item.label}
-                        </ComboboxItem>
-                      )}
+                      {(val: string) => {
+                        const item = frameworkOptions.find(
+                          (o) => o.value === val,
+                        );
+                        return item ? (
+                          <ComboboxItem key={item.value} value={item.value}>
+                            {item.label}
+                          </ComboboxItem>
+                        ) : null;
+                      }}
                     </ComboboxCollection>
                   </ComboboxList>
                 </ComboboxContent>
@@ -701,6 +746,7 @@ function useComboboxExamples() {
             </FieldLabel>
             <FieldContent>
               <Combobox
+                size={globalSize}
                 items={regionOptions}
                 filter={null}
                 itemToStringLabel={(val) =>
@@ -800,6 +846,7 @@ function useComboboxExamples() {
             <FieldLabel htmlFor="combobox-disabled-preview">Team</FieldLabel>
             <FieldContent>
               <Combobox
+                size={globalSize}
                 items={teamOptions}
                 filter={null}
                 value="engineering"
@@ -842,9 +889,8 @@ function useComboboxExamples() {
   <FieldLabel>Select Engine</FieldLabel>
   <FieldContent>
     <Combobox
-      items={engineOptions}
-      filter={null}
-      itemToStringLabel={(val) => engineOptions.find((o) => o.value === val)?.label ?? String(val ?? "")}
+      items={engineValues}
+      itemToStringLabel={(val) => engineOptions.find((o) => o.value === val)?.label ?? ""}
     >
       <ComboboxTrigger size="md" className="w-full">
         <ComboboxValue placeholder="Select an engine" />
@@ -858,9 +904,18 @@ function useComboboxExamples() {
             />
           </InputGroup>
         </div>
+        <ComboboxEmpty>Not found.</ComboboxEmpty>
         <ComboboxList>
-          <ComboboxItem value="v8">V8 (Chrome)</ComboboxItem>
-          <ComboboxItem value="spidermonkey">SpiderMonkey (Firefox)</ComboboxItem>
+          <ComboboxCollection>
+            {(val: string) => {
+              const opt = engineOptions.find((o) => o.value === val);
+              return opt ? (
+                <ComboboxItem key={opt.value} value={opt.value}>
+                  {opt.label}
+                </ComboboxItem>
+              ) : null;
+            }}
+          </ComboboxCollection>
         </ComboboxList>
       </ComboboxContent>
     </Combobox>
@@ -871,11 +926,10 @@ function useComboboxExamples() {
             <FieldLabel>Select Engine</FieldLabel>
             <FieldContent>
               <Combobox
-                items={engineOptions}
-                filter={null}
+                size={globalSize}
+                items={engineValues}
                 itemToStringLabel={(val) =>
-                  engineOptions.find((o) => o.value === val)?.label ??
-                  String(val ?? "")
+                  engineOptions.find((o) => o.value === val)?.label ?? ""
                 }
               >
                 <ComboboxTrigger size={globalSize} className="w-full">
@@ -892,10 +946,16 @@ function useComboboxExamples() {
                   </div>
                   <ComboboxEmpty>Not found.</ComboboxEmpty>
                   <ComboboxList>
-                    <ComboboxItem value="v8">V8 (Chrome)</ComboboxItem>
-                    <ComboboxItem value="spidermonkey">
-                      SpiderMonkey (Firefox)
-                    </ComboboxItem>
+                    <ComboboxCollection>
+                      {(val: string) => {
+                        const opt = engineOptions.find((o) => o.value === val);
+                        return opt ? (
+                          <ComboboxItem key={opt.value} value={opt.value}>
+                            {opt.label}
+                          </ComboboxItem>
+                        ) : null;
+                      }}
+                    </ComboboxCollection>
                   </ComboboxList>
                 </ComboboxContent>
               </Combobox>

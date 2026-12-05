@@ -21,7 +21,7 @@ All 31 batches of the Design System v2 Scale-First refactoring plan—plus a pos
 | React 19 Compiler (`babel-plugin-react-compiler`) | **0 CompileErrors / bailouts** | Active in `vite.config.ts` & `vite.config.app.ts` |
 | TypeScript (`pnpm typecheck`) | **PASS (0 errors)** | Verified on clean committed state |
 | Linter (`pnpm lint` / `oxlint`) | **PASS (0 errors)** | Verified on clean committed state |
-| Unit Tests (`pnpm test` / `vitest run`) | **PASS (46 files / 240 tests)** | Verified including `table-preset.test.tsx` (0 `act(...)` warnings) & `combobox-preset.test.tsx` (8/8 pass) |
+| Unit Tests (`pnpm test` / `vitest run`) | **PASS (46 files / 244 tests)** | Verified including `table-preset.test.tsx` (0 `act(...)` warnings) & `combobox-preset.test.tsx` (12/12 pass) |
 | App Build (`pnpm build:app`) & Library Build (`vite build`) | **PASS** | Verified with React Compiler & `vite-plugin-dts` |
 
 ---
@@ -104,7 +104,7 @@ All 26 files in `src/components/macro/` compose exclusively from `src/components
 | 5 | `card-preset.tsx` | 2.1 | Audited | 0 / 0 | Pure composition over v2 flat `Card` |
 | 6 | `carousel-preset.tsx` | 2.6 | Migrated | 0 / 0 | Scale-First layout & controls composition |
 | 7 | `checkbox-preset.tsx` | 2.3 | Migrated | 0 / 0 | Scale-First description/error tokens |
-| 8 | `combobox-preset.tsx` | 2.4, Review, 4.2 | Upgraded | 0 / 0 | **FB-007/FB-009:** Retains native Base UI `ComboboxChips`/`ComboboxChip` (no `nested-interactive`); adds `triggerAriaLabel`, `clearAriaLabel`, `inputAriaLabel`, `loadingPlaceholder`, `name`, `onBlur`, `data-testid`, `ref`, `filter`; prevents leaking raw async UUIDs; defaults to client-side filtering when uncontrolled and `filter={null}` when `inputValue`/`onInputValueChange` is supplied |
+| 8 | `combobox-preset.tsx` | 2.4, Review, 4.2 | Upgraded | 0 / 0 | **FB-007/FB-009:** Retains native Base UI `ComboboxChips`/`ComboboxChip` (no `nested-interactive`); aligns `items` to string values for Base UI equality/index stability; forwards `size` to `<Combobox>`; discriminates `defaultValue` (`string \| null` vs `string[]`); adds `triggerAriaLabel`, `clearAriaLabel`, `inputAriaLabel`, `loadingPlaceholder`, `name`, `onBlur`, `data-testid`, `ref`, `filter`; prevents leaking raw async UUIDs; defaults to client-side filtering when uncontrolled and `filter={null}` when `inputValue`/`onInputValueChange` is supplied |
 | 9 | `command-preset.tsx` | 2.5 | Migrated | 0 / 0 | Scale-First dialog/command overlay tokens & explicit `dark:` borders |
 | 10 | `confirm-preset.tsx` | 2.5 | Upgraded | 0 / 0 | Forwards `ref`, `data-testid` (with `-yes`/`-no` button testids), `type="button"` on footer buttons |
 | 11 | `date-picker.tsx` | 2.4, Review | Refactored | 0 / 0 | Replaced `useEffect` sync with `handleOpenChange`; added `type="button"` on footer buttons (prevents accidental `<form>` submit); added `locale`, `labels`, `ref`, `name`, `onBlur`, `data-testid`; WCAG AA placeholder contrast |
@@ -156,7 +156,7 @@ All 26 files in `src/components/macro/` compose exclusively from `src/components
 - `src/components/micro/badge.test.tsx`: Updated assertions for Scale-First v2 classes & `tertiary`.
 - `test/micro/overlays-and-controls.test.tsx`: Verified v2 overlay classes & interactions.
 - `test/macro/select-preset.test.tsx`: Verified `prefix`/`leadingIcon`, `ref`, `data-testid`.
-- `test/macro/combobox-preset.test.tsx`: Verified a11y labels without visible label, async UUID `loadingPlaceholder` + resolution, uncontrolled client-side filtering & `emptyText`, controlled/async `filter={null}` default, explicit custom `filter` & `filter={null}`, and reopening after selection.
+- `test/macro/combobox-preset.test.tsx`: Verified a11y labels without visible label, `size` propagation, async UUID `loadingPlaceholder` + resolution in both single and multiple modes, uncontrolled client-side filtering & `emptyText`, controlled/async `filter={null}` default, explicit custom `filter` & `filter={null}`, keyboard `ArrowDown`+`Enter` selection, multiple-mode chip add/remove & `string[]` `defaultValue`, and reopening after selection.
 - `test/macro/navigation-and-picker-presets.test.tsx`: Verified `DatePicker` footer `type="button"` does not trigger `<form>` submit, plus `locale` & `labels`.
 
 ---

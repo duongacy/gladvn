@@ -1,10 +1,3 @@
-/**
- * ✅ AUDITED & REFACTORED
- * - Design System Compliant (22 Commandments)
- * - WCAG AAA/AA
- * - Form Control Parity
- * - CSS Delegated Logic
- */
 "use client";
 
 import * as React from "react";
@@ -14,17 +7,6 @@ import { Tooltip as TooltipPrimitive } from "@base-ui/react/tooltip";
 import { cn } from "../../lib/utils";
 import { ThemeWrapper } from "./theme-provider";
 
-/**
- * @description A popup that displays information related to an element.
- * @requires TooltipTrigger, TooltipContent, TooltipProvider
- * @example
- * <TooltipProvider>
- *   <Tooltip>
- *     <TooltipTrigger>Hover</TooltipTrigger>
- *     <TooltipContent>Add to library</TooltipContent>
- *   </Tooltip>
- * </TooltipProvider>
- */
 function TooltipProvider({
   delay = 0,
   ...props
@@ -63,7 +45,9 @@ const TooltipContent = React.forwardRef<
       React.ComponentPropsWithoutRef<typeof TooltipPrimitive.Positioner>,
       "align" | "alignOffset" | "side" | "sideOffset"
     > & {
-      container?: React.ComponentProps<typeof TooltipPrimitive.Portal>["container"];
+      container?: React.ComponentProps<
+        typeof TooltipPrimitive.Portal
+      >["container"];
     }
 >(
   (
@@ -93,7 +77,7 @@ const TooltipContent = React.forwardRef<
               ref={ref}
               data-slot="tooltip-content"
               className={cn(
-                "z-50 inline-flex w-fit max-w-xs origin-(--transform-origin) items-center gap-1.5 rounded-md border border-border bg-popover px-3 py-1.5 text-xs text-popover-foreground shadow-md data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",
+                "z-50 inline-flex w-fit max-w-xs origin-(--transform-origin) items-center gap-1.5 rounded-md bg-white px-3 py-1.5 text-xs text-neutral-900 shadow-md ring-1 ring-neutral-200 dark:bg-neutral-900 dark:text-neutral-100 dark:ring-neutral-700/80 data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",
                 className,
               )}
               {...props}
@@ -108,9 +92,4 @@ const TooltipContent = React.forwardRef<
 );
 TooltipContent.displayName = "TooltipContent";
 
-export {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger
-};
+export { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger };

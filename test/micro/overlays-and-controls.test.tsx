@@ -142,7 +142,7 @@ describe("Micro Overlays and Controls", () => {
       expect(screen.getByText("Upload")).toHaveClass("text-base");
       expect(
         container.querySelector("[data-slot='progress-indicator']"),
-      ).toHaveClass("bg-success");
+      ).toHaveClass("bg-success-600", "dark:bg-success-500");
       expect(container.querySelector("[data-slot='slider-thumb']")).toHaveClass(
         "size-3",
       );

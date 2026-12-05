@@ -82,7 +82,7 @@ function useDialogExamples() {
     </DialogHeader>
     <div className="flex-1 min-h-0 overflow-y-auto p-4">
     </div>
-    <DialogFooter className="shrink-0 rounded-b-xl border-t border-t-border bg-muted/50 p-4">
+    <DialogFooter className="shrink-0 rounded-b-xl border-t border-t-neutral-200 dark:border-t-neutral-800 bg-neutral-50 dark:bg-neutral-900/60 p-4">
       <DialogClose render={<Button variant="ghost" />}>
         Cancel
       </DialogClose>
@@ -125,7 +125,7 @@ function useDialogExamples() {
                 </DialogDescription>
               </DialogHeader>
               <div className="flex-1 min-h-0 overflow-y-auto p-4"></div>
-              <DialogFooter className="shrink-0 rounded-b-xl border-t border-t-border bg-muted/50 p-4">
+              <DialogFooter className="shrink-0 rounded-b-xl border-t border-t-neutral-200 dark:border-t-neutral-800 bg-neutral-50 dark:bg-neutral-900/60 p-4">
                 <DialogClose render={<Button variant="ghost" size={globalSize} />}>
                   Cancel
                 </DialogClose>
@@ -236,7 +236,7 @@ function useDialogExamples() {
         </div>
       </div>
     </div>
-    <DialogFooter className="shrink-0 rounded-b-xl border-t border-t-border bg-muted/50 p-4">
+    <DialogFooter className="shrink-0 rounded-b-xl border-t border-t-neutral-200 dark:border-t-neutral-800 bg-neutral-50 dark:bg-neutral-900/60 p-4">
       <Button type="submit">Save changes</Button>
     </DialogFooter>
     <DialogClose
@@ -299,7 +299,7 @@ function useDialogExamples() {
                   </div>
                 </div>
               </div>
-              <DialogFooter className="shrink-0 rounded-b-xl border-t border-t-border bg-muted/50 p-4">
+              <DialogFooter className="shrink-0 rounded-b-xl border-t border-t-neutral-200 dark:border-t-neutral-800 bg-neutral-50 dark:bg-neutral-900/60 p-4">
                 <Button type="submit" size={globalSize}>
                   Save changes
                 </Button>
@@ -339,7 +339,7 @@ function useDialogExamples() {
     </>
   }
 >
-  <p className="text-sm text-muted-foreground">
+  <p className="text-sm text-neutral-500 dark:text-neutral-400">
     By selecting accept, you agree to our Terms of Service and Privacy Policy.
   </p>
 </DialogPreset>`,
@@ -363,7 +363,7 @@ function useDialogExamples() {
               </>
             }
           >
-            <p className="text-sm text-muted-foreground">
+            <p className="text-sm text-neutral-500 dark:text-neutral-400">
               By selecting accept, you agree to our Terms of Service and Privacy
               Policy.
             </p>
@@ -381,11 +381,11 @@ function useDialogExamples() {
       </DialogDescription>
     </DialogHeader>
     <div className="flex-1 min-h-0 overflow-y-auto p-4">
-      <p className="text-sm text-muted-foreground">
+      <p className="text-sm text-neutral-500 dark:text-neutral-400">
         By selecting accept, you agree to our Terms of Service and Privacy Policy.
       </p>
     </div>
-    <DialogFooter className="shrink-0 rounded-b-xl border-t border-t-border bg-muted/50 p-4">
+    <DialogFooter className="shrink-0 rounded-b-xl border-t border-t-neutral-200 dark:border-t-neutral-800 bg-neutral-50 dark:bg-neutral-900/60 p-4">
       <DialogClose render={<Button variant="outline" />}>
         Decline
       </DialogClose>
@@ -419,11 +419,11 @@ function useDialogExamples() {
                 </DialogDescription>
               </DialogHeader>
               <div className="flex-1 min-h-0 overflow-y-auto p-4">
-                <p className="text-sm text-muted-foreground">
+                <p className="text-sm text-neutral-500 dark:text-neutral-400">
                   By selecting accept, you agree to our Terms of Service and Privacy Policy.
                 </p>
               </div>
-              <DialogFooter className="shrink-0 rounded-b-xl border-t border-t-border bg-muted/50 p-4">
+              <DialogFooter className="shrink-0 rounded-b-xl border-t border-t-neutral-200 dark:border-t-neutral-800 bg-neutral-50 dark:bg-neutral-900/60 p-4">
                 <DialogClose render={<Button variant="outline" size={globalSize} />}>
                   Decline
                 </DialogClose>
@@ -445,8 +445,8 @@ function useDialogExamples() {
   trigger={<Button variant="outline">View Report</Button>}
   footer={<Button>Download PDF</Button>}
 >
-  <div className="h-50 flex items-center justify-center rounded-md border border-border border-dashed bg-muted/20">
-    <span className="text-muted-foreground text-sm">Large Content Area</span>
+  <div className="h-50 flex items-center justify-center rounded-md border border-neutral-300 dark:border-neutral-700 border-dashed bg-neutral-50 dark:bg-neutral-900/40">
+    <span className="text-neutral-500 dark:text-neutral-400 text-sm">Large Content Area</span>
   </div>
 </DialogPreset>`,
         macroPreview: (
@@ -461,8 +461,8 @@ function useDialogExamples() {
             }
             footer={<Button size={globalSize}>Download PDF</Button>}
           >
-            <div className="h-50 flex items-center justify-center rounded-md border border-border border-dashed bg-muted/20">
-              <span className="text-muted-foreground text-sm">
+            <div className="h-50 flex items-center justify-center rounded-md border border-neutral-300 dark:border-neutral-700 border-dashed bg-neutral-50 dark:bg-neutral-900/40">
+              <span className="text-neutral-500 dark:text-neutral-400 text-sm">
                 Large Content Area
               </span>
             </div>
@@ -480,13 +480,13 @@ function useDialogExamples() {
       </DialogDescription>
     </DialogHeader>
     <div className="flex-1 min-h-0 overflow-y-auto p-4">
-      <div className="flex h-50 items-center justify-center rounded-md border border-border border-dashed bg-muted/20">
-        <span className="text-sm text-muted-foreground">
+      <div className="flex h-50 items-center justify-center rounded-md border border-neutral-300 dark:border-neutral-700 border-dashed bg-neutral-50 dark:bg-neutral-900/40">
+        <span className="text-sm text-neutral-500 dark:text-neutral-400">
           Large Content Area
         </span>
       </div>
     </div>
-    <DialogFooter className="shrink-0 rounded-b-xl border-t border-t-border bg-muted/50 p-4">
+    <DialogFooter className="shrink-0 rounded-b-xl border-t border-t-neutral-200 dark:border-t-neutral-800 bg-neutral-50 dark:bg-neutral-900/60 p-4">
       <Button>Download PDF</Button>
     </DialogFooter>
     <DialogClose
@@ -525,13 +525,13 @@ function useDialogExamples() {
                 </DialogDescription>
               </DialogHeader>
               <div className="flex-1 min-h-0 overflow-y-auto p-4">
-                <div className="flex h-50 items-center justify-center rounded-md border border-border border-dashed bg-muted/20">
-                  <span className="text-sm text-muted-foreground">
+                <div className="flex h-50 items-center justify-center rounded-md border border-neutral-300 dark:border-neutral-700 border-dashed bg-neutral-50 dark:bg-neutral-900/40">
+                  <span className="text-sm text-neutral-500 dark:text-neutral-400">
                     Large Content Area
                   </span>
                 </div>
               </div>
-              <DialogFooter className="shrink-0 rounded-b-xl border-t border-t-border bg-muted/50 p-4">
+              <DialogFooter className="shrink-0 rounded-b-xl border-t border-t-neutral-200 dark:border-t-neutral-800 bg-neutral-50 dark:bg-neutral-900/60 p-4">
                 <Button size={globalSize}>Download PDF</Button>
               </DialogFooter>
               <DialogClose
@@ -568,13 +568,13 @@ function useDialogExamples() {
     </div>
   }
 >
-  <div className="flex h-200 flex-col items-center justify-between rounded-md border border-border border-dashed bg-muted/20 py-8">
-    <span className="text-sm font-medium text-muted-foreground">START OF CONTENT</span>
+  <div className="flex h-200 flex-col items-center justify-between rounded-md border border-neutral-300 dark:border-neutral-700 border-dashed bg-neutral-50 dark:bg-neutral-900/40 py-8">
+    <span className="text-sm font-medium text-neutral-500 dark:text-neutral-400">START OF CONTENT</span>
     <div className="flex flex-col items-center gap-2">
       <span className="text-4xl">👇</span>
-      <span className="text-sm text-muted-foreground">Keep scrolling</span>
+      <span className="text-sm text-neutral-500 dark:text-neutral-400">Keep scrolling</span>
     </div>
-    <span className="text-sm font-medium text-muted-foreground">END OF CONTENT</span>
+    <span className="text-sm font-medium text-neutral-500 dark:text-neutral-400">END OF CONTENT</span>
   </div>
 </DialogPreset>`,
         macroPreview: (
@@ -596,17 +596,17 @@ function useDialogExamples() {
               </div>
             }
           >
-            <div className="flex h-200 flex-col items-center justify-between rounded-md border border-border border-dashed bg-muted/20 py-8">
-              <span className="text-sm font-medium text-muted-foreground">
+            <div className="flex h-200 flex-col items-center justify-between rounded-md border border-neutral-300 dark:border-neutral-700 border-dashed bg-neutral-50 dark:bg-neutral-900/40 py-8">
+              <span className="text-sm font-medium text-neutral-500 dark:text-neutral-400">
                 START OF CONTENT
               </span>
               <div className="flex flex-col items-center gap-2">
                 <span className="text-4xl">👇</span>
-                <span className="text-sm text-muted-foreground">
+                <span className="text-sm text-neutral-500 dark:text-neutral-400">
                   Keep scrolling
                 </span>
               </div>
-              <span className="text-sm font-medium text-muted-foreground">
+              <span className="text-sm font-medium text-neutral-500 dark:text-neutral-400">
                 END OF CONTENT
               </span>
             </div>
@@ -624,22 +624,22 @@ function useDialogExamples() {
       </DialogDescription>
     </DialogHeader>
     <div className="flex-1 min-h-0 overflow-y-auto p-4">
-      <div className="flex h-200 flex-col items-center justify-between rounded-md border border-border border-dashed bg-muted/20 py-8">
-        <span className="text-sm font-medium text-muted-foreground">
+      <div className="flex h-200 flex-col items-center justify-between rounded-md border border-neutral-300 dark:border-neutral-700 border-dashed bg-neutral-50 dark:bg-neutral-900/40 py-8">
+        <span className="text-sm font-medium text-neutral-500 dark:text-neutral-400">
           START OF CONTENT
         </span>
         <div className="flex flex-col items-center gap-2">
           <span className="text-4xl">👇</span>
-          <span className="text-sm text-muted-foreground">
+          <span className="text-sm text-neutral-500 dark:text-neutral-400">
             Keep scrolling
           </span>
         </div>
-        <span className="text-sm font-medium text-muted-foreground">
+        <span className="text-sm font-medium text-neutral-500 dark:text-neutral-400">
           END OF CONTENT
         </span>
       </div>
     </div>
-    <DialogFooter className="shrink-0 rounded-b-xl border-t border-t-border bg-muted/50 p-4">
+    <DialogFooter className="shrink-0 rounded-b-xl border-t border-t-neutral-200 dark:border-t-neutral-800 bg-neutral-50 dark:bg-neutral-900/60 p-4">
       <DialogClose render={<Button variant="ghost" />}>
         Cancel
       </DialogClose>
@@ -681,22 +681,22 @@ function useDialogExamples() {
                 </DialogDescription>
               </DialogHeader>
               <div className="flex-1 min-h-0 overflow-y-auto p-4">
-                <div className="flex h-200 flex-col items-center justify-between rounded-md border border-border border-dashed bg-muted/20 py-8">
-                  <span className="text-sm font-medium text-muted-foreground">
+                <div className="flex h-200 flex-col items-center justify-between rounded-md border border-neutral-300 dark:border-neutral-700 border-dashed bg-neutral-50 dark:bg-neutral-900/40 py-8">
+                  <span className="text-sm font-medium text-neutral-500 dark:text-neutral-400">
                     START OF CONTENT
                   </span>
                   <div className="flex flex-col items-center gap-2">
                     <span className="text-4xl">👇</span>
-                    <span className="text-sm text-muted-foreground">
+                    <span className="text-sm text-neutral-500 dark:text-neutral-400">
                       Keep scrolling
                     </span>
                   </div>
-                  <span className="text-sm font-medium text-muted-foreground">
+                  <span className="text-sm font-medium text-neutral-500 dark:text-neutral-400">
                     END OF CONTENT
                   </span>
                 </div>
               </div>
-              <DialogFooter className="shrink-0 rounded-b-xl border-t border-t-border bg-muted/50 p-4">
+              <DialogFooter className="shrink-0 rounded-b-xl border-t border-t-neutral-200 dark:border-t-neutral-800 bg-neutral-50 dark:bg-neutral-900/60 p-4">
                 <DialogClose render={<Button variant="ghost" size={globalSize} />}>
                   Cancel
                 </DialogClose>

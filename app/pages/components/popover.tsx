@@ -168,7 +168,7 @@ function usePopoverExamples() {
         </Button>
         <Button
           variant="ghost"
-          className="justify-start text-destructive hover:text-destructive"
+          className="justify-start text-destructive-600 hover:text-destructive-700 dark:text-destructive-400 dark:hover:text-destructive-300"
         >
           Log out
         </Button>
@@ -224,7 +224,7 @@ function usePopoverExamples() {
                   </Button>
                   <Button
                     variant="ghost"
-                    className="justify-start text-destructive hover:text-destructive"
+                    className="justify-start text-destructive-600 hover:text-destructive-700 dark:text-destructive-400 dark:hover:text-destructive-300"
                   >
                     Log out
                   </Button>

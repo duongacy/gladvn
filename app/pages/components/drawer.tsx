@@ -46,7 +46,7 @@ function useDrawerExamples() {
           <Button variant="outline" size="sm" className="h-8 w-8 rounded-full">-</Button>
           <div className="flex-1 text-center">
             <div className="text-7xl font-bold tracking-tighter">350</div>
-            <div className="text-xs uppercase text-muted-foreground">Calories/day</div>
+            <div className="text-xs uppercase text-neutral-500 dark:text-neutral-400">Calories/day</div>
           </div>
           <Button variant="outline" size="sm" className="h-8 w-8 rounded-full">+</Button>
         </div>
@@ -88,7 +88,7 @@ function useDrawerExamples() {
                       <div className="text-7xl font-bold tracking-tighter">
                         350
                       </div>
-                      <div className="text-xs uppercase text-muted-foreground">
+                      <div className="text-xs uppercase text-neutral-500 dark:text-neutral-400">
                         Calories/day
                       </div>
                     </div>
@@ -211,9 +211,9 @@ function useDrawerExamples() {
         <DrawerDescription>Search filters from the right side.</DrawerDescription>
       </DrawerHeader>
       <div className="flex-1 space-y-2 p-4">
-        <div className="h-4 w-1/2 rounded bg-muted" />
-        <div className="h-4 w-3/4 rounded bg-muted" />
-        <div className="h-4 w-2/3 rounded bg-muted" />
+        <div className="h-4 w-1/2 rounded bg-neutral-200 dark:bg-neutral-800" />
+        <div className="h-4 w-3/4 rounded bg-neutral-200 dark:bg-neutral-800" />
+        <div className="h-4 w-2/3 rounded bg-neutral-200 dark:bg-neutral-800" />
       </div>
       <DrawerFooter>
         <Button>Apply Filters</Button>
@@ -269,9 +269,9 @@ function useDrawerExamples() {
                   </DrawerDescription>
                 </DrawerHeader>
                 <div className="flex-1 space-y-2 p-4">
-                  <div className="h-4 w-1/2 rounded bg-muted" />
-                  <div className="h-4 w-3/4 rounded bg-muted" />
-                  <div className="h-4 w-2/3 rounded bg-muted" />
+                  <div className="h-4 w-1/2 rounded bg-neutral-200 dark:bg-neutral-800" />
+                  <div className="h-4 w-3/4 rounded bg-neutral-200 dark:bg-neutral-800" />
+                  <div className="h-4 w-2/3 rounded bg-neutral-200 dark:bg-neutral-800" />
                 </div>
                 <DrawerFooter>
                   <Button size={globalSize}>Apply Filters</Button>
@@ -302,7 +302,7 @@ function useDrawerExamples() {
         <DrawerTitle>New Notification</DrawerTitle>
         <DrawerDescription>You have 3 unread notifications.</DrawerDescription>
       </DrawerHeader>
-      <div className="space-y-2 px-4 pb-2 text-sm text-muted-foreground">
+      <div className="space-y-2 px-4 pb-2 text-sm text-neutral-500 dark:text-neutral-400">
         <p>🔔 Your order has been shipped.</p>
         <p>🔔 A new comment on your post.</p>
         <p>🔔 Your subscription renews in 3 days.</p>
@@ -330,7 +330,7 @@ function useDrawerExamples() {
                     You have 3 unread notifications.
                   </DrawerDescription>
                 </DrawerHeader>
-                <div className="space-y-2 px-4 pb-2 text-sm text-muted-foreground">
+                <div className="space-y-2 px-4 pb-2 text-sm text-neutral-500 dark:text-neutral-400">
                   <p>🔔 Your order has been shipped.</p>
                   <p>🔔 A new comment on your post.</p>
                   <p>🔔 Your subscription renews in 3 days.</p>

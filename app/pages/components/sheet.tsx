@@ -404,11 +404,11 @@ function useSheetExamples() {
       </SheetFooter>
     </SheetContent>
   </Sheet>
-  <p className="text-sm text-muted-foreground">
+  <p className="text-sm text-neutral-500 dark:text-neutral-400">
     Status: {" "}
     <strong
       data-active={open ? "" : undefined}
-      className="data-active:text-primary"
+      className="data-active:text-primary-600 dark:data-active:text-primary-400"
     >
       {open ? "Open" : "Closed"}
     </strong>
@@ -438,11 +438,11 @@ function useSheetExamples() {
                 </SheetFooter>
               </SheetContent>
             </Sheet>
-            <p className="text-sm text-muted-foreground">
+            <p className="text-sm text-neutral-500 dark:text-neutral-400">
               Status:{" "}
               <strong
                 data-active={open ? "" : undefined}
-                className="data-active:text-primary"
+                className="data-active:text-primary-600 dark:data-active:text-primary-400"
               >
                 {open ? "Open" : "Closed"}
               </strong>

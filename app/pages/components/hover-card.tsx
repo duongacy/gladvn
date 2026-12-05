@@ -35,7 +35,7 @@ function NextJsCard() {
             focusable="false"
             className="mr-2 h-4 w-4 opacity-70"
           />
-          <span className="text-xs text-muted-foreground">
+          <span className="text-xs text-neutral-500 dark:text-neutral-400">
             Joined December 2021
           </span>
         </div>
@@ -209,7 +209,7 @@ function useHoverCardExamples() {
   render={
     <a
       href="#"
-      className="text-primary underline underline-offset-4"
+      className="text-primary-600 dark:text-primary-400 underline underline-offset-4"
     />
   }
 >
@@ -221,7 +221,7 @@ function useHoverCardExamples() {
               render={
                 <a
                   href="#"
-                  className="text-sm text-primary underline underline-offset-4 hover:opacity-80 transition-opacity"
+                  className="text-sm text-primary-600 dark:text-primary-400 underline underline-offset-4 hover:opacity-80 transition-opacity"
                 />
               }
             >

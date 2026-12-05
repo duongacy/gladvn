@@ -31,7 +31,7 @@ function FullMenuPreview() {
 
   return (
     <ContextMenu>
-      <ContextMenuTrigger className="flex h-38 w-full max-w-100 items-center justify-center rounded-md border border-border border-dashed text-sm">
+      <ContextMenuTrigger className="flex h-38 w-full max-w-100 items-center justify-center rounded-md border border-neutral-300 dark:border-neutral-700 border-dashed text-sm">
         Right click here
       </ContextMenuTrigger>
       <ContextMenuContent className="w-64">
@@ -102,7 +102,7 @@ function useContextMenuExamples() {
           "Right-click the area below to open.",
         ),
         microCode: `<ContextMenu>
-  <ContextMenuTrigger className="flex h-38 w-full max-w-100 items-center justify-center rounded-md border border-border border-dashed text-sm">
+  <ContextMenuTrigger className="flex h-38 w-full max-w-100 items-center justify-center rounded-md border border-neutral-300 dark:border-neutral-700 border-dashed text-sm">
     Right click here
   </ContextMenuTrigger>
   <ContextMenuContent className="w-64">
@@ -165,7 +165,7 @@ function useContextMenuExamples() {
           "Context menu with dangerous actions highlighted in destructive color.",
         ),
         microCode: `<ContextMenu>
-  <ContextMenuTrigger className="flex h-25 w-full max-w-75 items-center justify-center rounded-md border border-border border-dashed text-sm">
+  <ContextMenuTrigger className="flex h-25 w-full max-w-75 items-center justify-center rounded-md border border-neutral-300 dark:border-neutral-700 border-dashed text-sm">
     Right click here
   </ContextMenuTrigger>
   <ContextMenuContent className="w-52">
@@ -183,7 +183,7 @@ function useContextMenuExamples() {
 </ContextMenu>`,
         microPreview: (
           <ContextMenu>
-            <ContextMenuTrigger className="flex h-25 w-full max-w-75 items-center justify-center rounded-md border border-border border-dashed text-sm">
+            <ContextMenuTrigger className="flex h-25 w-full max-w-75 items-center justify-center rounded-md border border-neutral-300 dark:border-neutral-700 border-dashed text-sm">
               Right click here
             </ContextMenuTrigger>
             <ContextMenuContent className="w-52">

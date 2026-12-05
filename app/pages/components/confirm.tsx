@@ -113,8 +113,8 @@ function IconMacroPreview({ globalSize }: { globalSize: Size }) {
         open={open}
         size={globalSize}
         icon={
-          <div className="flex size-full items-center justify-center rounded-full bg-warning/10">
-            <ShieldAlertIcon className="text-warning" />
+          <div className="flex size-full items-center justify-center rounded-full bg-warning-50 dark:bg-warning-950/60">
+            <ShieldAlertIcon className="text-warning-600 dark:text-warning-400" />
           </div>
         }
         title="Revoke API access?"
@@ -147,8 +147,8 @@ function CustomVariantsMacroPreview({ globalSize }: { globalSize: Size }) {
         open={open}
         size={globalSize}
         icon={
-          <div className="flex size-full items-center justify-center rounded-full bg-info/10">
-            <MailWarningIcon className="text-info" />
+          <div className="flex size-full items-center justify-center rounded-full bg-info-50 dark:bg-info-950/60">
+            <MailWarningIcon className="text-info-600 dark:text-info-400" />
           </div>
         }
         title="Send feedback?"
@@ -195,7 +195,7 @@ function ChildrenMacroPreview({ globalSize }: { globalSize: Size }) {
         onNo={handleClose}
         onYes={handleYes}
       >
-        <div className="mt-2 rounded-md border border-border bg-muted/50 p-3 font-mono text-xs text-muted-foreground">
+        <div className="mt-2 rounded-md border border-neutral-200 dark:border-neutral-800 bg-neutral-100/70 dark:bg-neutral-800/60 p-3 font-mono text-xs text-neutral-600 dark:text-neutral-400">
           <p>Error Code: ERR_NETWORK_TIMEOUT</p>
           <p>Timestamp: 2026-07-05T14:30:00Z</p>
           <p>Module: api/gateway</p>
@@ -261,16 +261,16 @@ function CustomLayoutMicroPreview({ globalSize }: { globalSize: Size }) {
       </Button>
       <Confirm open={open} onOpenChange={setOpen}>
         <ConfirmContent
-          className={cn("w-full border-warning/50", {
+          className={cn("w-full border-warning-300 dark:border-warning-700", {
             "sm:max-w-sm": globalSize === "sm",
             "sm:max-w-md": globalSize === "md",
             "sm:max-w-lg": globalSize === "lg",
           })}
         >
           <div className="flex flex-col-reverse items-center justify-center gap-4 py-4 sm:flex-row">
-            <div className="size-16 rounded-lg bg-warning/20 border border-warning shrink-0" />
+            <div className="size-16 rounded-lg bg-warning-100 dark:bg-warning-950/60 border border-warning-400 dark:border-warning-600 shrink-0" />
             <ConfirmHeader className="sm:text-left">
-              <ConfirmTitle className="text-warning">
+              <ConfirmTitle className="text-warning-700 dark:text-warning-400">
                 Custom Warning
               </ConfirmTitle>
               <ConfirmDescription>
@@ -315,7 +315,7 @@ function MediaMicroPreview({ globalSize }: { globalSize: Size }) {
         >
           <div className="flex flex-col gap-1.5 sm:flex-row sm:gap-4">
             <ConfirmMedia className="mx-auto mb-2 shrink-0 sm:mx-0 sm:mb-0">
-              <ShieldAlertIcon className="text-warning" />
+              <ShieldAlertIcon className="text-warning-600 dark:text-warning-400" />
             </ConfirmMedia>
             <ConfirmHeader>
               <ConfirmTitle>Security Warning</ConfirmTitle>
@@ -360,7 +360,7 @@ function CloseMicroPreview({ globalSize }: { globalSize: Size }) {
           <button
             type="button"
             onClick={handleClose}
-            className="absolute top-3 right-3 rounded-sm opacity-70 transition-opacity hover:opacity-100 focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:outline-none"
+            className="absolute top-3 right-3 rounded-sm opacity-70 transition-opacity hover:opacity-100 focus-visible:ring-2 focus-visible:ring-primary-500/40 dark:focus-visible:ring-primary-400/40 focus-visible:outline-none"
           >
             <XIcon className="size-4" />
             <span className="sr-only">Close</span>
@@ -411,7 +411,7 @@ function ActionColorMicroPreview({ globalSize }: { globalSize: Size }) {
         >
           <div className="flex flex-col gap-1.5 sm:flex-row sm:gap-4">
             <ConfirmMedia className="mx-auto mb-2 shrink-0 sm:mx-0 sm:mb-0">
-              <TrashIcon className="text-destructive" />
+              <TrashIcon className="text-destructive-600 dark:text-destructive-400" />
             </ConfirmMedia>
             <ConfirmHeader>
               <ConfirmTitle>Delete tài khoản vĩnh viễn?</ConfirmTitle>
@@ -551,7 +551,7 @@ function useConfirmExamples() {
   <ConfirmContent>
     <div className="flex flex-col gap-1.5 sm:flex-row sm:gap-4">
       <ConfirmMedia className="mx-auto mb-2 shrink-0 sm:mx-0 sm:mb-0">
-        <TrashIcon className="text-destructive" />
+        <TrashIcon className="text-destructive-600 dark:text-destructive-400" />
       </ConfirmMedia>
       <ConfirmHeader>
         <ConfirmTitle>Delete tài khoản vĩnh viễn?</ConfirmTitle>
@@ -577,8 +577,8 @@ function useConfirmExamples() {
         macroCode: `<ConfirmPreset
   open={open}
   icon={
-    <div className="flex size-full items-center justify-center rounded-full bg-warning/10">
-      <ShieldAlertIcon className="text-warning" />
+    <div className="flex size-full items-center justify-center rounded-full bg-warning-50 dark:bg-warning-950/60">
+      <ShieldAlertIcon className="text-warning-600 dark:text-warning-400" />
     </div>
   }
   title="Revoke API access?"
@@ -592,7 +592,7 @@ function useConfirmExamples() {
   <ConfirmContent>
     <div className="flex flex-col gap-1.5 sm:flex-row sm:gap-4">
       <ConfirmMedia className="mx-auto mb-2 shrink-0 sm:mx-0 sm:mb-0">
-        <ShieldAlertIcon className="text-warning" />
+        <ShieldAlertIcon className="text-warning-600 dark:text-warning-400" />
       </ConfirmMedia>
       <ConfirmHeader>
         <ConfirmTitle>Security Warning</ConfirmTitle>
@@ -661,7 +661,7 @@ function useConfirmExamples() {
   yesLabel="Send Report"
   yesColor="warning"
 >
-  <div className="mt-2 rounded-md border border-border bg-muted/50 p-3 font-mono text-xs text-muted-foreground">
+  <div className="mt-2 rounded-md border border-neutral-200 dark:border-neutral-800 bg-neutral-100/70 dark:bg-neutral-800/60 p-3 font-mono text-xs text-neutral-600 dark:text-neutral-400">
     <p>Error Code: ERR_NETWORK_TIMEOUT</p>
     <p>Timestamp: 2026-07-05T14:30:00Z</p>
     <p>Module: api/gateway</p>
@@ -669,11 +669,11 @@ function useConfirmExamples() {
 </ConfirmPreset>`,
         macroPreview: <ChildrenMacroPreview globalSize={globalSize} />,
         microCode: `<Confirm open={open} onOpenChange={setOpen}>
-  <ConfirmContent className="border-warning/50">
+  <ConfirmContent className="border-warning-300 dark:border-warning-700">
     <div className="flex flex-col-reverse items-center justify-center gap-4 py-4 sm:flex-row">
-      <div className="size-16 rounded-lg bg-warning/20 border border-warning shrink-0" />
+      <div className="size-16 rounded-lg bg-warning-100 dark:bg-warning-950/60 border border-warning-400 dark:border-warning-600 shrink-0" />
       <ConfirmHeader className="sm:text-left">
-        <ConfirmTitle className="text-warning">Custom Warning</ConfirmTitle>
+        <ConfirmTitle className="text-warning-700 dark:text-warning-400">Custom Warning</ConfirmTitle>
         <ConfirmDescription>
           Icon đang nằm bên trái, hoặc có thể dời sang phải tuỳ ý bạn vì bạn đang kiểm soát HTML.
         </ConfirmDescription>
@@ -697,7 +697,7 @@ function useConfirmExamples() {
     <button 
       type="button" 
       onClick={() => setOpen(false)}
-      className="absolute top-3 right-3 rounded-sm opacity-70 transition-opacity hover:opacity-100 focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:outline-none"
+      className="absolute top-3 right-3 rounded-sm opacity-70 transition-opacity hover:opacity-100 focus-visible:ring-2 focus-visible:ring-primary-500/40 dark:focus-visible:ring-primary-400/40 focus-visible:outline-none"
     >
       <XIcon className="size-4" />
       <span className="sr-only">Close</span>

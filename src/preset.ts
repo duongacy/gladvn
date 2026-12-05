@@ -15,6 +15,7 @@ export * from "./components/macro/field-preset";
 export * from "./components/macro/input-otp-preset";
 export * from "./components/macro/input-preset";
 export * from "./components/macro/pagination-preset";
+export * from "./components/macro/password-input-preset";
 export * from "./components/macro/progress-preset";
 export * from "./components/macro/radio-group-preset";
 export * from "./components/macro/select-preset";

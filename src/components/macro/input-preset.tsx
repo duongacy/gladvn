@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import * as React from "react";
 
 import { EyeIcon, EyeOffIcon } from "lucide-react";
 
@@ -10,7 +10,7 @@ import {
   InputGroupAddon,
   InputGroupButton,
   InputGroupInput,
-  InputGroupText
+  InputGroupText,
 } from "../../components/micro/input-group";
 import { FieldPreset } from "./field-preset";
 
@@ -46,7 +46,12 @@ export const InputPreset = React.forwardRef<HTMLInputElement, InputPresetProps>(
     const isInvalid = !!errorMessage;
 
     const isPasswordType = type === "password";
-    const [showPassword, setShowPassword] = useState(false);
+    const [showPassword, setShowPassword] = React.useState(false);
+
+    const handleTogglePassword = React.useCallback(() => {
+      setShowPassword((prev) => !prev);
+    }, []);
+
     const actualType = isPasswordType
       ? showPassword
         ? "text"
@@ -58,15 +63,15 @@ export const InputPreset = React.forwardRef<HTMLInputElement, InputPresetProps>(
         type="button"
         variant="ghost"
         icon
-        onClick={() => setShowPassword((prev) => !prev)}
+        onClick={handleTogglePassword}
         aria-label={showPassword ? "Hide password" : "Show password"}
         aria-pressed={showPassword}
-        className="text-muted-foreground hover:text-foreground"
+        className="text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100"
       >
         {showPassword ? (
-          <EyeOffIcon />
+          <EyeOffIcon aria-hidden="true" />
         ) : (
-          <EyeIcon />
+          <EyeIcon aria-hidden="true" />
         )}
       </InputGroupButton>
     ) : null;

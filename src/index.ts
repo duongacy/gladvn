@@ -60,3 +60,9 @@ export * from "./components/micro/theme-provider";
 export * from "./components/micro/toggle";
 export * from "./components/micro/toggle-group";
 export * from "./components/micro/tooltip";
+
+// Macro Presets
+export {
+  PasswordInputPreset,
+  type PasswordInputPresetProps,
+} from "./components/macro/password-input-preset";

@@ -15,6 +15,7 @@ export * from "./field-preset";
 export * from "./input-otp-preset";
 export * from "./input-preset";
 export * from "./pagination-preset";
+export * from "./password-input-preset";
 export * from "./progress-preset";
 export * from "./radio-group-preset";
 export * from "./select-preset";

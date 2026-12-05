@@ -1,11 +1,5 @@
 "use client";
 
-/**
- * ✅ STABLE
- * - Full Utilization of Micro Components
- * - Custom Layout & Groups
- * - Form Control Integration
- */
 import * as React from "react";
 
 import { MinusIcon } from "lucide-react";
@@ -14,9 +8,11 @@ import {
   InputOTP,
   InputOTPGroup,
   InputOTPSeparator,
-  InputOTPSlot
+  InputOTPSlot,
 } from "../../components/micro/input-otp";
 import { FieldPreset } from "./field-preset";
+
+const DEFAULT_OTP_SEPARATOR = <MinusIcon aria-hidden="true" />;
 
 export type InputOTPPresetProps = Omit<
   React.ComponentProps<typeof InputOTP>,
@@ -37,7 +33,7 @@ const InputOTPPreset = React.forwardRef<
   (
     {
       groups,
-      separator = <MinusIcon aria-hidden="true" />,
+      separator = DEFAULT_OTP_SEPARATOR,
       label,
       description,
       errorMessage,

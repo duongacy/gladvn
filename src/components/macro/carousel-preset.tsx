@@ -9,7 +9,7 @@ import {
   CarouselDots,
   CarouselItem,
   CarouselNext,
-  CarouselPrevious
+  CarouselPrevious,
 } from "../../components/micro/carousel";
 import { cn } from "../../lib/utils";
 
@@ -22,7 +22,6 @@ export type CarouselPresetProps = Omit<
   showDots?: boolean;
   itemClassName?: string;
   contentClassName?: string;
-
   index?: number;
   defaultIndex?: number;
   onIndexChange?: (index: number) => void;
@@ -43,6 +42,7 @@ const CarouselPreset = React.forwardRef<
       defaultIndex = 0,
       onIndexChange,
       className,
+      opts: optsProp,
       ...carouselProps
     },
     ref,
@@ -68,7 +68,10 @@ const CarouselPreset = React.forwardRef<
     }, [api, controlledIndex]);
 
     const orientation = carouselProps.orientation || "horizontal";
-    const opts = { ...carouselProps.opts, startIndex: defaultIndex };
+    const opts = React.useMemo(
+      () => ({ ...optsProp, startIndex: defaultIndex }),
+      [optsProp, defaultIndex],
+    );
 
     if (orientation === "vertical") {
       return (
@@ -94,8 +97,8 @@ const CarouselPreset = React.forwardRef<
               </CarouselContent>
               {showArrows && (
                 <>
-                  <CarouselPrevious className="absolute z-10 -top-12 left-1/2 -translate-x-1/2 rotate-90" />
-                  <CarouselNext className="absolute z-10 -bottom-12 left-1/2 -translate-x-1/2 rotate-90" />
+                  <CarouselPrevious className="absolute -top-12 left-1/2 z-10 -translate-x-1/2 rotate-90" />
+                  <CarouselNext className="absolute -bottom-12 left-1/2 z-10 -translate-x-1/2 rotate-90" />
                 </>
               )}
               {showDots && (
@@ -132,8 +135,8 @@ const CarouselPreset = React.forwardRef<
             </CarouselContent>
             {showArrows && (
               <>
-                <CarouselPrevious className="absolute z-10 inset-y-0 -left-12 my-auto" />
-                <CarouselNext className="absolute z-10 inset-y-0 -right-12 my-auto" />
+                <CarouselPrevious className="absolute inset-y-0 -left-12 z-10 my-auto" />
+                <CarouselNext className="absolute inset-y-0 -right-12 z-10 my-auto" />
               </>
             )}
             {showDots && (

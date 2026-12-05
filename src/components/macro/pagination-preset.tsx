@@ -9,7 +9,7 @@ import {
   PaginationItem,
   PaginationLink,
   PaginationNext,
-  PaginationPrevious
+  PaginationPrevious,
 } from "../../components/micro/pagination";
 import type { Size } from "../../lib/types";
 import { cn } from "../../lib/utils";
@@ -87,20 +87,49 @@ const PaginationPreset = React.forwardRef<HTMLElement, PaginationPresetProps>(
       siblingCount,
     );
 
+    const handlePrevious = React.useCallback(
+      (e: React.MouseEvent<HTMLAnchorElement>) => {
+        e.preventDefault();
+        if (currentPage > 1) onPageChange?.(currentPage - 1);
+      },
+      [currentPage, onPageChange],
+    );
+
+    const handleNext = React.useCallback(
+      (e: React.MouseEvent<HTMLAnchorElement>) => {
+        e.preventDefault();
+        if (currentPage < totalPages) onPageChange?.(currentPage + 1);
+      },
+      [currentPage, totalPages, onPageChange],
+    );
+
+    const handlePageClick = React.useCallback(
+      (e: React.MouseEvent<HTMLUListElement>) => {
+        const target = (e.target as HTMLElement).closest<HTMLAnchorElement>(
+          "[data-page]",
+        );
+        if (!target) return;
+        e.preventDefault();
+        const page = Number(target.dataset.page);
+        if (!Number.isNaN(page)) {
+          onPageChange?.(page);
+        }
+      },
+      [onPageChange],
+    );
+
     return (
       <Pagination ref={ref} className={className} {...paginationProps}>
-        <PaginationContent>
+        <PaginationContent onClick={handlePageClick}>
           <PaginationItem>
             <PaginationPrevious
               href="#"
               size={size}
-              onClick={(e) => {
-                e.preventDefault();
-                if (currentPage > 1) onPageChange?.(currentPage - 1);
-              }}
+              onClick={handlePrevious}
               aria-disabled={currentPage === 1}
               className={cn({
-                "pointer-events-none opacity-50": currentPage === 1 })}
+                "pointer-events-none opacity-50": currentPage === 1,
+              })}
             />
           </PaginationItem>
 
@@ -118,11 +147,8 @@ const PaginationPreset = React.forwardRef<HTMLElement, PaginationPresetProps>(
                 <PaginationLink
                   href="#"
                   size={size}
+                  data-page={pageNumber}
                   isActive={pageNumber === currentPage}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onPageChange?.(pageNumber as number);
-                  }}
                 >
                   {pageNumber}
                 </PaginationLink>
@@ -134,13 +160,11 @@ const PaginationPreset = React.forwardRef<HTMLElement, PaginationPresetProps>(
             <PaginationNext
               href="#"
               size={size}
-              onClick={(e) => {
-                e.preventDefault();
-                if (currentPage < totalPages) onPageChange?.(currentPage + 1);
-              }}
+              onClick={handleNext}
               aria-disabled={currentPage === totalPages}
               className={cn({
-                "pointer-events-none opacity-50": currentPage === totalPages })}
+                "pointer-events-none opacity-50": currentPage === totalPages,
+              })}
             />
           </PaginationItem>
         </PaginationContent>

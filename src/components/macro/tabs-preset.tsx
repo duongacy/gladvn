@@ -7,15 +7,15 @@ import {
   TabsContent,
   TabsList,
   TabsTrigger,
-  type tabsListVariants
+  type tabsListVariants,
 } from "../../components/micro/tabs";
 
-export interface TabsPresetItem {
+export type TabsPresetItem = {
   value: string;
   title: React.ReactNode;
   content: React.ReactNode;
   disabled?: boolean;
-}
+};
 
 export type TabsPresetProps = React.ComponentProps<typeof Tabs> & {
   items: TabsPresetItem[];

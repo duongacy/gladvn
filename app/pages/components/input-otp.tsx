@@ -255,7 +255,7 @@ function useInputOTPExamples() {
         macroCode: `<InputOTPPreset
   groups={[2, 2, 2]}
   separator={
-    <span className="text-muted-foreground/50 text-sm font-semibold">/</span>
+    <span className="text-neutral-400 dark:text-neutral-500 text-sm font-semibold">/</span>
   }
   label="Custom Format"
   description="Divided into 3 groups, separated by a slash."
@@ -266,7 +266,7 @@ function useInputOTPExamples() {
             className="w-full"
             groups={[2, 2, 2]}
             separator={
-              <span className="text-muted-foreground/50 text-sm font-semibold">
+              <span className="text-neutral-400 dark:text-neutral-500 text-sm font-semibold">
                 /
               </span>
             }

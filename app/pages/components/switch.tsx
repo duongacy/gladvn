@@ -240,7 +240,7 @@ function useSwitchExamples() {
   >
     <FieldLabel
       htmlFor="switch-d1"
-      className="font-normal text-muted-foreground"
+      className="font-normal text-neutral-500 dark:text-neutral-400"
     >
       Bluetooth
     </FieldLabel>
@@ -254,7 +254,7 @@ function useSwitchExamples() {
   >
     <FieldLabel
       htmlFor="switch-d2"
-      className="font-normal text-muted-foreground"
+      className="font-normal text-neutral-500 dark:text-neutral-400"
     >
       Location (GPS)
     </FieldLabel>
@@ -272,7 +272,7 @@ function useSwitchExamples() {
             >
               <FieldLabel
                 htmlFor="switch-d1"
-                className="font-normal text-muted-foreground"
+                className="font-normal text-neutral-500 dark:text-neutral-400"
               >
                 Bluetooth
               </FieldLabel>
@@ -287,7 +287,7 @@ function useSwitchExamples() {
             >
               <FieldLabel
                 htmlFor="switch-d2"
-                className="font-normal text-muted-foreground"
+                className="font-normal text-neutral-500 dark:text-neutral-400"
               >
                 Location (GPS)
               </FieldLabel>
@@ -308,7 +308,7 @@ function useSwitchExamples() {
   label={
     <span className="flex items-center gap-2">
       Two-Factor Authentication (2FA)
-      <span className="rounded bg-success/20 px-1.5 py-0.5 text-xs font-semibold text-success">
+      <span className="rounded bg-success-100 dark:bg-success-950/60 px-1.5 py-0.5 text-xs font-semibold text-success-700 dark:text-success-300">
         RECOMMENDED
       </span>
     </span>
@@ -321,7 +321,7 @@ function useSwitchExamples() {
             label={
               <span className="flex items-center gap-2">
                 Two-Factor Authentication (2FA)
-                <span className="rounded bg-success/20 px-1.5 py-0.5 text-xs font-semibold text-success">
+                <span className="rounded bg-success-100 dark:bg-success-950/60 px-1.5 py-0.5 text-xs font-semibold text-success-700 dark:text-success-300">
                   RECOMMENDED
                 </span>
               </span>

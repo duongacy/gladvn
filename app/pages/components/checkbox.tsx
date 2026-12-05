@@ -245,7 +245,7 @@ function useCheckboxExamples() {
     label={
       <span className="flex items-center gap-2">
         Join the BETA program{" "}
-        <span className="rounded bg-primary/20 px-1.5 py-0.5 text-xs font-semibold text-primary">
+        <span className="rounded bg-primary-100 dark:bg-primary-950/60 px-1.5 py-0.5 text-xs font-semibold text-primary-700 dark:text-primary-300">
           NEW
         </span>
       </span>
@@ -261,7 +261,7 @@ function useCheckboxExamples() {
               label={
                 <span className="flex items-center gap-2">
                   Join the BETA program{" "}
-                  <span className="rounded bg-primary/20 px-1.5 py-0.5 text-xs font-semibold text-primary">
+                  <span className="rounded bg-primary-100 dark:bg-primary-950/60 px-1.5 py-0.5 text-xs font-semibold text-primary-700 dark:text-primary-300">
                     NEW
                   </span>
                 </span>

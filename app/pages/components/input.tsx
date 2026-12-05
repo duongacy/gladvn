@@ -9,6 +9,7 @@ import {
 } from "~app/components/showcase";
 
 import { InputPreset } from "@/components/macro/input-preset";
+import { PasswordInputPreset } from "@/components/macro/password-input-preset";
 import {
   Field,
   FieldContent,
@@ -178,7 +179,7 @@ function useInputExamples() {
   <FieldContent>
     <InputGroup size="md">
       <InputGroupAddon>
-        <LinkIcon className="size-4 text-muted-foreground" />
+        <LinkIcon className="size-4 text-neutral-500 dark:text-neutral-400" />
       </InputGroupAddon>
       <InputGroupAddon>
         <InputGroupText>github.com/</InputGroupText>
@@ -193,7 +194,7 @@ function useInputExamples() {
             <FieldContent>
               <InputGroup size={globalSize}>
                 <InputGroupAddon>
-                  <LinkIcon className="size-4 text-muted-foreground" />
+                  <LinkIcon className="size-4 text-neutral-500 dark:text-neutral-400" />
                 </InputGroupAddon>
                 <InputGroupAddon>
                   <InputGroupText>github.com/</InputGroupText>
@@ -214,7 +215,7 @@ function useInputExamples() {
   <InputPreset
     label={
       <span className="flex items-center gap-2">
-        API Key <span className="rounded bg-destructive/20 px-1.5 py-0.5 text-xs font-semibold text-destructive uppercase">Secure</span>
+        API Key <span className="rounded bg-destructive-100 dark:bg-destructive-950/60 px-1.5 py-0.5 text-xs font-semibold text-destructive-700 dark:text-destructive-300 uppercase">Secure</span>
       </span>
     }
     type="password"
@@ -228,7 +229,7 @@ function useInputExamples() {
     placeholder="Type keyword..."
     startAdornment={<SearchIcon className="size-4" />}
     endAdornment={
-      <kbd className="pointer-events-none inline-flex h-5 select-none items-center gap-1 rounded border border-border bg-muted px-1.5 font-mono text-xs font-medium text-muted-foreground">
+      <kbd className="pointer-events-none inline-flex h-5 select-none items-center gap-1 rounded border border-neutral-200 dark:border-neutral-800 bg-neutral-100 dark:bg-neutral-800 px-1.5 font-mono text-xs font-medium text-neutral-500 dark:text-neutral-400">
         <span className="text-xs">⌘</span>K
       </kbd>
     }
@@ -242,7 +243,7 @@ function useInputExamples() {
               label={
                 <span className="flex items-center gap-2">
                   API Key{" "}
-                  <span className="rounded bg-destructive/20 px-1.5 py-0.5 text-xs font-semibold text-destructive uppercase">
+                  <span className="rounded bg-destructive-100 dark:bg-destructive-950/60 px-1.5 py-0.5 text-xs font-semibold text-destructive-700 dark:text-destructive-300 uppercase">
                     Secure
                   </span>
                 </span>
@@ -259,13 +260,38 @@ function useInputExamples() {
               placeholder="Type keyword..."
               startAdornment={<SearchIcon className="size-4" />}
               endAdornment={
-                <kbd className="pointer-events-none inline-flex h-5 select-none items-center gap-1 rounded border border-border bg-muted px-1.5 font-mono text-xs font-medium text-muted-foreground">
+                <kbd className="pointer-events-none inline-flex h-5 select-none items-center gap-1 rounded border border-neutral-200 dark:border-neutral-800 bg-neutral-100 dark:bg-neutral-800 px-1.5 font-mono text-xs font-medium text-neutral-500 dark:text-neutral-400">
                   <span className="text-xs">⌘</span>K
                 </kbd>
               }
               className="w-full"
             />
           </div>
+        ),
+      },
+      {
+        title: t("Mật khẩu (PasswordInputPreset)", "Password (PasswordInputPreset)"),
+        description: t(
+          "Ô nhập mật khẩu tích hợp nút ẩn/hiện chuẩn a11y và hỗ trợ forwardRef/data-testid.",
+          "Password input with built-in accessible show/hide toggle, forwardRef, and data-testid.",
+        ),
+        macroCode: `<PasswordInputPreset
+  size="md"
+  label="Password"
+  description="Use at least 8 characters."
+  placeholder="Enter your password..."
+  toggleTestId="btn-toggle-password"
+  className="w-full"
+/>`,
+        macroPreview: (
+          <PasswordInputPreset
+            size={globalSize}
+            label="Password"
+            description="Use at least 8 characters."
+            placeholder="Enter your password..."
+            toggleTestId="btn-toggle-password"
+            className="w-full"
+          />
         ),
       },
       {

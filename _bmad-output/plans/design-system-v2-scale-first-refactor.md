@@ -2,7 +2,7 @@
 
 **Role:** Principal Design System Engineer responsible for upgrading `@gladvn` across `src/styles/*`, `src/components/micro/*`, `src/components/macro/*`, `src/components/blocks/*`, `app/*`, and test suites.
 **Baseline Branch:** `main` (`v0.2.72`)
-**Status:** In Progress (24 / 31 batches completed)
+**Status:** In Progress (25 / 31 batches completed)
 
 ---
 
@@ -177,7 +177,7 @@ Every single file in `src/components/micro/*` and `src/components/macro/*` must 
 - [x] **Batch 3.3 — App Overview I (5):** `overview.tsx`, `HeroSection.tsx`, `ArchitectureSection.tsx`, `PrinciplesSection.tsx`, `TragediesSection.tsx`.
 - [x] **Batch 3.4 — App Overview II (5):** `ColorPaletteSection.tsx` (update to display all 8 scales × 11 stops), `FeatureGridSection.tsx`, `DashboardPreview.tsx`, `CodeBlock.tsx`, `FooterCTA.tsx`.
 - [x] **Batch 3.5 — Showcases Group 1 (10):** `accordion.tsx`, `aspect-ratio.tsx`, `badge.tsx`, `button.tsx`, `card.tsx`, `collapsible.tsx`, `item.tsx`, `kbd.tsx`, `separator.tsx`, `spinner.tsx`.
-- [ ] **Batch 3.6 — Showcases Group 2 (9):** `checkbox.tsx`, `input-group.tsx`, `input-otp.tsx`, `input.tsx` (include `PasswordInputPreset`), `label.tsx`, `radio-group.tsx`, `slider.tsx`, `switch.tsx`, `textarea.tsx`.
+- [x] **Batch 3.6 — Showcases Group 2 (9):** `checkbox.tsx`, `input-group.tsx`, `input-otp.tsx`, `input.tsx` (include `PasswordInputPreset`), `label.tsx`, `radio-group.tsx`, `slider.tsx`, `switch.tsx`, `textarea.tsx`.
 - [ ] **Batch 3.7 — Showcases Group 3 (8):** `calendar.tsx`, `combobox.tsx`, `command.tsx`, `pagination.tsx`, `select.tsx` (include `prefix` & long option), `tabs.tsx`, `toggle-group.tsx`, `toggle.tsx`.
 - [ ] **Batch 3.8 — Showcases Group 4 (10):** `confirm.tsx`, `context-menu.tsx`, `dialog.tsx`, `drawer.tsx`, `dropdown-menu.tsx`, `hover-card.tsx`, `menubar.tsx`, `popover.tsx`, `sheet.tsx`, `tooltip.tsx`.
 - [ ] **Batch 3.9 — Showcases Group 5 (11):** `alert.tsx`, `avatar.tsx`, `breadcrumb.tsx`, `empty.tsx`, `navigation-menu.tsx`, `progress.tsx`, `scroll-area.tsx`, `skeleton.tsx`, `sonner.tsx`, `table.tsx` (include `TablePreset`), `toast.tsx`.

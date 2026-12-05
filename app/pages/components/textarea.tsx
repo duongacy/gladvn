@@ -155,7 +155,7 @@ return (
         data-invalid={
           bio.length > maxLength ? "" : undefined
         }
-        className="data-invalid:text-destructive data-invalid:font-medium"
+        className="data-invalid:text-destructive-600 dark:data-invalid:text-destructive-400 data-invalid:font-medium"
       >
         {bio.length}/{maxLength}
       </span>
@@ -181,7 +181,7 @@ return (
                 <span>A brief description about yourself.</span>
                 <span
                   data-invalid={bio.length > maxLength ? "" : undefined}
-                  className="data-invalid:text-destructive data-invalid:font-medium"
+                  className="data-invalid:text-destructive-600 dark:data-invalid:text-destructive-400 data-invalid:font-medium"
                 >
                   {bio.length}/{maxLength}
                 </span>
@@ -234,7 +234,7 @@ return (
           "Bố cục thực tế trong một form hoàn chỉnh.",
           "Realistic layout in a complete form.",
         ),
-        macroCode: `<div className="w-full max-w-lg rounded-xl border border-border bg-card p-5 shadow-sm">
+        macroCode: `<div className="w-full max-w-lg rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-5">
   <h3 className="mb-4 font-semibold">
     Create Support Ticket
   </h3>
@@ -247,7 +247,7 @@ return (
   />
 </div>`,
         macroPreview: (
-          <div className="w-full max-w-lg rounded-xl border border-border bg-card p-5 shadow-sm">
+          <div className="w-full max-w-lg rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-5">
             <h3 className="mb-4 font-semibold">Create Support Ticket</h3>
             <TextareaPreset
               label="Issue Description"

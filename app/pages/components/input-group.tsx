@@ -134,8 +134,8 @@ function useInputGroupExamples() {
       {
         title: t("Bật tắt Mật khẩu", "Password Toggle"),
         description: t(
-          "InputGroupButton icon đặt trực tiếp trong InputGroup — tự có border-l border-l-border phân tách.",
-          "InputGroupButton icon placed directly in InputGroup — automatically has a separating border-l border-l-border.",
+          "InputGroupButton icon đặt trực tiếp trong InputGroup — tự có border-l border-l-neutral-200 dark:border-l-neutral-800 phân tách.",
+          "InputGroupButton icon placed directly in InputGroup — automatically has a separating border-l border-l-neutral-200 dark:border-l-neutral-800.",
         ),
         microCode: `const [show, setShow] = useState(false);
 <InputGroup size="md">
@@ -259,7 +259,7 @@ function useInputGroupExamples() {
         title: t("Cả hai đầu — Bộ đếm", "Both Ends — Counter"),
         description: t(
           "Nút bấm ở cả 2 đầu — tự động thêm đường viền ngăn cách bên phải hoặc bên trái theo vị trí trong DOM.",
-          "Button on both ends — border-r border-r-border (start) and border-l border-l-border (end) automatically adapt based on DOM position.",
+          "Button on both ends — border-r and border-l automatically adapt with explicit Light + dark: border colors based on DOM position.",
         ),
         microCode: `const [count, setCount] = useState(0);
 <InputGroup size="md">
@@ -557,7 +557,7 @@ export default function InputGroupShowcase() {
             <DocsLi>
               <DocsCode>InputGroupButton</DocsCode> — đặt trực tiếp trong{" "}
               <DocsCode>InputGroup</DocsCode> (không bọc trong Addon). Tự có
-              separator border border-border theo vị trí DOM.
+              separator border (border-neutral-200 dark:border-neutral-800) theo vị trí DOM.
             </DocsLi>
           </DocsUl>
 

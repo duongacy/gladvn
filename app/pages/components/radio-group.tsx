@@ -346,7 +346,7 @@ function useRadioGroupExamples() {
           "Display options on a horizontal row.",
         ),
         microCode: `<div className="space-y-3 w-full">
-  <Label className="block text-muted-foreground">
+  <Label className="block text-neutral-500 dark:text-neutral-400">
     Size
   </Label>
   <RadioGroup
@@ -390,7 +390,7 @@ function useRadioGroupExamples() {
 </div>`,
         microPreview: (
           <div className="space-y-3 w-full">
-            <Label className="block text-muted-foreground">Size</Label>
+            <Label className="block text-neutral-500 dark:text-neutral-400">Size</Label>
             <RadioGroup
               defaultValue="m"
               size={globalSize}
@@ -436,7 +436,7 @@ function useRadioGroupExamples() {
 >
   <Label
     htmlFor="card-1"
-    className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground [&:has([data-state=checked])]:border-primary cursor-pointer gap-4"
+    className="flex flex-col items-center justify-between rounded-md border-2 border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-4 hover:bg-neutral-100 dark:hover:bg-neutral-800 text-neutral-900 dark:text-neutral-100 [&:has([data-state=checked])]:border-primary-600 dark:[&:has([data-state=checked])]:border-primary-400 cursor-pointer gap-4"
   >
     <RadioGroupItem
       value="card-1"
@@ -448,7 +448,7 @@ function useRadioGroupExamples() {
   </Label>
   <Label
     htmlFor="card-2"
-    className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground [&:has([data-state=checked])]:border-primary cursor-pointer gap-4"
+    className="flex flex-col items-center justify-between rounded-md border-2 border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-4 hover:bg-neutral-100 dark:hover:bg-neutral-800 text-neutral-900 dark:text-neutral-100 [&:has([data-state=checked])]:border-primary-600 dark:[&:has([data-state=checked])]:border-primary-400 cursor-pointer gap-4"
   >
     <RadioGroupItem
       value="card-2"
@@ -467,7 +467,7 @@ function useRadioGroupExamples() {
           >
             <Label
               htmlFor="card-1"
-              className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground [&:has([data-state=checked])]:border-primary cursor-pointer gap-4"
+              className="flex flex-col items-center justify-between rounded-md border-2 border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-4 hover:bg-neutral-100 dark:hover:bg-neutral-800 text-neutral-900 dark:text-neutral-100 [&:has([data-state=checked])]:border-primary-600 dark:[&:has([data-state=checked])]:border-primary-400 cursor-pointer gap-4"
             >
               <RadioGroupItem value="card-1" id="card-1" className="sr-only" />
               <div className="text-xl">☀️</div>
@@ -475,7 +475,7 @@ function useRadioGroupExamples() {
             </Label>
             <Label
               htmlFor="card-2"
-              className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground [&:has([data-state=checked])]:border-primary cursor-pointer gap-4"
+              className="flex flex-col items-center justify-between rounded-md border-2 border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-4 hover:bg-neutral-100 dark:hover:bg-neutral-800 text-neutral-900 dark:text-neutral-100 [&:has([data-state=checked])]:border-primary-600 dark:[&:has([data-state=checked])]:border-primary-400 cursor-pointer gap-4"
             >
               <RadioGroupItem value="card-2" id="card-2" className="sr-only" />
               <div className="text-xl">🌙</div>

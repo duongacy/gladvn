@@ -2,7 +2,7 @@
 
 **Role:** Principal Design System Engineer responsible for upgrading `@gladvn` across `src/styles/*`, `src/components/micro/*`, `src/components/macro/*`, `src/components/blocks/*`, `app/*`, and test suites.
 **Baseline Branch:** `main` (`v0.2.72`)
-**Status:** In Progress (1 / 31 batches completed)
+**Status:** In Progress (2 / 31 batches completed)
 
 ---
 
@@ -148,7 +148,7 @@ Every single file in `src/components/micro/*` and `src/components/macro/*` must 
 
 ### Phase 0 — Rule Unlocks, Compiler & Token Foundation (2 Batches)
 - [x] **Batch 0.1 — Rule Unlocks & React 19 Compiler Setup:** Update `.agents/AGENTS.md` (unlock Rules 26 & 28 for this refactor, document Scale-First & Explicit Border Color laws); install `babel-plugin-react-compiler` in `package.json`; configure React Compiler in `vite.config.ts` and `vite.config.app.ts`.
-- [ ] **Batch 0.2 — Token & Global CSS Refactor:** Rebuild `src/styles/tokens.css` (single `:root` with 8 × 11 OKLCH scales, fonts, `--radius`; remove `.light`, `.dark`, `--sidebar-*`, `--chart-*`, semantic surface/foreground vars); update `src/styles/gladvn.css` (map 8 × 11 scales into `@theme inline`, keep `@custom-variant dark` and accordion keyframes, remove landing animations, **no** global `@layer base` border reset); update `app/index.css` to `var(--neutral-*)` for light and `.dark`.
+- [x] **Batch 0.2 — Token & Global CSS Refactor:** Rebuild `src/styles/tokens.css` (single `:root` with 8 × 11 OKLCH scales, fonts, `--radius`; remove `.light`, `.dark`, `--sidebar-*`, `--chart-*`, semantic surface/foreground vars); update `src/styles/gladvn.css` (map 8 × 11 scales into `@theme inline`, keep `@custom-variant dark` and accordion keyframes, remove landing animations, **no** global `@layer base` border reset); update `app/index.css` to `var(--neutral-*)` for light and `.dark`.
 
 ### Phase 1 — 54 Micro Components (11 Batches + Unit Tests)
 - [ ] **Batch 1.1 — Core Actions & Inline (5):** `button.tsx`, `badge.tsx`, `kbd.tsx`, `separator.tsx`, `spinner.tsx` (+ related `*.test.tsx`).

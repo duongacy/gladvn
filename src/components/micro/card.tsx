@@ -1,12 +1,3 @@
-/**
- * ✅ AUDITED & REFACTORED
- * - Design System Compliant (22 Commandments)
- * - WCAG AAA/AA
- * - Form Control Parity
- * - CSS Delegated Logic
- * - Zero-Specificity Contextual Sizing (:where)
- * - Defensive Context (CardContext)
- */
 import * as React from "react";
 
 import { type Size } from "../../lib/types";
@@ -24,15 +15,6 @@ function useCardContext(componentName: string) {
   }
 }
 
-/**
- * @description Displays a card with header, content, and footer.
- * @requires CardHeader, CardTitle, CardDescription, CardContent, CardFooter
- * @example
- * <Card>
- *   <CardHeader><CardTitle>Title</CardTitle></CardHeader>
- *   <CardContent>Content here</CardContent>
- * </Card>
- */
 const Card = React.forwardRef<
   HTMLDivElement,
   React.ComponentProps<"div"> & { size?: Size }
@@ -42,7 +24,7 @@ const Card = React.forwardRef<
     data-slot="card"
     data-size={size}
     className={cn(
-      "group/card flex flex-col overflow-hidden rounded-xl bg-card text-card-foreground ring-1 ring-foreground/10",
+      "group/card flex flex-col overflow-hidden rounded-xl bg-white text-neutral-900 ring-1 ring-neutral-200 dark:bg-neutral-900 dark:text-neutral-100 dark:ring-neutral-800",
       className,
     )}
     {...props}
@@ -63,9 +45,9 @@ const CardHeader = React.forwardRef<
       data-slot="card-header"
       className={cn(
         "flex flex-col gap-1.5",
-        "group-data-[size=sm]/card:p-4",
-        "group-data-[size=md]/card:p-6",
-        "group-data-[size=lg]/card:p-8",
+        "[:where([data-slot=card][data-size=sm]_&)]:p-4",
+        "[:where([data-slot=card][data-size=md]_&)]:p-6",
+        "[:where([data-slot=card][data-size=lg]_&)]:p-8",
         className,
       )}
       {...props}
@@ -86,10 +68,10 @@ const CardTitle = React.forwardRef<HTMLHeadingElement, CardTitleProps>(
         ref={ref}
         data-slot="card-title"
         className={cn(
-          "font-heading leading-snug font-medium",
-          "group-data-[size=sm]/card:text-sm",
-          "group-data-[size=md]/card:text-base",
-          "group-data-[size=lg]/card:text-lg",
+          "font-heading leading-snug font-medium text-neutral-900 dark:text-neutral-100",
+          "[:where([data-slot=card][data-size=sm]_&)]:text-sm",
+          "[:where([data-slot=card][data-size=md]_&)]:text-base",
+          "[:where([data-slot=card][data-size=lg]_&)]:text-lg",
           className,
         )}
         {...props}
@@ -109,10 +91,10 @@ const CardDescription = React.forwardRef<
       ref={ref}
       data-slot="card-description"
       className={cn(
-        "text-muted-foreground",
-        "group-data-[size=sm]/card:text-xs",
-        "group-data-[size=md]/card:text-sm",
-        "group-data-[size=lg]/card:text-base",
+        "text-neutral-500 dark:text-neutral-400",
+        "[:where([data-slot=card][data-size=sm]_&)]:text-xs",
+        "[:where([data-slot=card][data-size=md]_&)]:text-sm",
+        "[:where([data-slot=card][data-size=lg]_&)]:text-base",
         className,
       )}
       {...props}
@@ -131,12 +113,10 @@ const CardContent = React.forwardRef<
       ref={ref}
       data-slot="card-content"
       className={cn(
-        "group-data-[size=sm]/card:p-4",
-        "group-data-[size=sm]/card:pt-0",
-        "group-data-[size=md]/card:p-6",
-        "group-data-[size=md]/card:pt-0",
-        "group-data-[size=lg]/card:p-8",
-        "group-data-[size=lg]/card:pt-0",
+        "[:where([data-slot=card][data-size=sm]_&)]:p-4",
+        "[:where([data-slot=card][data-size=md]_&)]:p-6",
+        "[:where([data-slot=card][data-size=lg]_&)]:p-8",
+        "[:where([data-slot=card-header]+&)]:pt-0",
         className,
       )}
       {...props}
@@ -156,12 +136,11 @@ const CardFooter = React.forwardRef<
       data-slot="card-footer"
       className={cn(
         "flex items-center gap-2",
-        "group-data-[size=sm]/card:p-4",
-        "group-data-[size=sm]/card:pt-0",
-        "group-data-[size=md]/card:p-6",
-        "group-data-[size=md]/card:pt-0",
-        "group-data-[size=lg]/card:p-8",
-        "group-data-[size=lg]/card:pt-0",
+        "[:where([data-slot=card][data-size=sm]_&)]:p-4",
+        "[:where([data-slot=card][data-size=md]_&)]:p-6",
+        "[:where([data-slot=card][data-size=lg]_&)]:p-8",
+        "[:where([data-slot=card-header]+&)]:pt-0",
+        "[:where([data-slot=card-content]+&)]:pt-0",
         className,
       )}
       {...props}
@@ -170,4 +149,11 @@ const CardFooter = React.forwardRef<
 });
 CardFooter.displayName = "CardFooter";
 
-export { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle };
+export {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+};

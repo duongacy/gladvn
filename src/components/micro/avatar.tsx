@@ -1,12 +1,3 @@
-/**
- * ✅ AUDITED & REFACTORED
- * - Design System Compliant (22 Commandments)
- * - WCAG AAA/AA
- * - Form Control Parity
- * - CSS Delegated Logic
- * - Zero-Specificity Contextual Sizing (:where)
- * - Defensive Context (AvatarContext)
- */
 "use client";
 
 import * as React from "react";
@@ -28,15 +19,6 @@ function useAvatarContext(componentName: string) {
   }
 }
 
-/**
- * @description An image element with a fallback for representing the user.
- * @requires AvatarImage, AvatarFallback
- * @example
- * <Avatar>
- *   <AvatarImage src="https://github.com/shadcn.png" />
- *   <AvatarFallback>CN</AvatarFallback>
- * </Avatar>
- */
 const Avatar = React.forwardRef<
   React.ComponentRef<typeof AvatarPrimitive.Root>,
   AvatarPrimitive.Root.Props & { size?: Size }
@@ -47,11 +29,11 @@ const Avatar = React.forwardRef<
       data-slot="avatar"
       data-size={size}
       className={cn(
-        "group/avatar relative flex shrink-0 rounded-full select-none after:absolute after:inset-0 after:rounded-full after:border after:border-border after:mix-blend-darken dark:after:mix-blend-lighten",
-        "data-[size=sm]:size-6",
-        "data-[size=md]:size-8",
-        "data-[size=lg]:size-10",
-        "group-data-[slot=avatar-group]/avatar-group:ring-2 group-data-[slot=avatar-group]/avatar-group:ring-background",
+        "group/avatar relative flex shrink-0 rounded-full select-none after:absolute after:inset-0 after:rounded-full after:border after:border-neutral-200 dark:after:border-neutral-800",
+        "[:where(&[data-size=sm])]:size-6",
+        "[:where(&[data-size=md])]:size-8",
+        "[:where(&[data-size=lg])]:size-10",
+        "group-data-[slot=avatar-group]/avatar-group:ring-2 group-data-[slot=avatar-group]/avatar-group:ring-white dark:group-data-[slot=avatar-group]/avatar-group:ring-neutral-900",
         className,
       )}
       {...props}
@@ -91,10 +73,10 @@ const AvatarFallback = React.forwardRef<
       ref={ref}
       data-slot="avatar-fallback"
       className={cn(
-        "flex size-full items-center justify-center rounded-full bg-muted text-muted-foreground",
-        "group-data-[size=sm]/avatar:text-xs",
-        "group-data-[size=md]/avatar:text-sm",
-        "group-data-[size=lg]/avatar:text-base",
+        "flex size-full items-center justify-center rounded-full bg-neutral-100 text-neutral-600 dark:bg-neutral-800 dark:text-neutral-300",
+        "[:where([data-slot=avatar][data-size=sm]_&)]:text-xs",
+        "[:where([data-slot=avatar][data-size=md]_&)]:text-sm",
+        "[:where([data-slot=avatar][data-size=lg]_&)]:text-base",
         className,
       )}
       {...props}
@@ -113,10 +95,10 @@ const AvatarBadge = React.forwardRef<
       ref={ref}
       data-slot="avatar-badge"
       className={cn(
-        "rounded-full bg-primary ring-2 ring-background",
-        "group-data-[size=sm]/avatar:size-2",
-        "group-data-[size=md]/avatar:size-2.5",
-        "group-data-[size=lg]/avatar:size-3",
+        "rounded-full bg-primary-600 ring-2 ring-white dark:bg-primary-500 dark:ring-neutral-900",
+        "[:where([data-slot=avatar][data-size=sm]_&)]:size-2",
+        "[:where([data-slot=avatar][data-size=md]_&)]:size-2.5",
+        "[:where([data-slot=avatar][data-size=lg]_&)]:size-3",
         className,
       )}
       {...props}
@@ -150,10 +132,10 @@ const AvatarGroupCount = React.forwardRef<
       data-slot="avatar-group-count"
       data-size={size}
       className={cn(
-        "relative flex shrink-0 items-center justify-center rounded-full bg-muted text-muted-foreground ring-2 ring-background",
-        "data-[size=sm]:size-6 data-[size=sm]:text-xs",
-        "data-[size=md]:size-8 data-[size=md]:text-sm",
-        "data-[size=lg]:size-10 data-[size=lg]:text-base",
+        "relative flex shrink-0 items-center justify-center rounded-full bg-neutral-100 text-neutral-600 ring-2 ring-white dark:bg-neutral-800 dark:text-neutral-300 dark:ring-neutral-900",
+        "[:where(&[data-size=sm])]:size-6 [:where(&[data-size=sm])]:text-xs",
+        "[:where(&[data-size=md])]:size-8 [:where(&[data-size=md])]:text-sm",
+        "[:where(&[data-size=lg])]:size-10 [:where(&[data-size=lg])]:text-base",
         className,
       )}
       {...props}
@@ -167,7 +149,9 @@ export type AvatarImageProps = AvatarPrimitive.Image.Props;
 export type AvatarFallbackProps = AvatarPrimitive.Fallback.Props;
 export type AvatarBadgeProps = React.ComponentProps<"span">;
 export type AvatarGroupProps = React.ComponentProps<"div">;
-export type AvatarGroupCountProps = React.ComponentProps<"div"> & { size?: Size };
+export type AvatarGroupCountProps = React.ComponentProps<"div"> & {
+  size?: Size;
+};
 
 export {
   Avatar,

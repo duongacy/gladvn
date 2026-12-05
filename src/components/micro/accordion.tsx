@@ -1,10 +1,3 @@
-/**
- * ✅ AUDITED & REFACTORED
- * - Design System Compliant (20 Commandments)
- * - WCAG AAA/AA
- * - Form Control Parity
- * - CSS Delegated Logic
- */
 import * as React from "react";
 
 import { Accordion as AccordionPrimitive } from "@base-ui/react/accordion";
@@ -46,13 +39,14 @@ const AccordionTrigger = React.forwardRef<
     <AccordionPrimitive.Trigger
       ref={ref}
       data-slot="accordion-trigger"
-      className="group/accordion-trigger relative flex flex-1 items-start justify-between gap-4 rounded-lg border border-transparent py-2.5 text-left text-sm font-medium transition-colors outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-offset-1 focus-visible:ring-offset-background focus-visible:after:border-ring data-disabled:pointer-events-none data-disabled:opacity-50"
+      className="group/accordion-trigger relative flex flex-1 items-start justify-between gap-4 rounded-lg border border-transparent py-2.5 text-left text-sm font-medium text-neutral-900 transition-colors outline-none hover:text-neutral-700 focus-visible:border-primary-600 focus-visible:ring-3 focus-visible:ring-primary-500/20 data-disabled:pointer-events-none data-disabled:opacity-50 dark:text-neutral-100 dark:hover:text-neutral-300 dark:focus-visible:border-primary-400 dark:focus-visible:ring-primary-400/25"
       {...props}
     >
       {children}
       <ChevronDownIcon
+        aria-hidden="true"
         data-slot="accordion-trigger-icon"
-        className="size-4 text-muted-foreground pointer-events-none shrink-0 transition-[rotate] duration-200 group-data-panel-open/accordion-trigger:rotate-180"
+        className="pointer-events-none size-4 shrink-0 text-neutral-500 transition-[rotate] duration-200 dark:text-neutral-400 group-data-panel-open/accordion-trigger:rotate-180 motion-reduce:transition-none"
       />
     </AccordionPrimitive.Trigger>
   </AccordionPrimitive.Header>
@@ -66,7 +60,7 @@ const AccordionContent = React.forwardRef<
   <AccordionPrimitive.Panel
     ref={ref}
     data-slot="accordion-content"
-    className="overflow-hidden text-sm h-(--accordion-panel-height) transition-[height] duration-200 ease-out data-starting-style:h-0 data-ending-style:h-0"
+    className="h-(--accordion-panel-height) overflow-hidden text-sm text-neutral-600 transition-[height] duration-200 ease-out motion-reduce:transition-none dark:text-neutral-400 data-starting-style:h-0 data-ending-style:h-0"
     {...props}
   >
     <div className={cn("pb-4", className)}>{children}</div>

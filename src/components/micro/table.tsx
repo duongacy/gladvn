@@ -1,10 +1,3 @@
-/**
- * ✅ AUDITED & REFACTORED
- * - Design System Compliant (22 Commandments)
- * - WCAG AAA/AA
- * - Form Control Parity
- * - CSS Delegated Logic
- */
 "use client";
 
 import * as React from "react";
@@ -13,16 +6,28 @@ import { ChevronDown, ChevronUp } from "lucide-react";
 
 import { cn } from "../../lib/utils";
 
-const Table = React.forwardRef<HTMLDivElement, React.ComponentProps<"div">>(
-  ({ className, children, ...props }, ref) => {
+type TableProps = React.ComponentProps<"div"> & {
+  striped?: boolean;
+};
+
+const Table = React.forwardRef<HTMLDivElement, TableProps>(
+  ({ className, striped = false, children, ...props }, ref) => {
     return (
       <div
         ref={ref}
+        tabIndex={0}
         data-slot="table-container"
-        className={cn("group/table relative overflow-auto", className)}
+        data-striped={striped ? "" : undefined}
+        className={cn(
+          "group/table relative flex flex-col overflow-x-auto outline-none focus-visible:ring-3 focus-visible:ring-primary-500/20 dark:focus-visible:ring-primary-400/25",
+          className,
+        )}
         {...props}
       >
-        <table data-slot="table" className="caption-bottom text-sm">
+        <table
+          data-slot="table"
+          className="border-separate border-spacing-0 caption-bottom text-sm text-neutral-900 dark:text-neutral-100"
+        >
           {children}
         </table>
       </div>
@@ -39,7 +44,7 @@ const TableHeader = React.forwardRef<
     <thead
       ref={ref}
       data-slot="table-header"
-      className={cn("[&>tr]:border-b", className)}
+      className={cn("bg-neutral-100 dark:bg-neutral-800/80", className)}
       {...props}
     />
   );
@@ -54,7 +59,10 @@ const TableBody = React.forwardRef<
     <tbody
       ref={ref}
       data-slot="table-body"
-      className={cn("[&>tr:last-child]:border-0", className)}
+      className={cn(
+        "[&>tr:last-child>td]:border-b-0 [&>tr:last-child>th]:border-b-0",
+        className,
+      )}
       {...props}
     />
   );
@@ -70,7 +78,7 @@ const TableFooter = React.forwardRef<
       ref={ref}
       data-slot="table-footer"
       className={cn(
-        "border-t border-t-border bg-muted/50 font-medium [&>tr]:last:border-b-0",
+        "bg-neutral-100/70 font-medium text-neutral-900 dark:bg-neutral-800/50 dark:text-neutral-100 [&>tr>td]:border-t [&>tr>td]:border-t-neutral-200 dark:[&>tr>td]:border-t-neutral-800 [&>tr:last-child>td]:border-b-0",
         className,
       )}
       {...props}
@@ -88,7 +96,11 @@ const TableRow = React.forwardRef<
       ref={ref}
       data-slot="table-row"
       className={cn(
-        "border-b border-b-border transition-colors hover:bg-muted/50 has-aria-expanded:bg-muted/50 data-[state=selected]:bg-muted",
+        "transition-colors",
+        "in-[tbody]:hover:bg-neutral-50/90 dark:in-[tbody]:hover:bg-neutral-800/50",
+        "in-[tbody]:has-aria-expanded:bg-neutral-50 dark:in-[tbody]:has-aria-expanded:bg-neutral-800/60",
+        "in-[tbody]:data-[state=selected]:bg-primary-50/60 dark:in-[tbody]:data-[state=selected]:bg-primary-950/40",
+        "group-data-striped/table:in-[tbody]:odd:bg-white group-data-striped/table:in-[tbody]:even:bg-neutral-50/70 dark:group-data-striped/table:in-[tbody]:odd:bg-neutral-900 dark:group-data-striped/table:in-[tbody]:even:bg-neutral-800/40",
         className,
       )}
       {...props}
@@ -99,11 +111,11 @@ TableRow.displayName = "TableRow";
 
 type SortDirection = "asc" | "desc" | "none";
 
-interface TableHeadProps extends React.ComponentProps<"th"> {
+type TableHeadProps = React.ComponentProps<"th"> & {
   sortDirection?: SortDirection;
   sortOptions?: SortDirection[];
   onSort?: (nextDirection: SortDirection) => void;
-}
+};
 
 const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps>(
   (
@@ -117,7 +129,7 @@ const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps>(
     },
     ref,
   ) => {
-    const handleSortClick = () => {
+    const handleSortClick = React.useCallback(() => {
       if (!onSort || !sortDirection || sortOptions.length === 0) return;
 
       const currentIndex = sortOptions.indexOf(sortDirection);
@@ -125,14 +137,15 @@ const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps>(
         currentIndex === -1 ? 0 : (currentIndex + 1) % sortOptions.length;
 
       onSort(sortOptions[nextIndex]!);
-    };
+    }, [onSort, sortDirection, sortOptions]);
 
     return (
       <th
         ref={ref}
         data-slot="table-head"
         className={cn(
-          "h-10 px-2 text-left align-middle font-medium whitespace-nowrap text-foreground has-[[role=checkbox]]:pr-0",
+          "h-10 border-b border-neutral-200 bg-neutral-100 px-3 text-left align-middle font-medium whitespace-nowrap text-neutral-700 has-[[role=checkbox]]:pr-0 dark:border-neutral-700 dark:bg-neutral-800/80 dark:text-neutral-200",
+          "data-[column=actions]:w-px data-[column=actions]:border-l data-[column=actions]:border-l-neutral-200 data-[column=actions]:text-right data-[column=actions]:whitespace-nowrap dark:data-[column=actions]:border-l-neutral-700",
           className,
         )}
         {...props}
@@ -141,17 +154,17 @@ const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps>(
           <button
             type="button"
             onClick={handleSortClick}
-            className="-ml-1 flex items-center gap-1.5 rounded-sm px-1 py-0.5 text-inherit hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+            className="-ml-1 flex items-center gap-1.5 rounded-sm px-1 py-0.5 text-inherit transition-colors outline-none hover:bg-neutral-200/70 focus-visible:ring-3 focus-visible:ring-primary-500/20 dark:hover:bg-neutral-700/70 dark:focus-visible:ring-primary-400/25"
           >
             {children}
-            <div className="flex flex-col">
+            <div className="flex flex-col" aria-hidden="true">
               <ChevronUp
-                className={cn("size-[14px] -mb-1.5 opacity-30", {
+                className={cn("-mb-1.5 size-3.5 opacity-30", {
                   "opacity-100": sortDirection === "asc",
                 })}
               />
               <ChevronDown
-                className={cn("size-[14px] opacity-30", {
+                className={cn("size-3.5 opacity-30", {
                   "opacity-100": sortDirection === "desc",
                 })}
               />
@@ -175,7 +188,8 @@ const TableCell = React.forwardRef<
       ref={ref}
       data-slot="table-cell"
       className={cn(
-        "p-2 align-middle whitespace-nowrap has-[[role=checkbox]]:pr-0",
+        "border-b border-neutral-200 px-3 py-2 align-middle whitespace-nowrap text-neutral-900 has-[[role=checkbox]]:pr-0 dark:border-neutral-800 dark:text-neutral-100",
+        "data-[column=actions]:w-px data-[column=actions]:border-l data-[column=actions]:border-l-neutral-200 data-[column=actions]:text-right data-[column=actions]:whitespace-nowrap dark:data-[column=actions]:border-l-neutral-800",
         className,
       )}
       {...props}
@@ -192,7 +206,10 @@ const TableCaption = React.forwardRef<
     <caption
       ref={ref}
       data-slot="table-caption"
-      className={cn("mt-4 text-sm text-muted-foreground", className)}
+      className={cn(
+        "mt-4 text-sm text-neutral-500 dark:text-neutral-400",
+        className,
+      )}
       {...props}
     />
   );
@@ -207,5 +224,6 @@ export {
   TableFooter,
   TableHead,
   TableHeader,
-  TableRow
+  TableRow,
 };
+export type { SortDirection, TableHeadProps, TableProps };

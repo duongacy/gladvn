@@ -169,7 +169,7 @@ function useCarouselExamples() {
       content: (
         <div className="p-1">
           <Card>
-            <CardContent className="flex aspect-video items-center justify-center text-2xl font-bold text-muted-foreground/30">
+            <CardContent className="flex aspect-video items-center justify-center text-2xl font-bold text-neutral-400/50 dark:text-neutral-500/50">
               01
             </CardContent>
           </Card>
@@ -188,7 +188,7 @@ function useCarouselExamples() {
               content: (
                 <div className="p-1">
                   <Card>
-                    <CardContent className="flex aspect-video items-center justify-center text-2xl font-bold text-muted-foreground/30">
+                    <CardContent className="flex aspect-video items-center justify-center text-2xl font-bold text-neutral-400/50 dark:text-neutral-500/50">
                       0{i + 1}
                     </CardContent>
                   </Card>
@@ -204,7 +204,7 @@ function useCarouselExamples() {
       <CarouselItem key={item.id} className="pl-4 md:basis-1/2 lg:basis-1/3">
         <div className="p-1">
           <Card>
-            <CardContent className="flex aspect-video items-center justify-center text-2xl font-bold text-muted-foreground/30">
+            <CardContent className="flex aspect-video items-center justify-center text-2xl font-bold text-neutral-400/50 dark:text-neutral-500/50">
               {item.label}
             </CardContent>
           </Card>
@@ -226,7 +226,7 @@ function useCarouselExamples() {
                 <CarouselItem key={i} className="pl-4 md:basis-1/2 lg:basis-1/3">
                   <div className="p-1">
                     <Card>
-                      <CardContent className="flex aspect-video items-center justify-center text-2xl font-bold text-muted-foreground/30">
+                      <CardContent className="flex aspect-video items-center justify-center text-2xl font-bold text-neutral-400/50 dark:text-neutral-500/50">
                         0{i + 1}
                       </CardContent>
                     </Card>
@@ -263,8 +263,8 @@ function useCarouselExamples() {
   </CarouselContent>
 
   <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-between p-4 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-    <CarouselPrevious className="pointer-events-auto border-white/20 bg-background/30 text-white backdrop-blur-md hover:bg-background/50" />
-    <CarouselNext className="pointer-events-auto border-white/20 bg-background/30 text-white backdrop-blur-md hover:bg-background/50" />
+    <CarouselPrevious className="pointer-events-auto border-white/20 bg-neutral-950/40 text-white backdrop-blur-md hover:bg-neutral-950/60" />
+    <CarouselNext className="pointer-events-auto border-white/20 bg-neutral-950/40 text-white backdrop-blur-md hover:bg-neutral-950/60" />
   </div>
 
   <div className="absolute bottom-4 left-0 right-0 z-10">
@@ -275,7 +275,7 @@ function useCarouselExamples() {
         <div className="mx-auto w-full max-w-4xl">
           <Carousel
             opts={{ loop: true }}
-            className="group relative w-full overflow-hidden rounded-2xl border border-border/50"
+            className="group relative w-full overflow-hidden rounded-2xl border border-neutral-200 dark:border-neutral-800"
           >
             <CarouselContent className="-ml-4">
               {HERO_SLIDES.map((slide) => (
@@ -293,8 +293,8 @@ function useCarouselExamples() {
               ))}
             </CarouselContent>
             <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-between p-4 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-              <CarouselPrevious className="pointer-events-auto border-white/20 bg-background/30 text-white backdrop-blur-md hover:bg-background/50" />
-              <CarouselNext className="pointer-events-auto border-white/20 bg-background/30 text-white backdrop-blur-md hover:bg-background/50" />
+              <CarouselPrevious className="pointer-events-auto border-white/20 bg-neutral-950/40 text-white backdrop-blur-md hover:bg-neutral-950/60" />
+              <CarouselNext className="pointer-events-auto border-white/20 bg-neutral-950/40 text-white backdrop-blur-md hover:bg-neutral-950/60" />
             </div>
             <div className="absolute bottom-4 left-0 right-0 z-10">
               <CarouselDots className="[&>[data-slot=carousel-dot][data-active]]:bg-white [&>[data-slot=carousel-dot]]:bg-white/40" />

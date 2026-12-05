@@ -52,7 +52,7 @@ return (
   </div>
 );`,
         microPreview: (
-          <div className="rounded-xl border border-border overflow-hidden flex h-125 w-full bg-background">
+          <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 overflow-hidden flex h-125 w-full bg-white dark:bg-neutral-950">
             <Sidebar
               ref={sidebarRef}
               defaultState={defaultState}
@@ -84,15 +84,15 @@ return (
               </div>
             </Sidebar>
 
-            <main className="flex-1 flex flex-col bg-muted/10 p-6">
+            <main className="flex-1 flex flex-col bg-neutral-50 dark:bg-neutral-900/40 p-6">
               <h1 className="text-xl font-bold">Main Application</h1>
-              <p className="text-muted-foreground mt-4">
+              <p className="text-neutral-500 dark:text-neutral-400 mt-4">
                 Please click the State menu at the top, or click the Toggle
                 button below to switch between Expanded and Collapsed.
               </p>
               <div className="mt-6">
                 <button
-                  className="px-4 py-2 bg-primary text-primary-foreground rounded-md shadow hover:bg-primary/90 transition-colors"
+                  className="px-4 py-2 bg-primary-600 text-white rounded-md hover:bg-primary-700 dark:hover:bg-primary-500 transition-colors"
                   onClick={toggleSidebar}
                 >
                   Toggle Sidebar (Direct DOM Mutation)

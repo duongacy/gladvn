@@ -2,7 +2,7 @@
 
 **Role:** Principal Design System Engineer responsible for upgrading `@gladvn` across `src/styles/*`, `src/components/micro/*`, `src/components/macro/*`, `src/components/blocks/*`, `app/*`, and test suites.
 **Baseline Branch:** `main` (`v0.2.72`)
-**Status:** In Progress (28 / 31 batches completed)
+**Status:** In Progress (29 / 31 batches completed)
 
 ---
 
@@ -181,7 +181,7 @@ Every single file in `src/components/micro/*` and `src/components/macro/*` must 
 - [x] **Batch 3.7 — Showcases Group 3 (8):** `calendar.tsx`, `combobox.tsx`, `command.tsx`, `pagination.tsx`, `select.tsx` (include `prefix` & long option), `tabs.tsx`, `toggle-group.tsx`, `toggle.tsx`.
 - [x] **Batch 3.8 — Showcases Group 4 (10):** `confirm.tsx`, `context-menu.tsx`, `dialog.tsx`, `drawer.tsx`, `dropdown-menu.tsx`, `hover-card.tsx`, `menubar.tsx`, `popover.tsx`, `sheet.tsx`, `tooltip.tsx`.
 - [x] **Batch 3.9 — Showcases Group 5 (11):** `alert.tsx`, `avatar.tsx`, `breadcrumb.tsx`, `empty.tsx`, `navigation-menu.tsx`, `progress.tsx`, `scroll-area.tsx`, `skeleton.tsx`, `sonner.tsx`, `table.tsx` (include `TablePreset`), `toast.tsx`.
-- [ ] **Batch 3.10 — Showcases Group 6 & Blocks (11):** `carousel.tsx`, `chart.tsx`, `resizable.tsx`, `sidebar.tsx`, `theme-provider.tsx`, `auth-form-block.tsx`, `auth-recovery-block.tsx`, `auth-split-block.tsx`, `dashboard-block.tsx`, `pricing-block.tsx`, `settings-block.tsx` (+ `app/config/data.ts` if needed).
+- [x] **Batch 3.10 — Showcases Group 6 & Blocks (11):** `carousel.tsx`, `chart.tsx`, `resizable.tsx`, `sidebar.tsx`, `theme-provider.tsx`, `auth-form-block.tsx`, `auth-recovery-block.tsx`, `auth-split-block.tsx`, `dashboard-block.tsx`, `pricing-block.tsx`, `settings-block.tsx` (+ `app/config/data.ts` if needed).
 
 ### Phase 4 — Final Verification, Visual QA & Handoff (2 Batches)
 - [ ] **Batch 4.1 — Full Static, Compiler, Build & Test Audit:** Verify 0 legacy tokens, 0 uncolored borders/divides/rings, 0 ternaries in `className`/`cn()`, 0 root `w-full` in `micro`/`macro`, 0 3-layer violations; remove `@radix-ui/react-dialog` if unused; pass `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm build`, and library build with `babel-plugin-react-compiler` (0 `CompileError` / bailout).

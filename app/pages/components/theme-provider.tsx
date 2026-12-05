@@ -130,17 +130,17 @@ function ScopedThemeBox({
     <div className="w-full flex flex-col gap-3">
       <div className="flex items-center justify-between text-xs">
         <div className="flex items-center gap-2">
-          <span className="text-muted-foreground font-mono">
+          <span className="text-neutral-500 dark:text-neutral-400 font-mono">
             Scoped Context:
           </span>
-          <span className="font-semibold text-foreground uppercase px-2 py-0.5 rounded bg-muted/80 border border-border">
+          <span className="font-semibold text-neutral-900 dark:text-neutral-100 uppercase px-2 py-0.5 rounded bg-neutral-100 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700">
             {mode} mode
           </span>
         </div>
         <button
           type="button"
           onClick={handleToggleMode}
-          className="flex items-center gap-1.5 font-medium px-2.5 py-1 rounded-md border border-border bg-background hover:bg-muted text-foreground transition-colors cursor-pointer"
+          className="flex items-center gap-1.5 font-medium px-2.5 py-1 rounded-md border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 hover:bg-neutral-100 dark:hover:bg-neutral-800 text-neutral-900 dark:text-neutral-100 transition-colors cursor-pointer"
         >
           {mode === "dark" ? (
             <>
@@ -157,12 +157,12 @@ function ScopedThemeBox({
       </div>
 
       <ThemeProvider mode={mode} onModeChange={setMode}>
-        <div className="w-full rounded-xl border border-border bg-card text-card-foreground p-6 shadow-sm transition-colors duration-200">
+        <div className="w-full rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100 p-6 transition-colors duration-200">
           {(title || description) && (
-            <div className="mb-5 pb-3 border-b border-border/40">
+            <div className="mb-5 pb-3 border-b border-neutral-200 dark:border-neutral-800">
               {title && <h4 className="text-sm font-semibold">{title}</h4>}
               {description && (
-                <p className="text-xs text-muted-foreground mt-0.5">
+                <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
                   {description}
                 </p>
               )}
@@ -185,18 +185,18 @@ function FullMatrixPlayground() {
 
   return (
     <div className="w-full flex flex-col gap-4">
-      <div className="flex flex-wrap items-center justify-between gap-3 bg-muted/40 p-3 rounded-lg border border-border">
+      <div className="flex flex-wrap items-center justify-between gap-3 bg-neutral-100/70 dark:bg-neutral-800/60 p-3 rounded-lg border border-neutral-200 dark:border-neutral-800">
         <div>
-          <span className="text-sm font-semibold text-foreground">
+          <span className="text-sm font-semibold text-neutral-900 dark:text-neutral-100">
             Scoped Theme Sandbox Matrix
           </span>
-          <p className="text-xs text-muted-foreground">
+          <p className="text-xs text-neutral-500 dark:text-neutral-400">
             Thử nghiệm trực tiếp cả 12 components overlay trong cùng một vùng
             theme độc lập.
           </p>
         </div>
         <div className="flex items-center gap-2">
-          <span className="text-xs text-muted-foreground">Theme Sandbox:</span>
+          <span className="text-xs text-neutral-500 dark:text-neutral-400">Theme Sandbox:</span>
           <Button
             size="sm"
             variant="outline"
@@ -219,10 +219,10 @@ function FullMatrixPlayground() {
       </div>
 
       <ThemeProvider mode={sandboxMode} onModeChange={setSandboxMode}>
-        <div className="w-full rounded-xl border border-border bg-card text-card-foreground p-6 shadow-md transition-colors duration-200">
+        <div className="w-full rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100 p-6 transition-colors duration-200">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <div className="flex flex-col gap-2 p-3 rounded-lg border border-border/50 bg-background/50">
-              <span className="text-xs font-semibold text-muted-foreground">
+            <div className="flex flex-col gap-2 p-3 rounded-lg border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-950/60">
+              <span className="text-xs font-semibold text-neutral-500 dark:text-neutral-400">
                 1. Select
               </span>
               <Select defaultValue="react">
@@ -237,8 +237,8 @@ function FullMatrixPlayground() {
               </Select>
             </div>
 
-            <div className="flex flex-col gap-2 p-3 rounded-lg border border-border/50 bg-background/50">
-              <span className="text-xs font-semibold text-muted-foreground">
+            <div className="flex flex-col gap-2 p-3 rounded-lg border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-950/60">
+              <span className="text-xs font-semibold text-neutral-500 dark:text-neutral-400">
                 2. Combobox
               </span>
               <Combobox items={["Tokyo", "Hanoi", "Seoul", "Paris"]}>
@@ -259,8 +259,8 @@ function FullMatrixPlayground() {
               </Combobox>
             </div>
 
-            <div className="flex flex-col gap-2 p-3 rounded-lg border border-border/50 bg-background/50">
-              <span className="text-xs font-semibold text-muted-foreground">
+            <div className="flex flex-col gap-2 p-3 rounded-lg border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-950/60">
+              <span className="text-xs font-semibold text-neutral-500 dark:text-neutral-400">
                 3. Tooltip
               </span>
               <TooltipProvider>
@@ -279,8 +279,8 @@ function FullMatrixPlayground() {
               </TooltipProvider>
             </div>
 
-            <div className="flex flex-col gap-2 p-3 rounded-lg border border-border/50 bg-background/50">
-              <span className="text-xs font-semibold text-muted-foreground">
+            <div className="flex flex-col gap-2 p-3 rounded-lg border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-950/60">
+              <span className="text-xs font-semibold text-neutral-500 dark:text-neutral-400">
                 4. Popover
               </span>
               <Popover>
@@ -302,8 +302,8 @@ function FullMatrixPlayground() {
               </Popover>
             </div>
 
-            <div className="flex flex-col gap-2 p-3 rounded-lg border border-border/50 bg-background/50">
-              <span className="text-xs font-semibold text-muted-foreground">
+            <div className="flex flex-col gap-2 p-3 rounded-lg border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-950/60">
+              <span className="text-xs font-semibold text-neutral-500 dark:text-neutral-400">
                 5. Dropdown Menu
               </span>
               <DropdownMenu>
@@ -321,19 +321,19 @@ function FullMatrixPlayground() {
                     <DropdownMenuItem>Cài đặt</DropdownMenuItem>
                   </DropdownMenuGroup>
                   <DropdownMenuSeparator />
-                  <DropdownMenuItem className="text-destructive">
+                  <DropdownMenuItem className="text-destructive-600 dark:text-destructive-400">
                     Đăng xuất
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
             </div>
 
-            <div className="flex flex-col gap-2 p-3 rounded-lg border border-border/50 bg-background/50">
-              <span className="text-xs font-semibold text-muted-foreground">
+            <div className="flex flex-col gap-2 p-3 rounded-lg border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-950/60">
+              <span className="text-xs font-semibold text-neutral-500 dark:text-neutral-400">
                 6. Context Menu
               </span>
               <ContextMenu>
-                <ContextMenuTrigger className="flex h-9 w-full items-center justify-center rounded-md border border-dashed border-border text-xs text-muted-foreground select-none cursor-context-menu">
+                <ContextMenuTrigger className="flex h-9 w-full items-center justify-center rounded-md border border-dashed border-neutral-300 dark:border-neutral-700 text-xs text-neutral-500 dark:text-neutral-400 select-none cursor-context-menu">
                   Chuột phải vào đây
                 </ContextMenuTrigger>
                 <ContextMenuContent className="w-44">
@@ -345,8 +345,8 @@ function FullMatrixPlayground() {
               </ContextMenu>
             </div>
 
-            <div className="flex flex-col gap-2 p-3 rounded-lg border border-border/50 bg-background/50">
-              <span className="text-xs font-semibold text-muted-foreground">
+            <div className="flex flex-col gap-2 p-3 rounded-lg border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-950/60">
+              <span className="text-xs font-semibold text-neutral-500 dark:text-neutral-400">
                 7. Dialog
               </span>
               <Dialog>
@@ -374,8 +374,8 @@ function FullMatrixPlayground() {
               </Dialog>
             </div>
 
-            <div className="flex flex-col gap-2 p-3 rounded-lg border border-border/50 bg-background/50">
-              <span className="text-xs font-semibold text-muted-foreground">
+            <div className="flex flex-col gap-2 p-3 rounded-lg border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-950/60">
+              <span className="text-xs font-semibold text-neutral-500 dark:text-neutral-400">
                 8. Confirm (Alert Dialog)
               </span>
               <Confirm>
@@ -405,8 +405,8 @@ function FullMatrixPlayground() {
               </Confirm>
             </div>
 
-            <div className="flex flex-col gap-2 p-3 rounded-lg border border-border/50 bg-background/50">
-              <span className="text-xs font-semibold text-muted-foreground">
+            <div className="flex flex-col gap-2 p-3 rounded-lg border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-950/60">
+              <span className="text-xs font-semibold text-neutral-500 dark:text-neutral-400">
                 9. Drawer
               </span>
               <Drawer>
@@ -435,8 +435,8 @@ function FullMatrixPlayground() {
               </Drawer>
             </div>
 
-            <div className="flex flex-col gap-2 p-3 rounded-lg border border-border/50 bg-background/50">
-              <span className="text-xs font-semibold text-muted-foreground">
+            <div className="flex flex-col gap-2 p-3 rounded-lg border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-950/60">
+              <span className="text-xs font-semibold text-neutral-500 dark:text-neutral-400">
                 10. Sheet
               </span>
               <Sheet>
@@ -459,8 +459,8 @@ function FullMatrixPlayground() {
               </Sheet>
             </div>
 
-            <div className="flex flex-col gap-2 p-3 rounded-lg border border-border/50 bg-background/50">
-              <span className="text-xs font-semibold text-muted-foreground">
+            <div className="flex flex-col gap-2 p-3 rounded-lg border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-950/60">
+              <span className="text-xs font-semibold text-neutral-500 dark:text-neutral-400">
                 11. Hover Card
               </span>
               <HoverCard>
@@ -473,10 +473,10 @@ function FullMatrixPlayground() {
                 />
                 <HoverCardContent className="w-72">
                   <div className="flex flex-col gap-1.5">
-                    <h4 className="text-sm font-semibold text-foreground">
+                    <h4 className="text-sm font-semibold text-neutral-900 dark:text-neutral-100">
                       Gladvn UI
                     </h4>
-                    <p className="text-xs text-muted-foreground leading-relaxed">
+                    <p className="text-xs text-neutral-500 dark:text-neutral-400 leading-relaxed">
                       Zero-Portal Scoped Theme Tunneling tự động mang theme vào
                       card.
                     </p>
@@ -485,8 +485,8 @@ function FullMatrixPlayground() {
               </HoverCard>
             </div>
 
-            <div className="flex flex-col gap-2 p-3 rounded-lg border border-border/50 bg-background/50">
-              <span className="text-xs font-semibold text-muted-foreground">
+            <div className="flex flex-col gap-2 p-3 rounded-lg border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-950/60">
+              <span className="text-xs font-semibold text-neutral-500 dark:text-neutral-400">
                 12. Navigation Menu
               </span>
               <NavigationMenu className="w-full">
@@ -497,10 +497,10 @@ function FullMatrixPlayground() {
                     </NavigationMenuTrigger>
                     <NavigationMenuContent>
                       <div className="p-4 w-64 space-y-2">
-                        <h4 className="text-sm font-semibold text-foreground">
+                        <h4 className="text-sm font-semibold text-neutral-900 dark:text-neutral-100">
                           Theme Tunneling
                         </h4>
-                        <p className="text-xs text-muted-foreground leading-relaxed">
+                        <p className="text-xs text-neutral-500 dark:text-neutral-400 leading-relaxed">
                           Menu đa cấp tự động ăn theme từ
                           NavigationMenuPositioner.
                         </p>
@@ -531,7 +531,7 @@ function useThemeProviderExamples() {
           "An integrated Sandbox containing all 12 overlay components. Toggle the Sandbox theme to see all 12 popups automatically tunnel the corresponding theme without any manual ThemeWrapper.",
         ),
         microCode: `<ThemeProvider mode={sandboxMode}>
-  <div className="rounded-xl border bg-card p-6 text-card-foreground">
+  <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-6 text-neutral-900 dark:text-neutral-100">
     <Select ... />
     <Combobox ... />
     <Tooltip ... />
@@ -556,7 +556,7 @@ function useThemeProviderExamples() {
           "SelectContent automatically carries the container theme when portalled.",
         ),
         microCode: `<ThemeProvider mode="dark">
-  <div className="rounded-xl border bg-card p-6 text-card-foreground">
+  <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-6 text-neutral-900 dark:text-neutral-100">
     <Select defaultValue="react">
       <SelectTrigger className="w-52">
         <SelectValue placeholder="Chọn thư viện..." />
@@ -595,7 +595,7 @@ function useThemeProviderExamples() {
           "ComboboxContent preserves the theme for search list and item indicators.",
         ),
         microCode: `<ThemeProvider mode="dark">
-  <div className="rounded-xl border bg-card p-6 text-card-foreground">
+  <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-6 text-neutral-900 dark:text-neutral-100">
     <Combobox items={["Tokyo", "Hanoi", "Seoul", "Paris"]}>
       <ComboboxInput placeholder="Tìm thành phố..." className="w-52" />
       <ComboboxContent>
@@ -638,7 +638,7 @@ function useThemeProviderExamples() {
           "TooltipContent floats on document.body while inheriting background and border from ThemeContext.",
         ),
         microCode: `<ThemeProvider mode="dark">
-  <div className="rounded-xl border bg-card p-6 text-card-foreground">
+  <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-6 text-neutral-900 dark:text-neutral-100">
     <TooltipProvider>
       <Tooltip>
         <TooltipTrigger render={<Button variant="outline">Hover me</Button>} />
@@ -676,7 +676,7 @@ function useThemeProviderExamples() {
           "PopoverContent opens with the exact colors of its parent container.",
         ),
         microCode: `<ThemeProvider mode="dark">
-  <div className="rounded-xl border bg-card p-6 text-card-foreground">
+  <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-6 text-neutral-900 dark:text-neutral-100">
     <Popover>
       <PopoverTrigger render={<Button variant="outline">Mở Popover</Button>} />
       <PopoverContent className="w-64">
@@ -723,7 +723,7 @@ function useThemeProviderExamples() {
           "DropdownMenuContent displays action menus with correct theme styling across all items.",
         ),
         microCode: `<ThemeProvider mode="dark">
-  <div className="rounded-xl border bg-card p-6 text-card-foreground">
+  <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-6 text-neutral-900 dark:text-neutral-100">
     <DropdownMenu>
       <DropdownMenuTrigger render={<Button variant="outline">Tùy chọn</Button>} />
       <DropdownMenuContent className="w-48">
@@ -732,7 +732,7 @@ function useThemeProviderExamples() {
           <DropdownMenuItem>Cài đặt</DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
-        <DropdownMenuItem className="text-destructive">Đăng xuất</DropdownMenuItem>
+        <DropdownMenuItem className="text-destructive-600 dark:text-destructive-400">Đăng xuất</DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   </div>
@@ -754,7 +754,7 @@ function useThemeProviderExamples() {
                   <DropdownMenuItem>Cài đặt</DropdownMenuItem>
                 </DropdownMenuGroup>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem className="text-destructive">
+                <DropdownMenuItem className="text-destructive-600 dark:text-destructive-400">
                   Đăng xuất
                 </DropdownMenuItem>
               </DropdownMenuContent>
@@ -773,7 +773,7 @@ function useThemeProviderExamples() {
           "ContextMenuContent triggered at mouse position with preserved scoped theme.",
         ),
         microCode: `<ThemeProvider mode="dark">
-  <div className="rounded-xl border bg-card p-6 text-card-foreground">
+  <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-6 text-neutral-900 dark:text-neutral-100">
     <ContextMenu>
       <ContextMenuTrigger className="flex h-24 w-full items-center justify-center border border-dashed rounded-md">
         Chuột phải vào đây
@@ -790,7 +790,7 @@ function useThemeProviderExamples() {
         microPreview: (
           <ScopedThemeBox title="Context Menu Demo">
             <ContextMenu>
-              <ContextMenuTrigger className="flex h-20 w-full max-w-sm items-center justify-center rounded-lg border border-dashed border-border text-xs text-muted-foreground select-none cursor-context-menu">
+              <ContextMenuTrigger className="flex h-20 w-full max-w-sm items-center justify-center rounded-lg border border-dashed border-neutral-300 dark:border-neutral-700 text-xs text-neutral-500 dark:text-neutral-400 select-none cursor-context-menu">
                 Chuột phải vào vùng này để xem menu
               </ContextMenuTrigger>
               <ContextMenuContent className="w-48">
@@ -811,7 +811,7 @@ function useThemeProviderExamples() {
           "DialogContent centered in viewport while inheriting background and text from scoped container.",
         ),
         microCode: `<ThemeProvider mode="dark">
-  <div className="rounded-xl border bg-card p-6 text-card-foreground">
+  <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-6 text-neutral-900 dark:text-neutral-100">
     <Dialog>
       <DialogTrigger render={<Button variant="outline">Mở Dialog</Button>} />
       <DialogContent className="max-w-md">
@@ -864,7 +864,7 @@ function useThemeProviderExamples() {
           "ConfirmContent critical action dialog inherits theme seamlessly.",
         ),
         microCode: `<ThemeProvider mode="dark">
-  <div className="rounded-xl border bg-card p-6 text-card-foreground">
+  <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-6 text-neutral-900 dark:text-neutral-100">
     <Confirm>
       <ConfirmTrigger render={<Button variant="outline" color="destructive">Xóa dự án</Button>} />
       <ConfirmContent className="max-w-md">
@@ -918,7 +918,7 @@ function useThemeProviderExamples() {
           "DrawerContent slides from viewport bottom with exact scoped styling.",
         ),
         microCode: `<ThemeProvider mode="dark">
-  <div className="rounded-xl border bg-card p-6 text-card-foreground">
+  <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-6 text-neutral-900 dark:text-neutral-100">
     <Drawer>
       <DrawerTrigger asChild>
         <Button variant="outline">Mở Drawer</Button>
@@ -976,7 +976,7 @@ function useThemeProviderExamples() {
           "SheetContent slides from screen edge with full scoped palette.",
         ),
         microCode: `<ThemeProvider mode="dark">
-  <div className="rounded-xl border bg-card p-6 text-card-foreground">
+  <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-6 text-neutral-900 dark:text-neutral-100">
     <Sheet>
       <SheetTrigger render={<Button variant="outline">Mở Sheet</Button>} />
       <SheetContent side="right">
@@ -1022,12 +1022,12 @@ function useThemeProviderExamples() {
           "HoverCardContent previews information with corresponding theme styling.",
         ),
         microCode: `<ThemeProvider mode="dark">
-  <div className="rounded-xl border bg-card p-6 text-card-foreground">
+  <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-6 text-neutral-900 dark:text-neutral-100">
     <HoverCard>
       <HoverCardTrigger render={<Button variant="link">Hover @gladvn</Button>} />
       <HoverCardContent className="w-72">
         <h4 className="text-sm font-semibold">Gladvn UI</h4>
-        <p className="text-xs text-muted-foreground">Zero-Portal Theme Tunnel</p>
+        <p className="text-xs text-neutral-500 dark:text-neutral-400">Zero-Portal Theme Tunnel</p>
       </HoverCardContent>
     </HoverCard>
   </div>
@@ -1048,10 +1048,10 @@ function useThemeProviderExamples() {
               />
               <HoverCardContent className="w-72">
                 <div className="flex flex-col gap-1.5">
-                  <h4 className="text-sm font-semibold text-foreground">
+                  <h4 className="text-sm font-semibold text-neutral-900 dark:text-neutral-100">
                     Gladvn UI
                   </h4>
-                  <p className="text-xs text-muted-foreground leading-relaxed">
+                  <p className="text-xs text-neutral-500 dark:text-neutral-400 leading-relaxed">
                     Zero-Portal Scoped Theme Tunneling tự động truyền theme vào
                     popup.
                   </p>
@@ -1072,7 +1072,7 @@ function useThemeProviderExamples() {
           "NavigationMenuContent and Positioner manage dropdown submenus with proper theme.",
         ),
         microCode: `<ThemeProvider mode="dark">
-  <div className="rounded-xl border bg-card p-6 text-card-foreground">
+  <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-6 text-neutral-900 dark:text-neutral-100">
     <NavigationMenu>
       <NavigationMenuList>
         <NavigationMenuItem>
@@ -1080,7 +1080,7 @@ function useThemeProviderExamples() {
           <NavigationMenuContent>
             <div className="p-4 w-64 space-y-2">
               <h4 className="text-sm font-semibold">Theme Tunnel</h4>
-              <p className="text-xs text-muted-foreground">Menu đa cấp ăn theme từ Positioner.</p>
+              <p className="text-xs text-neutral-500 dark:text-neutral-400">Menu đa cấp ăn theme từ Positioner.</p>
             </div>
           </NavigationMenuContent>
         </NavigationMenuItem>
@@ -1097,10 +1097,10 @@ function useThemeProviderExamples() {
                   <NavigationMenuTrigger>Khám phá Menu</NavigationMenuTrigger>
                   <NavigationMenuContent>
                     <div className="p-4 w-64 space-y-2">
-                      <h4 className="text-sm font-semibold text-foreground">
+                      <h4 className="text-sm font-semibold text-neutral-900 dark:text-neutral-100">
                         Theme Tunneling
                       </h4>
-                      <p className="text-xs text-muted-foreground leading-relaxed">
+                      <p className="text-xs text-neutral-500 dark:text-neutral-400 leading-relaxed">
                         Menu đa cấp tự động ăn theme từ
                         NavigationMenuPositioner.
                       </p>
@@ -1148,7 +1148,7 @@ export default function ThemeProviderShowcase() {
           </DocsP>
           <div className="mt-3">
             <DocsP>
-              <span className="font-semibold text-foreground">
+              <span className="font-semibold text-neutral-900 dark:text-neutral-100">
                 {t(
                   "12 Micro Components được bảo hộ ngầm:",
                   "12 Protected Micro Components:",

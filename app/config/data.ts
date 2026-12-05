@@ -29,8 +29,8 @@ export const NAV = [
 ];
 
 export const STATS = [
-  { label: "Components", value: "55" },
-  { label: "Tokens", value: "40+" },
+  { label: "Components", value: "54+26" },
+  { label: "Tokens", value: "8×11" },
   { label: "Variants", value: "5×7" },
   { label: "Dark Mode", value: "✓" },
 ];
@@ -437,7 +437,7 @@ export const COMPONENTS = [
     category: "Bố cục & Cấu trúc",
     label: "Table",
     hasMicro: true,
-    hasMacro: false,
+    hasMacro: true,
     status: "stable",
   },
   {
@@ -544,7 +544,7 @@ export const COMPONENTS = [
 
 export const groupedComponents = COMPONENTS.reduce(
   (acc, comp) => {
-    const cat = (comp as any).category || "Other";
+    const cat = comp.category || "Other";
     if (!acc[cat]) acc[cat] = [];
     acc[cat].push(comp);
     return acc;

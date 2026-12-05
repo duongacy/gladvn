@@ -27,7 +27,7 @@ function useResizableExamples() {
         ),
         microCode: `<ResizablePanelGroup
   direction="horizontal"
-  className="max-w-md rounded-xl border border-border bg-card"
+  className="max-w-md rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900"
 >
   <ResizablePanel defaultSize={50}>
     <div className="flex h-50 items-center justify-center p-6">
@@ -44,7 +44,7 @@ function useResizableExamples() {
         microPreview: (
           <ResizablePanelGroup
             direction="horizontal"
-            className="max-w-md rounded-xl border border-border bg-card"
+            className="max-w-md rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900"
           >
             <ResizablePanel defaultSize={50}>
               <div className="flex h-50 items-center justify-center p-6">
@@ -68,7 +68,7 @@ function useResizableExamples() {
         ),
         microCode: `<ResizablePanelGroup
   direction="vertical"
-  className="max-w-md rounded-xl border border-border bg-card"
+  className="max-w-md rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900"
 >
   <ResizablePanel defaultSize={50}>
     <div className="flex h-30 items-center justify-center p-6">
@@ -85,7 +85,7 @@ function useResizableExamples() {
         microPreview: (
           <ResizablePanelGroup
             direction="vertical"
-            className="max-w-md rounded-xl border border-border bg-card"
+            className="max-w-md rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900"
           >
             <ResizablePanel defaultSize={50}>
               <div className="flex h-30 items-center justify-center p-6">
@@ -109,7 +109,7 @@ function useResizableExamples() {
         ),
         microCode: `<ResizablePanelGroup
   direction="horizontal"
-  className="max-w-md rounded-xl border border-border bg-card"
+  className="max-w-md rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900"
 >
   <ResizablePanel defaultSize={25} minSize={15}>
     <div className="flex h-64 items-center justify-center p-6">
@@ -136,7 +136,7 @@ function useResizableExamples() {
         microPreview: (
           <ResizablePanelGroup
             direction="horizontal"
-            className="max-w-md rounded-xl border border-border bg-card"
+            className="max-w-md rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900"
           >
             <ResizablePanel defaultSize={25} minSize={15}>
               <div className="flex h-64 items-center justify-center p-6">

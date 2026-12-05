@@ -19,15 +19,15 @@ export default function DashboardBlockShowcase() {
       />
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div className="rounded-2xl border border-info/30 bg-info/5 p-6 md:p-8 space-y-4 relative overflow-hidden">
+        <div className="rounded-2xl border border-info-200 dark:border-info-800 bg-info-50/60 dark:bg-info-950/30 p-6 md:p-8 space-y-4 relative overflow-hidden">
           <div className="absolute top-0 right-0 p-8 opacity-5 pointer-events-none">
-            <InfoIcon className="w-32 h-32 text-info" />
+            <InfoIcon className="w-32 h-32 text-info-600 dark:text-info-400" />
           </div>
-          <h3 className="text-xl font-bold text-foreground flex items-center gap-2 relative z-10">
-            <InfoIcon className="size-5 text-info" />
+          <h3 className="text-xl font-bold text-neutral-900 dark:text-neutral-100 flex items-center gap-2 relative z-10">
+            <InfoIcon className="size-5 text-info-600 dark:text-info-400" />
             {t("Triết lý lắp ghép", "Composition Philosophy")}
           </h3>
-          <div className="text-muted-foreground leading-relaxed space-y-4 relative z-10">
+          <div className="text-neutral-600 dark:text-neutral-400 leading-relaxed space-y-4 relative z-10">
             <p>
               {t(
                 "Nhìn vào mã nguồn của Dashboard này, bạn sẽ thấy sự xuất hiện dày đặc của cả ",
@@ -67,18 +67,18 @@ export default function DashboardBlockShowcase() {
           </div>
         </div>
 
-        <div className="rounded-2xl border border-warning/30 bg-warning/5 p-6 md:p-8 space-y-4 relative overflow-hidden">
+        <div className="rounded-2xl border border-warning-200 dark:border-warning-800 bg-warning-50/60 dark:bg-warning-950/30 p-6 md:p-8 space-y-4 relative overflow-hidden">
           <div className="absolute top-0 right-0 p-8 opacity-5 pointer-events-none">
-            <InfoIcon className="w-32 h-32 text-warning" />
+            <InfoIcon className="w-32 h-32 text-warning-600 dark:text-warning-400" />
           </div>
-          <h3 className="text-xl font-bold text-foreground flex items-center gap-2 relative z-10">
-            <InfoIcon className="size-5 text-warning" />
+          <h3 className="text-xl font-bold text-neutral-900 dark:text-neutral-100 flex items-center gap-2 relative z-10">
+            <InfoIcon className="size-5 text-warning-600 dark:text-warning-400" />
             {t(
               'Cạm bẫy "Trừu tượng hoá sớm"',
               'The "Premature Abstraction" Trap',
             )}
           </h3>
-          <div className="text-muted-foreground leading-relaxed space-y-4 relative z-10">
+          <div className="text-neutral-600 dark:text-neutral-400 leading-relaxed space-y-4 relative z-10">
             <p>
               {t(
                 "Nhiều người khi nhìn vào mã nguồn file này sẽ thắc mắc: ",
@@ -99,7 +99,7 @@ export default function DashboardBlockShowcase() {
               trap.
               {t("Hãy tự hỏi:", "Ask yourself:")}
             </p>
-            <ul className="list-disc list-inside space-y-2 ml-2 font-medium text-foreground/80">
+            <ul className="list-disc list-inside space-y-2 ml-2 font-medium text-neutral-800 dark:text-neutral-200">
               <li>
                 {t(
                   "Các Card này có thực sự được tái sử dụng ở trang khác không?",
@@ -141,7 +141,7 @@ export default function DashboardBlockShowcase() {
       </div>
 
       <div className="text-center pb-8 pt-4">
-        <p className="text-sm text-muted-foreground italic max-w-2xl mx-auto">
+        <p className="text-sm text-neutral-500 dark:text-neutral-400 italic max-w-2xl mx-auto">
           {t(
             "*P/S: Tại sao những điều này lại được viết ở Dashboard block mà không phải nơi khác? Thực ra thì chúng áp dụng cho tất cả mọi Block, tôi chỉ tình cờ chọn Dashboard làm chỗ để tâm sự mỏng thôi. Đời mà, đâu cần cái gì cũng phải phân chia hoàn hảo.",
             "*P/S: Why are these things written in the Dashboard block and not somewhere else? Actually, they apply to all Blocks, I just happened to choose Dashboard to have a little chat. That's life, not everything needs to be perfectly categorized.",

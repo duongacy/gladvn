@@ -54,7 +54,7 @@ export function CodeHighlighter({
     return (
       <div className={cn("overflow-x-auto text-[13px] leading-relaxed font-mono", className)}>
         <pre className="!bg-transparent !p-0 !m-0 whitespace-pre-wrap break-words">
-          <code className="text-muted-foreground">Loading...</code>
+          <code className="text-neutral-500 dark:text-neutral-400">Loading...</code>
         </pre>
       </div>
     );

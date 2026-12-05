@@ -15,7 +15,7 @@ import { SizeToggle } from "~app/components/showcase";
 import { COMPONENTS } from "~app/config/data";
 import OverviewSection from "~app/pages/overview/overview";
 
-const components: Record<string, React.LazyExoticComponent<any>> = {};
+const components: Record<string, React.LazyExoticComponent<React.ComponentType>> = {};
 COMPONENTS.forEach((comp) => {
   components[comp.id] = lazy(() => import(`./pages/components/${comp.id}.tsx`));
 });
@@ -27,7 +27,7 @@ function ComponentViewer({ id }: { id: string }) {
   return (
     <Suspense
       fallback={
-        <div className="p-12 text-center text-muted-foreground animate-pulse">
+        <div className="animate-pulse p-12 text-center text-neutral-500 dark:text-neutral-400">
           Loading...
         </div>
       }
@@ -46,27 +46,19 @@ function PreviewViewer({ blockId }: { blockId: string }) {
   return (
     <Suspense
       fallback={
-        <div className="p-12 text-center text-muted-foreground animate-pulse">
+        <div className="animate-pulse p-12 text-center text-neutral-500 dark:text-neutral-400">
           Loading preview...
         </div>
       }
     >
-      <div className="w-full min-h-screen bg-background antialiased">
+      <div className="min-h-screen w-full bg-white text-neutral-900 antialiased dark:bg-neutral-950 dark:text-neutral-100">
         <Block />
       </div>
     </Suspense>
   );
 }
 
-export default function App() {
-  if (
-    typeof window !== "undefined" &&
-    window.location.pathname.startsWith("/preview/")
-  ) {
-    const blockId = window.location.pathname.replace(/^\/preview\//, "");
-    return <PreviewViewer blockId={blockId} />;
-  }
-
+function MainApp() {
   const { size, setSize, language } = useDevContext();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [cmdOpen, setCmdOpen] = useState(false);
@@ -100,6 +92,14 @@ export default function App() {
       window.history.pushState({}, "", url);
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
+  }, []);
+
+  const handleToggleMobileMenu = useCallback(() => {
+    setIsMobileMenuOpen((prev) => !prev);
+  }, []);
+
+  const handleCloseMobileMenu = useCallback(() => {
+    setIsMobileMenuOpen(false);
   }, []);
 
   useEffect(() => {
@@ -153,21 +153,19 @@ export default function App() {
     if (typeof window !== "undefined") {
       if (active === "overview") {
         document.title = "gladvn — Tailwind CSS React Components";
-      } else {
-        if (activeComponent) {
-          document.title = `${activeComponent.label} — gladvn Components`;
-        }
+      } else if (activeComponent) {
+        document.title = `${activeComponent.label} — gladvn Components`;
       }
     }
   }, [active, activeComponent]);
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen bg-neutral-50 text-neutral-900 dark:bg-neutral-950 dark:text-neutral-100">
       <Header
         active={active}
         setActive={setActive}
         isMobileMenuOpen={isMobileMenuOpen}
-        toggleMobileMenu={() => setIsMobileMenuOpen((prev) => !prev)}
+        toggleMobileMenu={handleToggleMobileMenu}
         setCmdOpen={setCmdOpen}
         activeComponent={activeComponent}
       />
@@ -175,8 +173,8 @@ export default function App() {
       <div className="mx-auto flex max-w-360 gap-0">
         {isMobileMenuOpen && (
           <div
-            className="fixed inset-0 z-40 bg-background/80 backdrop-blur-sm md:hidden"
-            onClick={() => setIsMobileMenuOpen(false)}
+            className="fixed inset-0 z-40 bg-neutral-950/35 backdrop-blur-xs md:hidden dark:bg-black/60"
+            onClick={handleCloseMobileMenu}
             aria-hidden="true"
           />
         )}
@@ -189,18 +187,18 @@ export default function App() {
           activeComponent={activeComponent}
         />
 
-        <main className="flex-1 min-w-0 px-3 md:px-6 py-6 md:py-8">
+        <main className="min-w-0 flex-1 px-3 py-6 md:px-6 md:py-8">
           {active === "overview" && <OverviewSection />}
           {active !== "overview" && <ComponentViewer id={active} />}
         </main>
       </div>
 
       {activeComponent?.hasSize && (
-        <div className="fixed bottom-6 right-6 z-50 flex flex-col gap-1.5 items-end animate-in fade-in slide-in-from-bottom-4 duration-300">
+        <div className="fixed right-6 bottom-6 z-50 flex flex-col items-end gap-1.5 animate-in fade-in slide-in-from-bottom-4 duration-300">
           <SizeToggle
             value={size}
             onValueChange={setSize}
-            className="bg-background/90 backdrop-blur-xl"
+            className="bg-white/90 backdrop-blur-xl dark:bg-neutral-900/90"
           />
         </div>
       )}
@@ -213,4 +211,16 @@ export default function App() {
       />
     </div>
   );
+}
+
+export default function App() {
+  if (
+    typeof window !== "undefined" &&
+    window.location.pathname.startsWith("/preview/")
+  ) {
+    const blockId = window.location.pathname.replace(/^\/preview\//, "");
+    return <PreviewViewer blockId={blockId} />;
+  }
+
+  return <MainApp />;
 }

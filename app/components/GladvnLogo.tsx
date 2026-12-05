@@ -1,22 +1,18 @@
 import { cn } from "@/lib/utils";
 
-interface GladvnLogoProps {
+type GladvnLogoProps = {
   className?: string;
-  /** Show icon only (default) or icon + wordmark */
   variant?: "icon" | "wordmark";
-}
+};
 
-export function GladvnLogo({
-  className,
-  variant = "icon",
-}: GladvnLogoProps) {
+export function GladvnLogo({ className, variant = "icon" }: GladvnLogoProps) {
   const icon = (
     <svg
       viewBox="0 0 32 32"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className={cn("size-7", {
-        [`${className}`]: variant === "icon" && !!className
+        [`${className}`]: variant === "icon" && !!className,
       })}
       aria-hidden="true"
     >
@@ -26,7 +22,7 @@ export function GladvnLogo({
         width="30"
         height="30"
         rx="7"
-        className="fill-primary"
+        className="fill-primary-600 dark:fill-primary-500"
       />
       <rect
         x="11"
@@ -63,7 +59,7 @@ export function GladvnLogo({
     return (
       <div className={cn("flex items-center gap-2.5", className)}>
         {icon}
-        <span className="font-bold text-[15px] tracking-tight leading-none">
+        <span className="text-sm leading-none font-bold tracking-tight text-neutral-900 dark:text-neutral-100">
           gladvn
         </span>
       </div>

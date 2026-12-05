@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState } from "react";
+import React, { createContext, useCallback, useContext, useMemo, useState } from "react";
 
 import { BookOpenIcon, CheckIcon, CopyIcon } from "lucide-react";
 import { CodeHighlighter } from "~app/components/code-highlighter";
@@ -40,11 +40,14 @@ function CustomTabsTrigger({
       disabled={disabled}
       onClick={onClick}
       className={cn(
-        "flex h-8 items-center justify-center px-4 text-xs font-medium transition-all border -ml-[1px] first:ml-0",
-        active
-          ? "bg-foreground text-background border-foreground relative z-10"
-          : "bg-background text-muted-foreground border-border hover:bg-muted/50 hover:text-foreground relative z-0",
-        disabled && "opacity-40 cursor-not-allowed",
+        "-ml-px flex h-8 items-center justify-center border px-4 text-xs font-medium transition-colors first:ml-0",
+        {
+          "relative z-10 border-neutral-900 bg-neutral-900 text-white dark:border-neutral-100 dark:bg-neutral-100 dark:text-neutral-950":
+            active,
+          "relative z-0 border-neutral-200 bg-white text-neutral-600 hover:bg-neutral-50 hover:text-neutral-900 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-400 dark:hover:bg-neutral-800 dark:hover:text-neutral-100":
+            !active,
+          "cursor-not-allowed opacity-40": !!disabled,
+        },
         className,
       )}
     >
@@ -73,13 +76,15 @@ export function SectionHeader({
   return (
     <div className={cn("flex flex-col gap-1", className)}>
       <div className="flex items-end justify-between gap-4">
-        <h2 className="text-3xl font-bold tracking-tight bg-linear-to-br from-foreground to-foreground/60 bg-clip-text text-transparent">
+        <h2 className="text-3xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100">
           {title}
         </h2>
         {children && <div className="shrink-0 pb-0.5">{children}</div>}
       </div>
       {description && (
-        <p className="text-[15px] text-muted-foreground">{description}</p>
+        <p className="text-sm text-neutral-500 dark:text-neutral-400">
+          {description}
+        </p>
       )}
     </div>
   );
@@ -96,17 +101,20 @@ export function ShowcaseDocs({
   return (
     <div
       className={cn(
-        "overflow-hidden rounded-none border border-amber-500/20 bg-amber-500/5",
+        "overflow-hidden rounded-lg border border-warning-200 bg-warning-50 dark:border-warning-800/70 dark:bg-warning-950/40",
         className,
       )}
     >
-      <div className="flex items-center gap-2 border-b border-amber-500/20 bg-amber-500/10 px-6 py-3.5">
-        <BookOpenIcon className="size-4 text-amber-700 dark:text-amber-500" />
-        <h3 className="text-sm font-semibold text-amber-900 dark:text-amber-200">
+      <div className="flex items-center gap-2 border-b border-warning-200 bg-warning-100/70 px-6 py-3.5 dark:border-warning-800/70 dark:bg-warning-900/40">
+        <BookOpenIcon
+          aria-hidden="true"
+          className="size-4 text-warning-700 dark:text-warning-300"
+        />
+        <h3 className="text-sm font-semibold text-warning-900 dark:text-warning-200">
           {t("Hướng dẫn sử dụng", "Usage Guide")}
         </h3>
       </div>
-      <div className="px-6 py-5 text-[15px] leading-relaxed text-muted-foreground">
+      <div className="px-6 py-5 text-sm leading-relaxed text-neutral-600 dark:text-neutral-300">
         {children}
       </div>
     </div>
@@ -121,7 +129,12 @@ export function DocsH3({
   className?: string;
 }) {
   return (
-    <h3 className={cn("text-base font-semibold text-foreground", className)}>
+    <h3
+      className={cn(
+        "text-base font-semibold text-neutral-900 dark:text-neutral-100",
+        className,
+      )}
+    >
       {children}
     </h3>
   );
@@ -171,7 +184,7 @@ export function DocsCode({
   return (
     <code
       className={cn(
-        "rounded-md border border-amber-500/20 bg-amber-500/10 px-1.5 py-0.5 font-mono text-[13px] text-amber-900 dark:text-amber-200",
+        "rounded-md border border-warning-200 bg-warning-100/80 px-1.5 py-0.5 font-mono text-xs text-warning-900 dark:border-warning-800 dark:bg-warning-900/50 dark:text-warning-200",
         className,
       )}
     >
@@ -208,30 +221,44 @@ export function ShowcaseExample({
 
   const hasCode = code !== undefined;
 
-  const handleTabChange = (value: string) => {
-    if (stableId && context) {
-      context.setExampleState(stableId, value);
-    }
-    setLocalActiveTab(value);
-  };
+  const handleTabChange = useCallback(
+    (value: string) => {
+      if (stableId && context) {
+        context.setExampleState(stableId, value);
+      }
+      setLocalActiveTab(value);
+    },
+    [stableId, context],
+  );
 
-  const copyToClipboard = () => {
+  const handlePreviewTab = useCallback(
+    () => handleTabChange("preview"),
+    [handleTabChange],
+  );
+  const handleCodeTab = useCallback(
+    () => handleTabChange("code"),
+    [handleTabChange],
+  );
+
+  const copyToClipboard = useCallback(() => {
     if (code) {
       navigator.clipboard.writeText(code);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     }
-  };
+  }, [code]);
 
   return (
     <div className="flex w-full flex-col gap-3">
       <div className="flex items-start justify-between gap-4">
         <div className="flex flex-col gap-0.5">
           {title && (
-            <h3 className="text-sm font-semibold text-foreground">{title}</h3>
+            <h3 className="text-sm font-semibold text-neutral-900 dark:text-neutral-100">
+              {title}
+            </h3>
           )}
           {description && (
-            <p className="text-[13px] text-muted-foreground leading-relaxed pr-4">
+            <p className="pr-4 text-xs leading-relaxed text-neutral-500 dark:text-neutral-400">
               {description}
             </p>
           )}
@@ -240,13 +267,13 @@ export function ShowcaseExample({
           <CustomTabsList>
             <CustomTabsTrigger
               active={activeTab === "preview"}
-              onClick={() => handleTabChange("preview")}
+              onClick={handlePreviewTab}
             >
               Preview
             </CustomTabsTrigger>
             <CustomTabsTrigger
               active={activeTab === "code"}
-              onClick={() => handleTabChange("code")}
+              onClick={handleCodeTab}
             >
               Code
             </CustomTabsTrigger>
@@ -257,11 +284,11 @@ export function ShowcaseExample({
       <div className="relative w-full">
         <div
           hidden={activeTab !== "preview"}
-          className="mt-0 outline-none w-full"
+          className="mt-0 w-full outline-none"
         >
           <div
             className={cn(
-              "relative min-h-30 w-full rounded-none border border-border bg-muted/30 dark:bg-muted/20 p-4 sm:p-6",
+              "relative min-h-30 w-full rounded-lg border border-neutral-200 bg-white p-4 sm:p-6 dark:border-neutral-800 dark:bg-neutral-900",
               className,
             )}
           >
@@ -272,20 +299,27 @@ export function ShowcaseExample({
         {hasCode && (
           <div
             hidden={activeTab !== "code"}
-            className="mt-0 outline-none w-full"
+            className="mt-0 w-full outline-none"
           >
-            <div className="relative rounded-none border border-border bg-muted/30 dark:bg-muted/20 p-4 text-foreground overflow-clip group/code">
+            <div className="group/code relative overflow-clip rounded-lg border border-neutral-200 bg-white p-4 text-neutral-900 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-100">
               <CodeHighlighter code={code} />
               <Button
+                type="button"
                 size="sm"
                 iconOnly
-                className="absolute top-4 right-4 z-10 bg-background/80 backdrop-blur-sm text-muted-foreground hover:text-foreground border border-border"
+                variant="outline"
+                color="secondary"
+                aria-label="Copy code"
+                className="absolute top-4 right-4 z-10"
                 onClick={copyToClipboard}
               >
                 {copied ? (
-                  <CheckIcon className="size-4 text-green-500" />
+                  <CheckIcon
+                    aria-hidden="true"
+                    className="text-success-600 dark:text-success-400"
+                  />
                 ) : (
-                  <CopyIcon className="size-4" />
+                  <CopyIcon aria-hidden="true" />
                 )}
               </Button>
             </div>
@@ -342,19 +376,28 @@ export function ExampleGrid({
   className?: string;
 }) {
   return (
-    <div className={cn("grid gap-6 grid-cols-1", className)}>{children}</div>
+    <div className={cn("grid grid-cols-1 gap-6", className)}>{children}</div>
   );
 }
 
-const bgColorMap: Record<(typeof COLORS)[number], string> = {
-  primary: "bg-primary",
-  secondary: "bg-secondary",
-  destructive: "bg-destructive",
-  warning: "bg-warning",
-  success: "bg-success",
-  info: "bg-info",
-  tertiary: "bg-tertiary",
-};
+function getColorSwatchBgClass(color: (typeof COLORS)[number]): string {
+  switch (color) {
+    case "primary":
+      return "bg-primary-600 dark:bg-primary-500";
+    case "secondary":
+      return "bg-secondary-600 dark:bg-secondary-500";
+    case "destructive":
+      return "bg-destructive-600 dark:bg-destructive-500";
+    case "warning":
+      return "bg-warning-600 dark:bg-warning-500";
+    case "success":
+      return "bg-success-600 dark:bg-success-500";
+    case "info":
+      return "bg-info-600 dark:bg-info-500";
+    case "tertiary":
+      return "bg-tertiary-600 dark:bg-tertiary-500";
+  }
+}
 
 export function ColorSwatch({
   color,
@@ -367,18 +410,18 @@ export function ColorSwatch({
   return (
     <div
       className={cn(
-        "flex flex-col items-center gap-3 p-3.5 sm:p-5 rounded-none bg-background/40 border border-border/50 backdrop-blur-xl transition-all duration-500 hover:-translate-y-2 hover:border-primary group",
+        "group flex flex-col items-center gap-3 rounded-lg border border-neutral-200 bg-white p-3.5 transition-colors hover:border-primary-400 sm:p-5 dark:border-neutral-800 dark:bg-neutral-900 dark:hover:border-primary-600",
         className,
       )}
     >
       <div
         className={cn(
-          "h-12 w-12 sm:h-16 sm:w-16 rounded-none border border-border transition-all duration-500 group-hover:scale-110 group-hover:rotate-3 group-hover:rounded-none",
-          bgColorMap[color],
+          "size-12 rounded-md border border-neutral-200 transition-transform duration-300 group-hover:scale-105 sm:size-16 dark:border-neutral-800",
+          getColorSwatchBgClass(color),
         )}
       />
       <div className="flex flex-col items-center">
-        <span className="text-xs sm:text-sm font-bold text-foreground capitalize tracking-tight">
+        <span className="text-xs font-bold tracking-tight text-neutral-900 capitalize sm:text-sm dark:text-neutral-100">
           {info.label}
         </span>
       </div>
@@ -386,7 +429,7 @@ export function ColorSwatch({
   );
 }
 
-export interface ShowcaseProps {
+export type ShowcaseProps = {
   title: React.ReactNode;
   description?: React.ReactNode;
   guideline?: React.ReactNode;
@@ -400,7 +443,7 @@ export interface ShowcaseProps {
     useCaseComparison?: React.ReactNode;
   };
   className?: string;
-}
+};
 
 export function Showcase({
   title,
@@ -420,9 +463,17 @@ export function Showcase({
   const [exampleStates, setExampleStates] = useState<Record<string, string>>(
     {},
   );
-  const setExampleState = (id: string, state: string) => {
+  const setExampleState = useCallback((id: string, state: string) => {
     setExampleStates((prev) => ({ ...prev, [id]: state }));
-  };
+  }, []);
+
+  const handleSelectMacro = useCallback(() => setActiveRootTab("macro"), []);
+  const handleSelectMicro = useCallback(() => setActiveRootTab("micro"), []);
+
+  const contextValue = useMemo(
+    () => ({ exampleStates, setExampleState }),
+    [exampleStates, setExampleState],
+  );
 
   const renderTabContent = (tab?: {
     content: React.ReactNode;
@@ -440,7 +491,7 @@ export function Showcase({
   };
 
   return (
-    <ShowcaseContext.Provider value={{ exampleStates, setExampleState }}>
+    <ShowcaseContext.Provider value={contextValue}>
       <div className={cn("flex flex-col items-start", className)}>
         <SectionHeader title={title} description={description}>
           {actions}
@@ -455,7 +506,7 @@ export function Showcase({
                 {macro && (
                   <CustomTabsTrigger
                     active={activeRootTab === "macro"}
-                    onClick={() => setActiveRootTab("macro")}
+                    onClick={handleSelectMacro}
                   >
                     Macro
                   </CustomTabsTrigger>
@@ -463,7 +514,7 @@ export function Showcase({
                 {micro && (
                   <CustomTabsTrigger
                     active={activeRootTab === "micro"}
-                    onClick={() => setActiveRootTab("micro")}
+                    onClick={handleSelectMicro}
                   >
                     Micro
                   </CustomTabsTrigger>
@@ -472,13 +523,13 @@ export function Showcase({
 
               <div
                 hidden={activeRootTab !== "macro"}
-                className="mt-0 outline-none w-full"
+                className="mt-0 w-full outline-none"
               >
                 {renderTabContent(macro)}
               </div>
               <div
                 hidden={activeRootTab !== "micro"}
-                className="mt-0 outline-none w-full"
+                className="mt-0 w-full outline-none"
               >
                 {renderTabContent(micro)}
               </div>
@@ -494,6 +545,8 @@ export function Showcase({
   );
 }
 
+const SIZES: Size[] = ["sm", "md", "lg"];
+
 export function SizeToggle({
   value,
   onValueChange,
@@ -503,18 +556,35 @@ export function SizeToggle({
   onValueChange: (size: Size) => void;
   className?: string;
 }) {
-  const sizes: Size[] = ["sm", "md", "lg"];
+  const handleClick = useCallback(
+    (e: React.MouseEvent<HTMLDivElement>) => {
+      const btn = (e.target as HTMLElement).closest<HTMLButtonElement>(
+        "[data-size-option]",
+      );
+      const next = btn?.dataset.sizeOption as Size | undefined;
+      if (next) onValueChange(next);
+    },
+    [onValueChange],
+  );
+
   return (
-    <div className={cn("flex w-fit items-center", className)}>
-      {sizes.map((size) => (
+    <div
+      className={cn("flex w-fit items-center", className)}
+      onClick={handleClick}
+    >
+      {SIZES.map((size) => (
         <button
           key={size}
-          onClick={() => onValueChange(size)}
+          type="button"
+          data-size-option={size}
           className={cn(
-            "flex h-8 items-center justify-center px-3.5 text-xs font-mono font-medium transition-all border -ml-[1px] first:ml-0",
-            value === size
-              ? "bg-foreground text-background border-foreground relative z-10"
-              : "bg-background text-muted-foreground border-border hover:bg-muted/50 hover:text-foreground relative z-0",
+            "-ml-px flex h-8 items-center justify-center border px-3.5 font-mono text-xs font-medium transition-colors first:ml-0",
+            {
+              "relative z-10 border-neutral-900 bg-neutral-900 text-white dark:border-neutral-100 dark:bg-neutral-100 dark:text-neutral-950":
+                value === size,
+              "relative z-0 border-neutral-200 bg-white text-neutral-600 hover:bg-neutral-50 hover:text-neutral-900 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-400 dark:hover:bg-neutral-800 dark:hover:text-neutral-100":
+                value !== size,
+            },
           )}
         >
           {size}
@@ -535,14 +605,14 @@ export type ShowcaseExampleItem = {
   className?: string;
 };
 
-export interface ConfigurableShowcaseProps {
+export type ConfigurableShowcaseProps = {
   title: React.ReactNode;
   description?: React.ReactNode;
   guideline?: React.ReactNode;
   actions?: React.ReactNode;
   examples: ShowcaseExampleItem[];
   className?: string;
-}
+};
 
 export function ConfigurableShowcase({
   title,
@@ -555,12 +625,17 @@ export function ConfigurableShowcase({
   const [exampleStates, setExampleStates] = useState<Record<string, string>>(
     {},
   );
-  const setExampleState = (id: string, state: string) => {
+  const setExampleState = useCallback((id: string, state: string) => {
     setExampleStates((prev) => ({ ...prev, [id]: state }));
-  };
+  }, []);
+
+  const contextValue = useMemo(
+    () => ({ exampleStates, setExampleState }),
+    [exampleStates, setExampleState],
+  );
 
   return (
-    <ShowcaseContext.Provider value={{ exampleStates, setExampleState }}>
+    <ShowcaseContext.Provider value={contextValue}>
       <div className={cn("flex flex-col", className)}>
         <SectionHeader title={title} description={description}>
           {actions}
@@ -601,25 +676,49 @@ function UnifiedShowcaseExample({
       ? context.exampleStates[stableId]
       : localActiveTab;
 
-  const handleTabChange = (value: string) => {
-    if (stableId && context) {
-      context.setExampleState(stableId, value);
-    }
-    setLocalActiveTab(value);
-  };
+  const handleTabChange = useCallback(
+    (value: string) => {
+      if (stableId && context) {
+        context.setExampleState(stableId, value);
+      }
+      setLocalActiveTab(value);
+    },
+    [stableId, context],
+  );
 
-  const copyToClipboard = (codeToCopy?: string) => {
+  const handlePreviewTab = useCallback(
+    () => handleTabChange("preview"),
+    [handleTabChange],
+  );
+  const handleMacroCodeTab = useCallback(
+    () => handleTabChange("macro-code"),
+    [handleTabChange],
+  );
+  const handleMicroCodeTab = useCallback(
+    () => handleTabChange("micro-code"),
+    [handleTabChange],
+  );
+
+  const copyToClipboard = useCallback((codeToCopy?: string) => {
     if (codeToCopy) {
       navigator.clipboard.writeText(codeToCopy);
       setCopiedCode(codeToCopy);
       setTimeout(() => setCopiedCode(null), 2000);
     }
-  };
+  }, []);
+
+  const handleCopyMacro = useCallback(
+    () => copyToClipboard(macroCode),
+    [copyToClipboard, macroCode],
+  );
+  const handleCopyMicro = useCallback(
+    () => copyToClipboard(microCode),
+    [copyToClipboard, microCode],
+  );
 
   const preview = macroPreview || microPreview;
   const hasMacroCode = !!macroCode;
   const hasMicroCode = !!microCode;
-  // Show code tabs section only when there is at least one code string
   const hasAnyCode = hasMacroCode || hasMicroCode;
 
   if (!preview) return null;
@@ -629,10 +728,12 @@ function UnifiedShowcaseExample({
       <div className="flex items-start justify-between gap-4">
         <div className="flex flex-col gap-0.5">
           {title && (
-            <h3 className="text-sm font-semibold text-foreground">{title}</h3>
+            <h3 className="text-sm font-semibold text-neutral-900 dark:text-neutral-100">
+              {title}
+            </h3>
           )}
           {description && (
-            <p className="text-[13px] text-muted-foreground leading-relaxed pr-4">
+            <p className="pr-4 text-xs leading-relaxed text-neutral-500 dark:text-neutral-400">
               {description}
             </p>
           )}
@@ -641,23 +742,23 @@ function UnifiedShowcaseExample({
           <CustomTabsList>
             <CustomTabsTrigger
               active={activeTab === "preview"}
-              onClick={() => handleTabChange("preview")}
+              onClick={handlePreviewTab}
             >
               Preview
             </CustomTabsTrigger>
             <CustomTabsTrigger
               active={activeTab === "macro-code"}
-              onClick={() => handleTabChange("macro-code")}
+              onClick={handleMacroCodeTab}
               disabled={!hasMacroCode}
-              className={cn(!hasMacroCode && "line-through")}
+              className={cn({ "line-through": !hasMacroCode })}
             >
               Macro
             </CustomTabsTrigger>
             <CustomTabsTrigger
               active={activeTab === "micro-code"}
-              onClick={() => handleTabChange("micro-code")}
+              onClick={handleMicroCodeTab}
               disabled={!hasMicroCode}
-              className={cn(!hasMicroCode && "line-through")}
+              className={cn({ "line-through": !hasMicroCode })}
             >
               Micro
             </CustomTabsTrigger>
@@ -668,11 +769,11 @@ function UnifiedShowcaseExample({
       <div className="relative w-full">
         <div
           hidden={activeTab !== "preview"}
-          className="mt-0 outline-none w-full"
+          className="mt-0 w-full outline-none"
         >
           <div
             className={cn(
-              "relative min-h-30 w-full rounded-none border border-border bg-muted/30 dark:bg-muted/20 p-4 sm:p-6",
+              "relative min-h-30 w-full rounded-lg border border-neutral-200 bg-white p-4 sm:p-6 dark:border-neutral-800 dark:bg-neutral-900",
               className,
             )}
           >
@@ -683,20 +784,27 @@ function UnifiedShowcaseExample({
         {hasMacroCode && (
           <div
             hidden={activeTab !== "macro-code"}
-            className="mt-0 outline-none w-full"
+            className="mt-0 w-full outline-none"
           >
-            <div className="relative rounded-none border border-border bg-muted/30 dark:bg-muted/20 p-4 text-foreground overflow-clip group/code">
+            <div className="group/code relative overflow-clip rounded-lg border border-neutral-200 bg-white p-4 text-neutral-900 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-100">
               <CodeHighlighter code={macroCode} />
               <Button
+                type="button"
                 size="sm"
                 iconOnly
-                className="absolute top-4 right-4 z-10 bg-background/80 backdrop-blur-sm text-muted-foreground hover:text-foreground border border-border"
-                onClick={() => copyToClipboard(macroCode)}
+                variant="outline"
+                color="secondary"
+                aria-label="Copy macro code"
+                className="absolute top-4 right-4 z-10"
+                onClick={handleCopyMacro}
               >
                 {copiedCode === macroCode ? (
-                  <CheckIcon className="size-4 text-green-500" />
+                  <CheckIcon
+                    aria-hidden="true"
+                    className="text-success-600 dark:text-success-400"
+                  />
                 ) : (
-                  <CopyIcon className="size-4" />
+                  <CopyIcon aria-hidden="true" />
                 )}
               </Button>
             </div>
@@ -706,20 +814,27 @@ function UnifiedShowcaseExample({
         {hasMicroCode && (
           <div
             hidden={activeTab !== "micro-code"}
-            className="mt-0 outline-none w-full"
+            className="mt-0 w-full outline-none"
           >
-            <div className="relative rounded-none border border-border bg-muted/30 dark:bg-muted/20 p-4 text-foreground overflow-clip group/code">
+            <div className="group/code relative overflow-clip rounded-lg border border-neutral-200 bg-white p-4 text-neutral-900 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-100">
               <CodeHighlighter code={microCode} />
               <Button
+                type="button"
                 size="sm"
                 iconOnly
-                className="absolute top-4 right-4 z-10 bg-background/80 backdrop-blur-sm text-muted-foreground hover:text-foreground border border-border"
-                onClick={() => copyToClipboard(microCode)}
+                variant="outline"
+                color="secondary"
+                aria-label="Copy micro code"
+                className="absolute top-4 right-4 z-10"
+                onClick={handleCopyMicro}
               >
                 {copiedCode === microCode ? (
-                  <CheckIcon className="size-4 text-green-500" />
+                  <CheckIcon
+                    aria-hidden="true"
+                    className="text-success-600 dark:text-success-400"
+                  />
                 ) : (
-                  <CopyIcon className="size-4" />
+                  <CopyIcon aria-hidden="true" />
                 )}
               </Button>
             </div>

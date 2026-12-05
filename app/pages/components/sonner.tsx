@@ -345,7 +345,7 @@ toast.dismiss(toastId);`,
         microCode: `<Toaster position="bottom-right" />`,
         microPreview: (
           <div className="w-full max-w-sm">
-            <p className="mb-3 text-xs text-muted-foreground">
+            <p className="mb-3 text-xs text-neutral-500 dark:text-neutral-400">
               Click each cell to see the toast appear in the corresponding
               position.
             </p>

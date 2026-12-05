@@ -118,7 +118,7 @@ function useBreadcrumbExamples() {
     <BreadcrumbSeparator />
     <BreadcrumbItem>
       <DropdownMenu>
-        <DropdownMenuTrigger className="flex items-center gap-1 hover:text-foreground">
+        <DropdownMenuTrigger className="flex items-center gap-1 hover:text-neutral-900 dark:hover:text-neutral-100">
           <BreadcrumbEllipsis className="size-4" />
           <span className="sr-only">Toggle menu</span>
         </DropdownMenuTrigger>
@@ -152,7 +152,7 @@ function useBreadcrumbExamples() {
               <BreadcrumbSeparator />
               <BreadcrumbItem>
                 <DropdownMenu>
-                  <DropdownMenuTrigger className="flex items-center gap-1 hover:text-foreground">
+                  <DropdownMenuTrigger className="flex items-center gap-1 hover:text-neutral-900 dark:hover:text-neutral-100">
                     <BreadcrumbEllipsis className="size-4" />
                     <span className="sr-only">Toggle menu</span>
                   </DropdownMenuTrigger>

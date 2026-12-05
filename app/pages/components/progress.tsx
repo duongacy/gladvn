@@ -86,7 +86,7 @@ function useProgressExamples() {
         ),
         microCode: `<Progress value={45} className="w-full max-w-sm">
   <div className="flex items-center justify-between mb-1.5">
-    <ProgressLabel className="font-medium text-muted-foreground">
+    <ProgressLabel className="font-medium text-neutral-500 dark:text-neutral-400">
       Downloading...
     </ProgressLabel>
     <ProgressValue className="font-mono" />
@@ -98,7 +98,7 @@ function useProgressExamples() {
         microPreview: (
           <Progress value={45} size={globalSize} className="w-full max-w-sm">
             <div className="flex items-center justify-between mb-1.5">
-              <ProgressLabel className="font-medium text-muted-foreground">
+              <ProgressLabel className="font-medium text-neutral-500 dark:text-neutral-400">
                 Downloading...
               </ProgressLabel>
               <ProgressValue className="font-mono" />

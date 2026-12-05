@@ -29,13 +29,13 @@ const ListItem = React.forwardRef<
           <a
             ref={ref}
             className={cn(
-              "block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground",
+              "block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-neutral-100 hover:text-neutral-900 focus:bg-neutral-100 focus:text-neutral-900 dark:hover:bg-neutral-800 dark:hover:text-neutral-100 dark:focus:bg-neutral-800 dark:focus:text-neutral-100",
               className
             )}
             {...props}
           >
             <div className="text-sm font-medium leading-none">{title}</div>
-            <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">
+            <p className="line-clamp-2 text-sm leading-snug text-neutral-500 dark:text-neutral-400">
               {children}
             </p>
           </a>
@@ -77,7 +77,7 @@ function useNavigationMenuExamples() {
               <div className="mb-2 mt-4 text-lg font-medium">
                 gladvn/ui
               </div>
-              <p className="text-sm leading-tight text-muted-foreground">
+              <p className="text-sm leading-tight text-neutral-500 dark:text-neutral-400">
                 Beautifully designed components built with
                 Radix UI and Tailwind CSS.
               </p>
@@ -171,7 +171,7 @@ function useNavigationMenuExamples() {
                         <div className="mb-2 mt-4 text-lg font-medium">
                           gladvn/ui
                         </div>
-                        <p className="text-sm leading-tight text-muted-foreground">
+                        <p className="text-sm leading-tight text-neutral-500 dark:text-neutral-400">
                           Beautifully designed components built with Radix UI
                           and Tailwind CSS.
                         </p>

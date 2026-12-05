@@ -22,7 +22,7 @@ function useSkeletonExamples() {
           "Thay đổi hình dạng thông qua các class Tailwind: w-..., h-..., rounded-full, v.v.",
           "Change shapes via Tailwind classes: w-..., h-..., rounded-full, etc.",
         ),
-        microCode: `<div className="flex flex-wrap items-center gap-6 w-full p-4 border border-border rounded-lg bg-card">
+        microCode: `<div className="flex flex-wrap items-center gap-6 w-full p-4 border border-neutral-200 dark:border-neutral-800 rounded-lg bg-white dark:bg-neutral-900">
   <Skeleton className="h-4 w-48" />
   <Skeleton className="h-4 w-32" />
   <Skeleton className="h-4 w-64" />
@@ -31,7 +31,7 @@ function useSkeletonExamples() {
   <Skeleton className="h-10 w-24 rounded-md" />
 </div>`,
         microPreview: (
-          <div className="flex flex-wrap items-center gap-6 w-full p-4 border border-border rounded-lg bg-card">
+          <div className="flex flex-wrap items-center gap-6 w-full p-4 border border-neutral-200 dark:border-neutral-800 rounded-lg bg-white dark:bg-neutral-900">
             <Skeleton className="h-4 w-48" />
             <Skeleton className="h-4 w-32" />
             <Skeleton className="h-4 w-64" />
@@ -47,7 +47,7 @@ function useSkeletonExamples() {
           "Khung xương mô phỏng ảnh đại diện, tên người dùng và số liệu.",
           "Skeleton simulating an avatar, username, and metrics.",
         ),
-        microCode: `<div className="space-y-6 w-full max-w-sm rounded-lg border border-border bg-card p-4">
+        microCode: `<div className="space-y-6 w-full max-w-sm rounded-lg border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-4">
   <div className="flex items-center space-x-4">
     <Skeleton className="h-12 w-12 rounded-full" />
     <div className="space-y-2">
@@ -61,7 +61,7 @@ function useSkeletonExamples() {
   </div>
 </div>`,
         microPreview: (
-          <div className="space-y-6 w-full max-w-sm rounded-lg border border-border bg-card p-4">
+          <div className="space-y-6 w-full max-w-sm rounded-lg border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-4">
             <div className="flex items-center space-x-4">
               <Skeleton className="h-12 w-12 rounded-full" />
               <div className="space-y-2">
@@ -82,7 +82,7 @@ function useSkeletonExamples() {
           "Khung xương mô phỏng các khối đoạn văn bản.",
           "Skeleton simulating text blocks.",
         ),
-        microCode: `<div className="space-y-4 w-full max-w-sm rounded-lg border border-border bg-card p-4">
+        microCode: `<div className="space-y-4 w-full max-w-sm rounded-lg border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-4">
   <Skeleton className="h-6 w-3/4" />
   <Skeleton className="h-4 w-full" />
   <Skeleton className="h-4 w-full" />
@@ -93,7 +93,7 @@ function useSkeletonExamples() {
   <Skeleton className="h-4 w-2/3" />
 </div>`,
         microPreview: (
-          <div className="space-y-4 w-full max-w-sm rounded-lg border border-border bg-card p-4">
+          <div className="space-y-4 w-full max-w-sm rounded-lg border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-4">
             <Skeleton className="h-6 w-3/4" />
             <Skeleton className="h-4 w-full" />
             <Skeleton className="h-4 w-full" />
@@ -111,7 +111,7 @@ function useSkeletonExamples() {
           "Sử dụng vòng lặp hoặc nhiều thẻ lặp lại để mô phỏng danh sách.",
           "Use loops or multiple repeated tags to simulate a list.",
         ),
-        microCode: `<div className="space-y-4 w-full max-w-sm rounded-lg border border-border bg-card p-4">
+        microCode: `<div className="space-y-4 w-full max-w-sm rounded-lg border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-4">
   <div className="flex items-center space-x-4">
     <Skeleton className="h-8 w-8 rounded-full" />
     <div className="space-y-2">
@@ -135,7 +135,7 @@ function useSkeletonExamples() {
   </div>
 </div>`,
         microPreview: (
-          <div className="space-y-4 w-full max-w-sm rounded-lg border border-border bg-card p-4">
+          <div className="space-y-4 w-full max-w-sm rounded-lg border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-4">
             <div className="flex items-center space-x-4">
               <Skeleton className="h-8 w-8 rounded-full" />
               <div className="space-y-2">
@@ -166,7 +166,7 @@ function useSkeletonExamples() {
           "Khung xương lớn mô phỏng hình ảnh hoặc video player.",
           "Large skeleton simulating an image or video player.",
         ),
-        microCode: `<div className="space-y-4 w-full max-w-sm rounded-lg border border-border bg-card p-4">
+        microCode: `<div className="space-y-4 w-full max-w-sm rounded-lg border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-4">
   <Skeleton className="h-48 w-full rounded-md" />
   <div className="flex justify-between items-center pt-2">
     <div className="space-y-2">
@@ -177,7 +177,7 @@ function useSkeletonExamples() {
   </div>
 </div>`,
         microPreview: (
-          <div className="space-y-4 w-full max-w-sm rounded-lg border border-border bg-card p-4">
+          <div className="space-y-4 w-full max-w-sm rounded-lg border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-4">
             <Skeleton className="h-48 w-full rounded-md" />
             <div className="flex justify-between items-center pt-2">
               <div className="space-y-2">

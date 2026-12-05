@@ -37,7 +37,7 @@ function useEmptyExamples() {
           "Full icon, title, description, and action button."
         ),
         macroCode: `<EmptyPreset
-  icon={<FolderOpenIcon className="size-4 text-muted-foreground" />}
+  icon={<FolderOpenIcon className="size-4 text-neutral-500 dark:text-neutral-400" />}
   title="No projects yet"
   description="Create your first project to get started."
   action={<Button>New Project</Button>}
@@ -45,7 +45,7 @@ function useEmptyExamples() {
 />`,
         macroPreview: (
           <EmptyPreset
-            icon={<FolderOpenIcon className="size-4 text-muted-foreground" />}
+            icon={<FolderOpenIcon className="size-4 text-neutral-500 dark:text-neutral-400" />}
             title="No projects yet"
             description="Create your first project to get started."
             action={<Button size={globalSize}>New Project</Button>}
@@ -55,7 +55,7 @@ function useEmptyExamples() {
         microCode: `<Empty className="w-full min-h-70">
   <EmptyHeader>
     <EmptyMedia variant="icon">
-      <FolderOpenIcon className="size-4 text-muted-foreground" />
+      <FolderOpenIcon className="size-4 text-neutral-500 dark:text-neutral-400" />
     </EmptyMedia>
     <EmptyTitle>No projects yet</EmptyTitle>
     <EmptyDescription>
@@ -72,7 +72,7 @@ function useEmptyExamples() {
           <Empty className="w-full min-h-70">
             <EmptyHeader>
               <EmptyMedia variant="icon">
-                <FolderOpenIcon className="size-4 text-muted-foreground" />
+                <FolderOpenIcon className="size-4 text-neutral-500 dark:text-neutral-400" />
               </EmptyMedia>
               <EmptyTitle>No projects yet</EmptyTitle>
               <EmptyDescription>
@@ -143,14 +143,14 @@ function useEmptyExamples() {
           "Only shows status, no action required."
         ),
         macroCode: `<EmptyPreset
-  icon={<InboxIcon className="size-4 text-muted-foreground" />}
+  icon={<InboxIcon className="size-4 text-neutral-500 dark:text-neutral-400" />}
   title="No messages"
   description="Messages from your team will appear here."
   className="w-full min-h-60"
 />`,
         macroPreview: (
           <EmptyPreset
-            icon={<InboxIcon className="size-4 text-muted-foreground" />}
+            icon={<InboxIcon className="size-4 text-neutral-500 dark:text-neutral-400" />}
             title="No messages"
             description="Messages from your team will appear here."
             className="w-full min-h-60"
@@ -159,7 +159,7 @@ function useEmptyExamples() {
         microCode: `<Empty className="w-full min-h-60">
   <EmptyHeader>
     <EmptyMedia variant="icon">
-      <InboxIcon className="size-4 text-muted-foreground" />
+      <InboxIcon className="size-4 text-neutral-500 dark:text-neutral-400" />
     </EmptyMedia>
     <EmptyTitle>No messages</EmptyTitle>
     <EmptyDescription>
@@ -171,7 +171,7 @@ function useEmptyExamples() {
           <Empty className="w-full min-h-60">
             <EmptyHeader>
               <EmptyMedia variant="icon">
-                <InboxIcon className="size-4 text-muted-foreground" />
+                <InboxIcon className="size-4 text-neutral-500 dark:text-neutral-400" />
               </EmptyMedia>
               <EmptyTitle>No messages</EmptyTitle>
               <EmptyDescription>
@@ -215,7 +215,7 @@ function useEmptyExamples() {
         ),
         macroCode: `<div className="w-full max-w-md">
   <EmptyPreset
-    icon={<SearchIcon className="size-4 text-muted-foreground" />}
+    icon={<SearchIcon className="size-4 text-neutral-500 dark:text-neutral-400" />}
     title={'No results for "invoice"'}
     description="Try a different search term or clear all active filters."
     action={
@@ -230,7 +230,7 @@ function useEmptyExamples() {
         macroPreview: (
           <div className="w-full max-w-md">
             <EmptyPreset
-              icon={<SearchIcon className="size-4 text-muted-foreground" />}
+              icon={<SearchIcon className="size-4 text-neutral-500 dark:text-neutral-400" />}
               title={`No results for "invoice"`}
               description="Try a different search term or clear all active filters."
               action={
@@ -247,7 +247,7 @@ function useEmptyExamples() {
   <Empty className="w-full min-h-60">
     <EmptyHeader>
       <EmptyMedia variant="icon">
-        <SearchIcon className="size-4 text-muted-foreground" />
+        <SearchIcon className="size-4 text-neutral-500 dark:text-neutral-400" />
       </EmptyMedia>
       <EmptyTitle>No results for "invoice"</EmptyTitle>
       <EmptyDescription>
@@ -269,7 +269,7 @@ function useEmptyExamples() {
             <Empty className="w-full min-h-60">
               <EmptyHeader>
                 <EmptyMedia variant="icon">
-                  <SearchIcon className="size-4 text-muted-foreground" />
+                  <SearchIcon className="size-4 text-neutral-500 dark:text-neutral-400" />
                 </EmptyMedia>
                 <EmptyTitle>No results for &quot;invoice&quot;</EmptyTitle>
                 <EmptyDescription>
@@ -296,7 +296,7 @@ function useEmptyExamples() {
         ),
         macroCode: `<div className="w-full max-w-md">
   <EmptyPreset
-    icon={<FileTextIcon className="size-4 text-muted-foreground" />}
+    icon={<FileTextIcon className="size-4 text-neutral-500 dark:text-neutral-400" />}
     title="No documents"
     description={
       <>
@@ -312,7 +312,7 @@ function useEmptyExamples() {
           <div className="w-full max-w-md">
             <EmptyPreset
               icon={
-                <FileTextIcon className="size-4 text-muted-foreground" />
+                <FileTextIcon className="size-4 text-neutral-500 dark:text-neutral-400" />
               }
               title="No documents"
               description={
@@ -330,7 +330,7 @@ function useEmptyExamples() {
   <Empty className="w-full min-h-60">
     <EmptyHeader>
       <EmptyMedia variant="icon">
-        <FileTextIcon className="size-4 text-muted-foreground" />
+        <FileTextIcon className="size-4 text-neutral-500 dark:text-neutral-400" />
       </EmptyMedia>
       <EmptyTitle>No documents</EmptyTitle>
       <EmptyDescription>
@@ -350,7 +350,7 @@ function useEmptyExamples() {
             <Empty className="w-full min-h-60">
               <EmptyHeader>
                 <EmptyMedia variant="icon">
-                  <FileTextIcon className="size-4 text-muted-foreground" />
+                  <FileTextIcon className="size-4 text-neutral-500 dark:text-neutral-400" />
                 </EmptyMedia>
                 <EmptyTitle>No documents</EmptyTitle>
                 <EmptyDescription>
@@ -377,7 +377,7 @@ function useEmptyExamples() {
   <Empty className="w-full min-h-60">
     <EmptyHeader>
       <EmptyMedia variant="icon">
-        <SearchIcon className="size-4 text-muted-foreground" />
+        <SearchIcon className="size-4 text-neutral-500 dark:text-neutral-400" />
       </EmptyMedia>
       <EmptyTitle>No results for "invoice"</EmptyTitle>
       <EmptyDescription>
@@ -396,7 +396,7 @@ function useEmptyExamples() {
             <Empty className="w-full min-h-60">
               <EmptyHeader>
                 <EmptyMedia variant="icon">
-                  <SearchIcon className="size-4 text-muted-foreground" />
+                  <SearchIcon className="size-4 text-neutral-500 dark:text-neutral-400" />
                 </EmptyMedia>
                 <EmptyTitle>No results for &quot;invoice&quot;</EmptyTitle>
                 <EmptyDescription>

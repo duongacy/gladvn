@@ -301,7 +301,7 @@ function useAlertExamples() {
       </Button>
     }
   >
-    <p className="text-sm mt-1 text-success/90">
+    <p className="text-sm mt-1 text-success-700 dark:text-success-400">
       Your invoice #1234 has been fully paid.
     </p>
   </AlertPreset>
@@ -324,7 +324,7 @@ function useAlertExamples() {
                 </Button>
               }
             >
-              <p className="text-sm mt-1 text-success/90">
+              <p className="text-sm mt-1 text-success-700 dark:text-success-400">
                 Your invoice #1234 has been fully paid.
               </p>
             </AlertPreset>
@@ -336,7 +336,7 @@ function useAlertExamples() {
       <AlertIcon render={<CheckCircle2 />} className="mt-0.5 shrink-0" />
       <div className="flex-1 space-y-0.5">
         <AlertTitle>Payment successful</AlertTitle>
-        <p className="text-sm mt-1 text-success/90">
+        <p className="text-sm mt-1 text-success-700 dark:text-success-400">
           Your invoice #1234 has been fully paid.
         </p>
       </div>
@@ -372,7 +372,7 @@ function useAlertExamples() {
                 />
                 <div className="flex-1 space-y-0.5">
                   <AlertTitle>Payment successful</AlertTitle>
-                  <p className="text-sm mt-1 text-success/90">
+                  <p className="text-sm mt-1 text-success-700 dark:text-success-400">
                     Your invoice #1234 has been fully paid.
                   </p>
                 </div>

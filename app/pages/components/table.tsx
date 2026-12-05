@@ -8,6 +8,14 @@ import {
   ShowcaseDocs,
 } from "~app/components/showcase";
 
+import { PlusIcon, SearchIcon } from "lucide-react";
+import { EmptyPreset } from "@/components/macro/empty-preset";
+import { PaginationPreset } from "@/components/macro/pagination-preset";
+import { TablePreset } from "@/components/macro/table-preset";
+import { Badge } from "@/components/micro/badge";
+import { Button } from "@/components/micro/button";
+import { Input } from "@/components/micro/input";
+import { Tabs, TabsList, TabsTrigger } from "@/components/micro/tabs";
 import {
   Table,
   TableBody,
@@ -35,9 +43,25 @@ const DUMMY_DATA = [
 function useTableExamples() {
   const t = useI18n();
   const [invoiceSort, setInvoiceSort] = useState<SortDirection>("asc");
+  const [statusTab, setStatusTab] = useState<string>("all");
+  const [searchQuery, setSearchQuery] = useState<string>("");
+  const [page, setPage] = useState<number>(1);
   const handleInvoiceSort = useCallback((dir: SortDirection) => {
     setInvoiceSort(dir);
   }, []);
+
+  const handleStatusTabChange = useCallback((next: string) => {
+    setStatusTab(next);
+    setPage(1);
+  }, []);
+
+  const handleSearchChange = useCallback(
+    (e: React.ChangeEvent<HTMLInputElement>) => {
+      setSearchQuery(e.target.value);
+      setPage(1);
+    },
+    [],
+  );
 
   const sortedData = [...DUMMY_DATA].sort((a, b) => {
     if (invoiceSort === "none") return 0;
@@ -45,8 +69,173 @@ function useTableExamples() {
     return invoiceSort === "asc" ? compare : -compare;
   });
 
+  const filteredData = sortedData.filter((item) => {
+    const matchesTab =
+      statusTab === "all" || item.status.toLowerCase() === statusTab;
+    const q = searchQuery.trim().toLowerCase();
+    const matchesSearch =
+      !q ||
+      item.id.toLowerCase().includes(q) ||
+      item.method.toLowerCase().includes(q);
+    return matchesTab && matchesSearch;
+  });
+
+  const renderStatusBadge = (status: string) => {
+    switch (status) {
+      case "Paid":
+        return <Badge variant="soft" color="success">Paid</Badge>;
+      case "Pending":
+        return <Badge variant="soft" color="warning">Pending</Badge>;
+      default:
+        return <Badge variant="soft" color="destructive">Unpaid</Badge>;
+    }
+  };
+
   return React.useMemo(
     () => [
+      {
+        title: t("TablePreset — Khung trang chuẩn", "TablePreset — Unified Page Shell"),
+        description: t(
+          "Khung bảng dữ liệu hoàn chỉnh gồm tiêu đề, tabs, thanh lọc, sticky header, overlay ScrollArea và phân trang cố định đáy.",
+          "Unified data table Page Shell with header, tabs, filter toolbar, sticky header, overlay ScrollArea, and anchored pagination.",
+        ),
+        macroCode: `<TablePreset
+  className="w-full h-[26rem]"
+  title="Invoices"
+  description="Manage recent billing statements and payment status."
+  action={
+    <Button size="sm">
+      <PlusIcon aria-hidden="true" />
+      New Invoice
+    </Button>
+  }
+  tabs={
+    <Tabs value={statusTab} onValueChange={handleStatusTabChange}>
+      <TabsList variant="line">
+        <TabsTrigger value="all">All</TabsTrigger>
+        <TabsTrigger value="paid">Paid</TabsTrigger>
+        <TabsTrigger value="pending">Pending</TabsTrigger>
+      </TabsList>
+    </Tabs>
+  }
+  filter={
+    <div className="flex items-center gap-2">
+      <Input
+        size="sm"
+        value={searchQuery}
+        onChange={handleSearchChange}
+        placeholder="Filter invoice or method..."
+        className="max-w-xs"
+      />
+    </div>
+  }
+  head={
+    <TableRow>
+      <TableHead className="w-28">Invoice</TableHead>
+      <TableHead>Status</TableHead>
+      <TableHead>Method</TableHead>
+      <TableHead className="text-right">Amount</TableHead>
+    </TableRow>
+  }
+  empty={
+    filteredData.length === 0 ? (
+      <EmptyPreset
+        icon={<SearchIcon className="size-4 text-neutral-500 dark:text-neutral-400" />}
+        title="No matching invoices"
+        description="Try adjusting your tab or search filter."
+      />
+    ) : undefined
+  }
+  pagination={
+    <PaginationPreset
+      currentPage={page}
+      totalPages={3}
+      onPageChange={setPage}
+      size="sm"
+    />
+  }
+>
+  {filteredData.map((item) => (
+    <TableRow key={item.id}>
+      <TableCell className="font-medium">{item.id}</TableCell>
+      <TableCell>{renderStatusBadge(item.status)}</TableCell>
+      <TableCell>{item.method}</TableCell>
+      <TableCell className="text-right font-mono tabular-nums">
+        {item.amount}
+      </TableCell>
+    </TableRow>
+  ))}
+</TablePreset>`,
+        macroPreview: (
+          <TablePreset
+            className="w-full h-[26rem]"
+            title="Invoices"
+            description="Manage recent billing statements and payment status."
+            action={
+              <Button size="sm">
+                <PlusIcon aria-hidden="true" />
+                New Invoice
+              </Button>
+            }
+            tabs={
+              <Tabs value={statusTab} onValueChange={handleStatusTabChange}>
+                <TabsList variant="line">
+                  <TabsTrigger value="all">All</TabsTrigger>
+                  <TabsTrigger value="paid">Paid</TabsTrigger>
+                  <TabsTrigger value="pending">Pending</TabsTrigger>
+                </TabsList>
+              </Tabs>
+            }
+            filter={
+              <div className="flex items-center gap-2">
+                <Input
+                  size="sm"
+                  value={searchQuery}
+                  onChange={handleSearchChange}
+                  placeholder="Filter invoice or method..."
+                  className="max-w-xs"
+                />
+              </div>
+            }
+            head={
+              <TableRow>
+                <TableHead className="w-28">Invoice</TableHead>
+                <TableHead>Status</TableHead>
+                <TableHead>Method</TableHead>
+                <TableHead className="text-right">Amount</TableHead>
+              </TableRow>
+            }
+            empty={
+              filteredData.length === 0 ? (
+                <EmptyPreset
+                  icon={<SearchIcon className="size-4 text-neutral-500 dark:text-neutral-400" />}
+                  title="No matching invoices"
+                  description="Try adjusting your tab or search filter."
+                />
+              ) : undefined
+            }
+            pagination={
+              <PaginationPreset
+                currentPage={page}
+                totalPages={3}
+                onPageChange={setPage}
+                size="sm"
+              />
+            }
+          >
+            {filteredData.map((item) => (
+              <TableRow key={item.id}>
+                <TableCell className="font-medium">{item.id}</TableCell>
+                <TableCell>{renderStatusBadge(item.status)}</TableCell>
+                <TableCell>{item.method}</TableCell>
+                <TableCell className="text-right font-mono tabular-nums">
+                  {item.amount}
+                </TableCell>
+              </TableRow>
+            ))}
+          </TablePreset>
+        ),
+      },
       {
         title: "Default",
         description: t(
@@ -201,7 +390,18 @@ return (
         ),
       },
     ],
-    [t, invoiceSort, sortedData, handleInvoiceSort],
+    [
+      t,
+      invoiceSort,
+      sortedData,
+      filteredData,
+      statusTab,
+      searchQuery,
+      page,
+      handleInvoiceSort,
+      handleStatusTabChange,
+      handleSearchChange,
+    ],
   );
 }
 

@@ -120,7 +120,7 @@ function useAvatarExamples() {
       <AvatarFallback>CN</AvatarFallback>
       <AvatarBadge className="absolute z-10 right-0 bottom-0 bg-green-500" />
     </Avatar>
-    <span className="text-xs text-muted-foreground">Online</span>
+    <span className="text-xs text-neutral-500 dark:text-neutral-400">Online</span>
   </div>
   <div className="flex flex-col items-center gap-2">
     <Avatar>
@@ -131,7 +131,7 @@ function useAvatarExamples() {
       <AvatarFallback>VC</AvatarFallback>
       <AvatarBadge className="absolute z-10 right-0 top-0 bg-red-500" />
     </Avatar>
-    <span className="text-xs text-muted-foreground">Notification</span>
+    <span className="text-xs text-neutral-500 dark:text-neutral-400">Notification</span>
   </div>
 </div>`,
         microPreview: (
@@ -145,7 +145,7 @@ function useAvatarExamples() {
                 <AvatarFallback>CN</AvatarFallback>
                 <AvatarBadge className="absolute z-10 right-0 bottom-0 bg-green-500" />
               </Avatar>
-              <span className="text-xs text-muted-foreground">Online</span>
+              <span className="text-xs text-neutral-500 dark:text-neutral-400">Online</span>
             </div>
             <div className="flex flex-col items-center gap-2">
               <Avatar size={globalSize}>
@@ -156,7 +156,7 @@ function useAvatarExamples() {
                 <AvatarFallback>VC</AvatarFallback>
                 <AvatarBadge className="absolute z-10 right-0 top-0 bg-red-500" />
               </Avatar>
-              <span className="text-xs text-muted-foreground">
+              <span className="text-xs text-neutral-500 dark:text-neutral-400">
                 Notification
               </span>
             </div>

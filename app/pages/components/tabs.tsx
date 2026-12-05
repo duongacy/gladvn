@@ -30,9 +30,9 @@ function useTabsExamples() {
       value: "account",
       title: "Account",
       content: (
-        <div className="rounded-xl border border-border bg-card p-4 mt-2">
+        <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-4 mt-2">
           <h4 className="font-medium">Account</h4>
-          <p className="text-sm text-muted-foreground">
+          <p className="text-sm text-neutral-500 dark:text-neutral-400">
             Account settings here.
           </p>
         </div>
@@ -42,9 +42,9 @@ function useTabsExamples() {
       value: "password",
       title: "Password",
       content: (
-        <div className="rounded-xl border border-border bg-card p-4 mt-2">
+        <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-4 mt-2">
           <h4 className="font-medium">Password</h4>
-          <p className="text-sm text-muted-foreground">
+          <p className="text-sm text-neutral-500 dark:text-neutral-400">
             Change your password here.
           </p>
         </div>
@@ -61,9 +61,9 @@ function useTabsExamples() {
                 value: "account",
                 title: "Account",
                 content: (
-                  <div className="rounded-xl border border-border bg-card p-4 mt-2">
+                  <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-4 mt-2">
                     <h4 className="font-medium">Account</h4>
-                    <p className="text-sm text-muted-foreground">
+                    <p className="text-sm text-neutral-500 dark:text-neutral-400">
                       Account settings here.
                     </p>
                   </div>
@@ -73,9 +73,9 @@ function useTabsExamples() {
                 value: "password",
                 title: "Password",
                 content: (
-                  <div className="rounded-xl border border-border bg-card p-4 mt-2">
+                  <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-4 mt-2">
                     <h4 className="font-medium">Password</h4>
-                    <p className="text-sm text-muted-foreground">
+                    <p className="text-sm text-neutral-500 dark:text-neutral-400">
                       Change your password here.
                     </p>
                   </div>
@@ -90,17 +90,17 @@ function useTabsExamples() {
     <TabsTrigger value="password">Password</TabsTrigger>
   </TabsList>
   <TabsContent value="account">
-    <div className="rounded-xl border border-border bg-card p-4 mt-2">
+    <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-4 mt-2">
       <h4 className="font-medium">Account</h4>
-      <p className="text-sm text-muted-foreground">
+      <p className="text-sm text-neutral-500 dark:text-neutral-400">
         Make changes to your account here.
       </p>
     </div>
   </TabsContent>
   <TabsContent value="password">
-    <div className="rounded-xl border border-border bg-card p-4 mt-2">
+    <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-4 mt-2">
       <h4 className="font-medium">Password</h4>
-      <p className="text-sm text-muted-foreground">
+      <p className="text-sm text-neutral-500 dark:text-neutral-400">
         Change your password here.
       </p>
     </div>
@@ -113,17 +113,17 @@ function useTabsExamples() {
               <TabsTrigger value="password">Password</TabsTrigger>
             </TabsList>
             <TabsContent value="account">
-              <div className="rounded-xl border border-border bg-card p-4 mt-2">
+              <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-4 mt-2">
                 <h4 className="font-medium">Account</h4>
-                <p className="text-sm text-muted-foreground">
+                <p className="text-sm text-neutral-500 dark:text-neutral-400">
                   Make changes to your account here.
                 </p>
               </div>
             </TabsContent>
             <TabsContent value="password">
-              <div className="rounded-xl border border-border bg-card p-4 mt-2">
+              <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-4 mt-2">
                 <h4 className="font-medium">Password</h4>
-                <p className="text-sm text-muted-foreground">
+                <p className="text-sm text-neutral-500 dark:text-neutral-400">
                   Change your password here.
                 </p>
               </div>
@@ -145,9 +145,9 @@ function useTabsExamples() {
       value: "general",
       title: "General",
       content: (
-        <div className="rounded-xl border border-border bg-card p-4 mt-2">
+        <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-4 mt-2">
           <h4 className="font-medium">General</h4>
-          <p className="text-sm text-muted-foreground">
+          <p className="text-sm text-neutral-500 dark:text-neutral-400">
             General settings.
           </p>
         </div>
@@ -170,9 +170,9 @@ function useTabsExamples() {
                 value: "general",
                 title: "General",
                 content: (
-                  <div className="rounded-xl border border-border bg-card p-4 mt-2">
+                  <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-4 mt-2">
                     <h4 className="font-medium">General</h4>
-                    <p className="text-sm text-muted-foreground">
+                    <p className="text-sm text-neutral-500 dark:text-neutral-400">
                       General settings.
                     </p>
                   </div>
@@ -198,7 +198,7 @@ function useTabsExamples() {
   <TabsPreset
     defaultValue="overview"
     variant="line"
-    listClassName="w-full justify-start border-b border-b-border rounded-none px-0"
+    listClassName="w-full justify-start border-b border-b-neutral-200 dark:border-b-neutral-800 rounded-none px-0"
     className="w-full"
     items={[
       {
@@ -207,7 +207,7 @@ function useTabsExamples() {
         content: (
           <div className="pt-4">
             <h4 className="font-medium">Overview</h4>
-            <p className="text-sm text-muted-foreground">
+            <p className="text-sm text-neutral-500 dark:text-neutral-400">
               High-level project statistics and activity
               feed.
             </p>
@@ -220,7 +220,7 @@ function useTabsExamples() {
         content: (
           <div className="pt-4">
             <h4 className="font-medium">Analytics</h4>
-            <p className="text-sm text-muted-foreground">
+            <p className="text-sm text-neutral-500 dark:text-neutral-400">
               Charts and data visualizations.
             </p>
           </div>
@@ -232,7 +232,7 @@ function useTabsExamples() {
         content: (
           <div className="pt-4">
             <h4 className="font-medium">Reports</h4>
-            <p className="text-sm text-muted-foreground">
+            <p className="text-sm text-neutral-500 dark:text-neutral-400">
               Generated reports and exports.
             </p>
           </div>
@@ -246,7 +246,7 @@ function useTabsExamples() {
             <TabsPreset
               defaultValue="overview"
               variant="line"
-              listClassName="w-full justify-start border-b border-b-border rounded-none px-0"
+              listClassName="w-full justify-start border-b border-b-neutral-200 dark:border-b-neutral-800 rounded-none px-0"
               className="w-full"
               items={[
                 {
@@ -255,7 +255,7 @@ function useTabsExamples() {
                   content: (
                     <div className="pt-4">
                       <h4 className="font-medium">Overview</h4>
-                      <p className="text-sm text-muted-foreground">
+                      <p className="text-sm text-neutral-500 dark:text-neutral-400">
                         High-level project statistics and activity feed.
                       </p>
                     </div>
@@ -267,7 +267,7 @@ function useTabsExamples() {
                   content: (
                     <div className="pt-4">
                       <h4 className="font-medium">Analytics</h4>
-                      <p className="text-sm text-muted-foreground">
+                      <p className="text-sm text-neutral-500 dark:text-neutral-400">
                         Charts and data visualizations.
                       </p>
                     </div>
@@ -279,7 +279,7 @@ function useTabsExamples() {
                   content: (
                     <div className="pt-4">
                       <h4 className="font-medium">Reports</h4>
-                      <p className="text-sm text-muted-foreground">
+                      <p className="text-sm text-neutral-500 dark:text-neutral-400">
                         Generated reports and exports.
                       </p>
                     </div>
@@ -292,7 +292,7 @@ function useTabsExamples() {
         microCode: `<Tabs defaultValue="music" className="w-full max-w-lg">
   <TabsList
     variant="line"
-    className="w-full justify-start border-b border-b-border rounded-none px-0"
+    className="w-full justify-start border-b border-b-neutral-200 dark:border-b-neutral-800 rounded-none px-0"
   >
     <TabsTrigger value="music">Music</TabsTrigger>
     <TabsTrigger value="podcasts">Podcasts</TabsTrigger>
@@ -301,7 +301,7 @@ function useTabsExamples() {
   <TabsContent value="music">
     <div className="pt-4">
       <h4 className="font-medium">Music Library</h4>
-      <p className="text-sm text-muted-foreground">
+      <p className="text-sm text-neutral-500 dark:text-neutral-400">
         Your top played songs and albums.
       </p>
     </div>
@@ -309,7 +309,7 @@ function useTabsExamples() {
   <TabsContent value="podcasts">
     <div className="pt-4">
       <h4 className="font-medium">Podcasts</h4>
-      <p className="text-sm text-muted-foreground">
+      <p className="text-sm text-neutral-500 dark:text-neutral-400">
         Episodes from your subscriptions.
       </p>
     </div>
@@ -317,7 +317,7 @@ function useTabsExamples() {
   <TabsContent value="live">
     <div className="pt-4">
       <h4 className="font-medium">Live Radio</h4>
-      <p className="text-sm text-muted-foreground">
+      <p className="text-sm text-neutral-500 dark:text-neutral-400">
         Tune in to live broadcasts.
       </p>
     </div>
@@ -327,7 +327,7 @@ function useTabsExamples() {
           <Tabs defaultValue="music" className="w-full max-w-lg">
             <TabsList
               variant="line"
-              className="w-full justify-start border-b border-b-border rounded-none px-0"
+              className="w-full justify-start border-b border-b-neutral-200 dark:border-b-neutral-800 rounded-none px-0"
             >
               <TabsTrigger value="music">Music</TabsTrigger>
               <TabsTrigger value="podcasts">Podcasts</TabsTrigger>
@@ -336,7 +336,7 @@ function useTabsExamples() {
             <TabsContent value="music">
               <div className="pt-4">
                 <h4 className="font-medium">Music Library</h4>
-                <p className="text-sm text-muted-foreground">
+                <p className="text-sm text-neutral-500 dark:text-neutral-400">
                   Your top played songs and albums.
                 </p>
               </div>
@@ -344,7 +344,7 @@ function useTabsExamples() {
             <TabsContent value="podcasts">
               <div className="pt-4">
                 <h4 className="font-medium">Podcasts</h4>
-                <p className="text-sm text-muted-foreground">
+                <p className="text-sm text-neutral-500 dark:text-neutral-400">
                   Episodes from your subscriptions.
                 </p>
               </div>
@@ -352,7 +352,7 @@ function useTabsExamples() {
             <TabsContent value="live">
               <div className="pt-4">
                 <h4 className="font-medium">Live Radio</h4>
-                <p className="text-sm text-muted-foreground">
+                <p className="text-sm text-neutral-500 dark:text-neutral-400">
                   Tune in to live broadcasts.
                 </p>
               </div>
@@ -375,13 +375,13 @@ function useTabsExamples() {
         value: "login",
         title: "Login",
         content: (
-          <div className="rounded-xl border border-border bg-card p-6 mt-2 flex flex-col gap-4">
+          <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-6 mt-2 flex flex-col gap-4">
             <div className="text-lg font-semibold">
               Welcome Back
             </div>
-            <div className="h-10 w-full bg-muted rounded-md" />
-            <div className="h-10 w-full bg-muted rounded-md" />
-            <button className="bg-primary text-primary-foreground h-10 rounded-md text-sm font-medium">
+            <div className="h-10 w-full bg-neutral-100 dark:bg-neutral-800 rounded-md" />
+            <div className="h-10 w-full bg-neutral-100 dark:bg-neutral-800 rounded-md" />
+            <button className="bg-primary-600 text-white h-10 rounded-md text-sm font-medium">
               Sign In
             </button>
           </div>
@@ -391,14 +391,14 @@ function useTabsExamples() {
         value: "register",
         title: "Register",
         content: (
-          <div className="rounded-xl border border-border bg-card p-6 mt-2 flex flex-col gap-4">
+          <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-6 mt-2 flex flex-col gap-4">
             <div className="text-lg font-semibold">
               Create Account
             </div>
-            <div className="h-10 w-full bg-muted rounded-md" />
-            <div className="h-10 w-full bg-muted rounded-md" />
-            <div className="h-10 w-full bg-muted rounded-md" />
-            <button className="bg-primary text-primary-foreground h-10 rounded-md text-sm font-medium">
+            <div className="h-10 w-full bg-neutral-100 dark:bg-neutral-800 rounded-md" />
+            <div className="h-10 w-full bg-neutral-100 dark:bg-neutral-800 rounded-md" />
+            <div className="h-10 w-full bg-neutral-100 dark:bg-neutral-800 rounded-md" />
+            <button className="bg-primary-600 text-white h-10 rounded-md text-sm font-medium">
               Sign Up
             </button>
           </div>
@@ -417,13 +417,13 @@ function useTabsExamples() {
                   value: "login",
                   title: "Login",
                   content: (
-                    <div className="rounded-xl border border-border bg-card p-6 mt-2 flex flex-col gap-4">
+                    <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-6 mt-2 flex flex-col gap-4">
                       <div className="text-lg font-semibold">
                         Welcome Back
                       </div>
-                      <div className="h-10 w-full bg-muted rounded-md" />
-                      <div className="h-10 w-full bg-muted rounded-md" />
-                      <button className="bg-primary text-primary-foreground h-10 rounded-md text-sm font-medium">
+                      <div className="h-10 w-full bg-neutral-100 dark:bg-neutral-800 rounded-md" />
+                      <div className="h-10 w-full bg-neutral-100 dark:bg-neutral-800 rounded-md" />
+                      <button className="bg-primary-600 text-white h-10 rounded-md text-sm font-medium">
                         Sign In
                       </button>
                     </div>
@@ -433,14 +433,14 @@ function useTabsExamples() {
                   value: "register",
                   title: "Register",
                   content: (
-                    <div className="rounded-xl border border-border bg-card p-6 mt-2 flex flex-col gap-4">
+                    <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-6 mt-2 flex flex-col gap-4">
                       <div className="text-lg font-semibold">
                         Create Account
                       </div>
-                      <div className="h-10 w-full bg-muted rounded-md" />
-                      <div className="h-10 w-full bg-muted rounded-md" />
-                      <div className="h-10 w-full bg-muted rounded-md" />
-                      <button className="bg-primary text-primary-foreground h-10 rounded-md text-sm font-medium">
+                      <div className="h-10 w-full bg-neutral-100 dark:bg-neutral-800 rounded-md" />
+                      <div className="h-10 w-full bg-neutral-100 dark:bg-neutral-800 rounded-md" />
+                      <div className="h-10 w-full bg-neutral-100 dark:bg-neutral-800 rounded-md" />
+                      <button className="bg-primary-600 text-white h-10 rounded-md text-sm font-medium">
                         Sign Up
                       </button>
                     </div>
@@ -469,17 +469,17 @@ function useTabsExamples() {
     </TabsTrigger>
   </TabsList>
   <TabsContent value="profile">
-    <div className="rounded-xl border border-border bg-card p-4 mt-2">
+    <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-4 mt-2">
       <h4 className="font-medium">Profile</h4>
-      <p className="text-sm text-muted-foreground">
+      <p className="text-sm text-neutral-500 dark:text-neutral-400">
         Update your name, avatar and bio.
       </p>
     </div>
   </TabsContent>
   <TabsContent value="notifications">
-    <div className="rounded-xl border border-border bg-card p-4 mt-2">
+    <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-4 mt-2">
       <h4 className="font-medium">Notifications</h4>
-      <p className="text-sm text-muted-foreground">
+      <p className="text-sm text-neutral-500 dark:text-neutral-400">
         Choose what notifications you receive.
       </p>
     </div>
@@ -498,17 +498,17 @@ function useTabsExamples() {
               </TabsTrigger>
             </TabsList>
             <TabsContent value="profile">
-              <div className="rounded-xl border border-border bg-card p-4 mt-2">
+              <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-4 mt-2">
                 <h4 className="font-medium">Profile</h4>
-                <p className="text-sm text-muted-foreground">
+                <p className="text-sm text-neutral-500 dark:text-neutral-400">
                   Update your name, avatar and bio.
                 </p>
               </div>
             </TabsContent>
             <TabsContent value="notifications">
-              <div className="rounded-xl border border-border bg-card p-4 mt-2">
+              <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-4 mt-2">
                 <h4 className="font-medium">Notifications</h4>
-                <p className="text-sm text-muted-foreground">
+                <p className="text-sm text-neutral-500 dark:text-neutral-400">
                   Choose what notifications you receive.
                 </p>
               </div>
@@ -542,26 +542,26 @@ function useTabsExamples() {
     </TabsTrigger>
   </TabsList>
   <TabsContent value="profile">
-    <div className="rounded-xl border border-border bg-card p-4">
+    <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-4">
       <h4 className="font-medium">Profile</h4>
-      <p className="text-sm text-muted-foreground">
+      <p className="text-sm text-neutral-500 dark:text-neutral-400">
         Update your personal information and manage your
         public profile.
       </p>
     </div>
   </TabsContent>
   <TabsContent value="notifications">
-    <div className="rounded-xl border border-border bg-card p-4">
+    <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-4">
       <h4 className="font-medium">Notifications</h4>
-      <p className="text-sm text-muted-foreground">
+      <p className="text-sm text-neutral-500 dark:text-neutral-400">
         Choose what notifications you receive and how.
       </p>
     </div>
   </TabsContent>
   <TabsContent value="billing">
-    <div className="rounded-xl border border-border bg-card p-4">
+    <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-4">
       <h4 className="font-medium">Billing</h4>
-      <p className="text-sm text-muted-foreground">
+      <p className="text-sm text-neutral-500 dark:text-neutral-400">
         Manage your subscription and payment methods.
       </p>
     </div>
@@ -588,26 +588,26 @@ function useTabsExamples() {
               </TabsTrigger>
             </TabsList>
             <TabsContent value="profile">
-              <div className="rounded-xl border border-border bg-card p-4">
+              <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-4">
                 <h4 className="font-medium">Profile</h4>
-                <p className="text-sm text-muted-foreground">
+                <p className="text-sm text-neutral-500 dark:text-neutral-400">
                   Update your personal information and manage your public
                   profile.
                 </p>
               </div>
             </TabsContent>
             <TabsContent value="notifications">
-              <div className="rounded-xl border border-border bg-card p-4">
+              <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-4">
                 <h4 className="font-medium">Notifications</h4>
-                <p className="text-sm text-muted-foreground">
+                <p className="text-sm text-neutral-500 dark:text-neutral-400">
                   Choose what notifications you receive and how.
                 </p>
               </div>
             </TabsContent>
             <TabsContent value="billing">
-              <div className="rounded-xl border border-border bg-card p-4">
+              <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-4">
                 <h4 className="font-medium">Billing</h4>
-                <p className="text-sm text-muted-foreground">
+                <p className="text-sm text-neutral-500 dark:text-neutral-400">
                   Manage your subscription and payment methods.
                 </p>
               </div>

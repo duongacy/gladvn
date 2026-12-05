@@ -17,7 +17,7 @@ function SingleDatePreview({ globalSize }: { globalSize: Size }) {
     new Date(2026, 5, 10),
   );
   return (
-    <div className="border border-border rounded-xl inline-block bg-card p-3">
+    <div className="border border-neutral-200 dark:border-neutral-800 rounded-xl inline-block bg-white dark:bg-neutral-900 p-3">
       <Calendar
         size={globalSize}
         mode="single"
@@ -49,7 +49,7 @@ function DateRangePreview({ globalSize }: { globalSize: Size }) {
     to: new Date(2026, 5, 25),
   });
   return (
-    <div className="border border-border rounded-xl inline-block bg-card p-3">
+    <div className="border border-neutral-200 dark:border-neutral-800 rounded-xl inline-block bg-white dark:bg-neutral-900 p-3">
       <Calendar
         size={globalSize}
         mode="range"
@@ -83,7 +83,7 @@ function MultipleDatesPreview({ globalSize }: { globalSize: Size }) {
     new Date(2026, 5, 20),
   ]);
   return (
-    <div className="border border-border rounded-xl inline-block bg-card p-3">
+    <div className="border border-neutral-200 dark:border-neutral-800 rounded-xl inline-block bg-white dark:bg-neutral-900 p-3">
       <Calendar
         size={globalSize}
         mode="multiple"
@@ -102,7 +102,7 @@ function DisabledDatesPreview({ globalSize }: { globalSize: Size }) {
     [],
   );
   return (
-    <div className="border border-border rounded-xl inline-block bg-card p-3">
+    <div className="border border-neutral-200 dark:border-neutral-800 rounded-xl inline-block bg-white dark:bg-neutral-900 p-3">
       <Calendar
         size={globalSize}
         mode="single"
@@ -120,7 +120,7 @@ function TwoMonthsPreview({ globalSize }: { globalSize: Size }) {
     to: new Date(2026, 5, 25),
   });
   return (
-    <div className="border border-border rounded-xl inline-block bg-card p-3 overflow-x-auto max-w-full">
+    <div className="border border-neutral-200 dark:border-neutral-800 rounded-xl inline-block bg-white dark:bg-neutral-900 p-3 overflow-x-auto max-w-full">
       <Calendar
         size={globalSize}
         mode="range"
@@ -136,7 +136,7 @@ function TwoMonthsPreview({ globalSize }: { globalSize: Size }) {
 
 function NavigationPreview({ globalSize }: { globalSize: Size }) {
   return (
-    <div className="border border-border rounded-xl inline-block bg-card p-3">
+    <div className="border border-neutral-200 dark:border-neutral-800 rounded-xl inline-block bg-white dark:bg-neutral-900 p-3">
       <Calendar
         size={globalSize}
         mode="single"
@@ -246,7 +246,7 @@ function useCalendarExamples() {
         macroPreview: <SingleDateMacroPreview globalSize={globalSize} />,
         microCode: `const [date, setDate] = React.useState<Date | undefined>(new Date())
 
-<div className="border border-border rounded-xl inline-block bg-card p-3">
+<div className="border border-neutral-200 dark:border-neutral-800 rounded-xl inline-block bg-white dark:bg-neutral-900 p-3">
   <Calendar
     mode="single"
     selected={date}
@@ -276,7 +276,7 @@ function useCalendarExamples() {
   to: new Date(2026, 5, 25)
 })
 
-<div className="border border-border rounded-xl inline-block bg-card p-3">
+<div className="border border-neutral-200 dark:border-neutral-800 rounded-xl inline-block bg-white dark:bg-neutral-900 p-3">
   <Calendar
     mode="range"
     selected={date}
@@ -316,7 +316,7 @@ function useCalendarExamples() {
             <RangeDropdownMacroPreview globalSize={globalSize} />
           </div>
         ),
-        microCode: `<div className="border border-border rounded-xl inline-block bg-card p-3">
+        microCode: `<div className="border border-neutral-200 dark:border-neutral-800 rounded-xl inline-block bg-white dark:bg-neutral-900 p-3">
   <Calendar
     mode="single"
     captionLayout="dropdown"
@@ -333,7 +333,7 @@ function useCalendarExamples() {
         ),
         microCode: `const [dates, setDates] = React.useState<Date[] | undefined>([])
 
-<div className="border border-border rounded-xl inline-block bg-card p-3">
+<div className="border border-neutral-200 dark:border-neutral-800 rounded-xl inline-block bg-white dark:bg-neutral-900 p-3">
   <Calendar
     mode="multiple"
     selected={dates}
@@ -349,7 +349,7 @@ function useCalendarExamples() {
           "Vô hiệu hóa việc chọn các ngày trong quá khứ.",
           "Disable date selection (e.g., past dates).",
         ),
-        microCode: `<div className="border border-border rounded-xl inline-block bg-card p-3">
+        microCode: `<div className="border border-neutral-200 dark:border-neutral-800 rounded-xl inline-block bg-white dark:bg-neutral-900 p-3">
   <Calendar
     mode="single"
     disabled={(date) => date < new Date()}
@@ -364,7 +364,7 @@ function useCalendarExamples() {
           "Hiển thị 2 tháng liền kề, thường dùng khi chọn khoảng thời gian.",
           "Displays 2 adjacent months (numberOfMonths=2), typically used for Date Range.",
         ),
-        microCode: `<div className="border border-border rounded-xl inline-block bg-card p-3 overflow-x-auto max-w-full">
+        microCode: `<div className="border border-neutral-200 dark:border-neutral-800 rounded-xl inline-block bg-white dark:bg-neutral-900 p-3 overflow-x-auto max-w-full">
   <Calendar
     mode="range"
     selected={date}

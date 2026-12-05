@@ -1,5 +1,6 @@
 import React from "react";
 
+import { GlobeIcon } from "lucide-react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, useForm } from "react-hook-form";
 import * as z from "zod";
@@ -340,7 +341,7 @@ function useSelectExamples() {
   label={
     <span className="flex items-center gap-2">
       Country of Residence
-      <span className="text-destructive">*</span>
+      <span className="text-destructive-600 dark:text-destructive-400">*</span>
     </span>
   }
   description="This info is used for tax purposes and must match the billing address."
@@ -357,7 +358,7 @@ function useSelectExamples() {
             label={
               <span className="flex items-center gap-2">
                 Country of Residence
-                <span className="text-destructive">*</span>
+                <span className="text-destructive-600 dark:text-destructive-400">*</span>
               </span>
             }
             description="This info is used for tax purposes and must match the billing address."
@@ -444,6 +445,58 @@ function useSelectExamples() {
               </Select>
             </FieldContent>
           </Field>
+        ),
+      },
+      {
+        title: t("Với Prefix & Tùy chọn dài", "With Prefix & Long Options"),
+        description: t(
+          "Hỗ trợ prefix (icon/label) bên trong trigger và tự động co giãn/cắt chữ đẹp cho nội dung dài.",
+          "Supports a trigger prefix icon and gracefully truncates long selected values while sizing the popup.",
+        ),
+        macroCode: `<SelectPreset
+  className="w-full max-w-xs"
+  label="Distribution Region"
+  placeholder="Select region..."
+  prefix={<GlobeIcon className="size-4 text-neutral-500 dark:text-neutral-400" />}
+  defaultValue="ap-southeast-1"
+  options={[
+    {
+      value: "ap-southeast-1",
+      label: "Asia Pacific (Singapore) — Primary Production Cluster ap-southeast-1",
+    },
+    {
+      value: "eu-central-1",
+      label: "Europe (Frankfurt) — Secondary Failover Cluster eu-central-1",
+    },
+    {
+      value: "us-east-1",
+      label: "US East (N. Virginia) — Analytics Warehouse us-east-1",
+    },
+  ]}
+/>`,
+        macroPreview: (
+          <SelectPreset
+            className="w-full max-w-xs"
+            size={globalSize}
+            label="Distribution Region"
+            placeholder="Select region..."
+            prefix={<GlobeIcon className="size-4 text-neutral-500 dark:text-neutral-400" />}
+            defaultValue="ap-southeast-1"
+            options={[
+              {
+                value: "ap-southeast-1",
+                label: "Asia Pacific (Singapore) — Primary Production Cluster ap-southeast-1",
+              },
+              {
+                value: "eu-central-1",
+                label: "Europe (Frankfurt) — Secondary Failover Cluster eu-central-1",
+              },
+              {
+                value: "us-east-1",
+                label: "US East (N. Virginia) — Analytics Warehouse us-east-1",
+              },
+            ]}
+          />
         ),
       },
       {

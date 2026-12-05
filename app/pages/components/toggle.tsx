@@ -49,8 +49,8 @@ function useToggleExamples() {
       {
         title: "Outline",
         description: t(
-          'variant="outline" thêm viền border-input xung quanh toggle.',
-          'variant="outline" adds a border-input around the toggle.'
+          'variant="outline" thêm viền neutral-300 / dark:neutral-700 xung quanh toggle.',
+          'variant="outline" adds an explicit neutral border around the toggle.'
         ),
         microCode: `<div className="flex gap-2">
   <Toggle variant="outline" aria-label="Toggle italic">

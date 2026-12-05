@@ -122,7 +122,7 @@ function useCommandExamples() {
           "Bảng lệnh có thể tìm kiếm với các mục được nhóm.",
           "Searchable command palette with grouped items.",
         ),
-        microCode: `<Command size={globalSize} className="border border-border rounded-xl shadow-sm overflow-hidden bg-background w-full max-w-md">
+        microCode: `<Command size={globalSize} className="border border-neutral-200 dark:border-neutral-800 rounded-xl overflow-hidden bg-white dark:bg-neutral-900 w-full max-w-md">
   <CommandInput placeholder="Type a command or search..." />
   <CommandList>
     <CommandEmpty>No results found.</CommandEmpty>
@@ -163,7 +163,7 @@ function useCommandExamples() {
         microPreview: (
           <Command
             size={globalSize}
-            className="border border-border rounded-xl shadow-sm overflow-hidden bg-background w-full max-w-md"
+            className="border border-neutral-200 dark:border-neutral-800 rounded-xl overflow-hidden bg-white dark:bg-neutral-900 w-full max-w-md"
           >
             <CommandInput placeholder="Type a command or search..." />
             <CommandList>
@@ -242,7 +242,7 @@ function useCommandExamples() {
           "Nhóm duy nhất không có tiêu đề.",
           "A single group without a heading.",
         ),
-        microCode: `<Command size={globalSize} className="border border-border rounded-xl shadow-sm overflow-hidden bg-background w-full max-w-md">
+        microCode: `<Command size={globalSize} className="border border-neutral-200 dark:border-neutral-800 rounded-xl overflow-hidden bg-white dark:bg-neutral-900 w-full max-w-md">
   <CommandInput placeholder="Search actions..." />
   <CommandList>
     <CommandEmpty>No actions found.</CommandEmpty>
@@ -269,7 +269,7 @@ function useCommandExamples() {
         microPreview: (
           <Command
             size={globalSize}
-            className="border border-border rounded-xl shadow-sm overflow-hidden bg-background w-full max-w-md"
+            className="border border-neutral-200 dark:border-neutral-800 rounded-xl overflow-hidden bg-white dark:bg-neutral-900 w-full max-w-md"
           >
             <CommandInput placeholder="Search actions..." />
             <CommandList>

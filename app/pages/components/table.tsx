@@ -130,12 +130,14 @@ function useTableExamples() {
     </div>
   }
   head={
-    <TableRow>
-      <TableHead className="w-28">Invoice</TableHead>
-      <TableHead>Status</TableHead>
-      <TableHead>Method</TableHead>
-      <TableHead className="text-right">Amount</TableHead>
-    </TableRow>
+    <TableHeader>
+      <TableRow>
+        <TableHead className="w-28">Invoice</TableHead>
+        <TableHead>Status</TableHead>
+        <TableHead>Method</TableHead>
+        <TableHead className="text-right">Amount</TableHead>
+      </TableRow>
+    </TableHeader>
   }
   empty={
     filteredData.length === 0 ? (
@@ -155,16 +157,18 @@ function useTableExamples() {
     />
   }
 >
-  {filteredData.map((item) => (
-    <TableRow key={item.id}>
-      <TableCell className="font-medium">{item.id}</TableCell>
-      <TableCell>{renderStatusBadge(item.status)}</TableCell>
-      <TableCell>{item.method}</TableCell>
-      <TableCell className="text-right font-mono tabular-nums">
-        {item.amount}
-      </TableCell>
-    </TableRow>
-  ))}
+  <TableBody>
+    {filteredData.map((item) => (
+      <TableRow key={item.id}>
+        <TableCell className="font-medium">{item.id}</TableCell>
+        <TableCell>{renderStatusBadge(item.status)}</TableCell>
+        <TableCell>{item.method}</TableCell>
+        <TableCell className="text-right font-mono tabular-nums">
+          {item.amount}
+        </TableCell>
+      </TableRow>
+    ))}
+  </TableBody>
 </TablePreset>`,
         macroPreview: (
           <TablePreset
@@ -198,12 +202,14 @@ function useTableExamples() {
               </div>
             }
             head={
-              <TableRow>
-                <TableHead className="w-28">Invoice</TableHead>
-                <TableHead>Status</TableHead>
-                <TableHead>Method</TableHead>
-                <TableHead className="text-right">Amount</TableHead>
-              </TableRow>
+              <TableHeader>
+                <TableRow>
+                  <TableHead className="w-28">Invoice</TableHead>
+                  <TableHead>Status</TableHead>
+                  <TableHead>Method</TableHead>
+                  <TableHead className="text-right">Amount</TableHead>
+                </TableRow>
+              </TableHeader>
             }
             empty={
               filteredData.length === 0 ? (
@@ -223,16 +229,18 @@ function useTableExamples() {
               />
             }
           >
-            {filteredData.map((item) => (
-              <TableRow key={item.id}>
-                <TableCell className="font-medium">{item.id}</TableCell>
-                <TableCell>{renderStatusBadge(item.status)}</TableCell>
-                <TableCell>{item.method}</TableCell>
-                <TableCell className="text-right font-mono tabular-nums">
-                  {item.amount}
-                </TableCell>
-              </TableRow>
-            ))}
+            <TableBody>
+              {filteredData.map((item) => (
+                <TableRow key={item.id}>
+                  <TableCell className="font-medium">{item.id}</TableCell>
+                  <TableCell>{renderStatusBadge(item.status)}</TableCell>
+                  <TableCell>{item.method}</TableCell>
+                  <TableCell className="text-right font-mono tabular-nums">
+                    {item.amount}
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
           </TablePreset>
         ),
       },

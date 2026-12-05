@@ -1,10 +1,3 @@
-/**
- * ✅ AUDITED & REFACTORED
- * - Self-contained: no imports from @/components/micro/*
- * - InputGroupButton, InputGroupInput, InputGroupTextarea render native HTML
- * - Zero-Specificity Contextual Sizing Architecture
- * - Defensive Context Pattern
- */
 "use client";
 
 import * as React from "react";
@@ -12,10 +5,6 @@ import * as React from "react";
 import { type VariantProps, cva } from "class-variance-authority";
 
 import { cn } from "../../lib/utils";
-
-// ---------------------------------------------------------------------------
-// Defensive Context
-// ---------------------------------------------------------------------------
 
 const InputGroupContext = React.createContext(false);
 
@@ -28,35 +17,26 @@ function useInputGroupContext(componentName: string) {
   }
 }
 
-// ---------------------------------------------------------------------------
-// InputGroup Root
-// ---------------------------------------------------------------------------
-
 const inputGroupVariants = cva(
   [
-    "group/input-group relative flex min-w-0 items-center overflow-hidden rounded-lg border border-input transition-colors outline-none",
-
-    "has-disabled:bg-input/50 has-disabled:opacity-50 has-disabled:cursor-not-allowed dark:has-disabled:bg-input/80",
-
-    "has-[[data-slot=input-group-control]:focus-visible]:border-ring",
+    "group/input-group relative flex min-w-0 items-center overflow-hidden rounded-lg border border-neutral-200 bg-white text-neutral-900 transition-colors outline-none hover:border-neutral-300 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-100 dark:hover:border-neutral-700",
+    "has-disabled:cursor-not-allowed has-disabled:bg-neutral-100/60 has-disabled:opacity-50 dark:has-disabled:bg-neutral-800/60",
+    "has-[[data-slot=input-group-control]:focus-visible]:border-primary-600",
     "has-[[data-slot=input-group-control]:focus-visible]:ring-3",
-    "has-[[data-slot=input-group-control]:focus-visible]:ring-ring/50",
-    "has-[[data-slot=input-group-control]:focus-visible]:ring-offset-1",
-    "has-[[data-slot=input-group-control]:focus-visible]:ring-offset-background",
-
-    "has-[[data-slot][aria-invalid=true]]:border-destructive",
+    "has-[[data-slot=input-group-control]:focus-visible]:ring-primary-500/20",
+    "dark:has-[[data-slot=input-group-control]:focus-visible]:border-primary-400",
+    "dark:has-[[data-slot=input-group-control]:focus-visible]:ring-primary-400/25",
+    "has-[[data-slot][aria-invalid=true]]:border-destructive-500",
+    "has-[[data-slot][aria-invalid=true]:focus-visible]:border-destructive-600",
     "has-[[data-slot][aria-invalid=true]:focus-visible]:ring-3",
-    "has-[[data-slot][aria-invalid=true]:focus-visible]:ring-destructive/50",
-    "has-[[data-slot][aria-invalid=true]:focus-visible]:border-destructive",
-
-    "dark:bg-input/30",
+    "has-[[data-slot][aria-invalid=true]:focus-visible]:ring-destructive-500/20",
+    "dark:has-[[data-slot][aria-invalid=true]]:border-destructive-500",
+    "dark:has-[[data-slot][aria-invalid=true]:focus-visible]:border-destructive-400",
+    "dark:has-[[data-slot][aria-invalid=true]:focus-visible]:ring-destructive-400/25",
   ],
   {
     variants: {
       size: {
-        // ⚠️ ZERO-SPECIFICITY TRAP: text-xs/text-sm removed from here.
-        // Children define their own text size via :where() selectors.
-        // min-h is structural (on root only), safe to keep.
         sm: "min-h-7",
         md: "min-h-8",
         lg: "min-h-9",
@@ -87,26 +67,17 @@ const InputGroup = React.forwardRef<
 });
 InputGroup.displayName = "InputGroup";
 
-// ---------------------------------------------------------------------------
-// InputGroupAddon
-// ---------------------------------------------------------------------------
-
 const inputGroupAddonVariants = cva(
   [
-    "flex h-auto cursor-text items-center justify-center gap-2 font-medium text-muted-foreground select-none",
-    "group-has-[[data-slot][aria-invalid=true]]/input-group:text-destructive",
-    // ── Contextual Sizing (specificity = 0) ──────────────────────────────
-    "group-data-[size=sm]/input-group:py-0.5",
-    "group-data-[size=sm]/input-group:text-xs",
-    "group-data-[size=md]/input-group:py-1.5",
-    "group-data-[size=md]/input-group:text-sm",
-    "group-data-[size=lg]/input-group:py-1.5",
-    "group-data-[size=lg]/input-group:text-sm",
-    // Icon sizing via :where() — overrideable by consumer
+    "flex h-auto cursor-text items-center justify-center gap-1.5 font-medium text-neutral-500 select-none dark:text-neutral-400",
+    "group-has-[[data-slot][aria-invalid=true]]/input-group:text-destructive-600 dark:group-has-[[data-slot][aria-invalid=true]]/input-group:text-destructive-400",
+    "[:where([data-slot=input-group][data-size=sm]_&)]:text-xs",
+    "[:where([data-slot=input-group][data-size=md]_&)]:text-sm",
+    "[:where([data-slot=input-group][data-size=lg]_&)]:text-sm",
     "[:where(&>svg)]:pointer-events-none",
-    "group-data-[size=sm]/input-group:[:where(&>svg)]:size-3.5",
-    "group-data-[size=md]/input-group:[:where(&>svg)]:size-4",
-    "group-data-[size=lg]/input-group:[:where(&>svg)]:size-4",
+    "[:where([data-slot=input-group][data-size=sm]_&>svg)]:size-3.5",
+    "[:where([data-slot=input-group][data-size=md]_&>svg)]:size-4",
+    "[:where([data-slot=input-group][data-size=lg]_&>svg)]:size-4",
   ],
   {
     variants: {
@@ -122,29 +93,35 @@ const InputGroupAddon = React.forwardRef<
   HTMLDivElement,
   React.ComponentPropsWithoutRef<"div"> &
     VariantProps<typeof inputGroupAddonVariants>
->(function InputGroupAddon({ className, align = "start", ...props }, ref) {
+>(function InputGroupAddon(
+  { className, align = "start", onClick, ...props },
+  ref,
+) {
   useInputGroupContext("InputGroupAddon");
+
+  const handleClick = React.useCallback(
+    (e: React.MouseEvent<HTMLDivElement>) => {
+      onClick?.(e);
+      if ((e.target as HTMLElement).closest("button")) return;
+      e.currentTarget.parentElement
+        ?.querySelector<HTMLElement>("input, textarea")
+        ?.focus();
+    },
+    [onClick],
+  );
+
   return (
     <div
       ref={ref}
       data-slot="input-group-addon"
       data-align={align}
       className={cn(inputGroupAddonVariants({ align }), className)}
-      onClick={(e) => {
-        if ((e.target as HTMLElement).closest("button")) return;
-        e.currentTarget.parentElement
-          ?.querySelector<HTMLElement>("input, textarea")
-          ?.focus();
-      }}
+      onClick={handleClick}
       {...props}
     />
   );
 });
 InputGroupAddon.displayName = "InputGroupAddon";
-
-// ---------------------------------------------------------------------------
-// InputGroupText
-// ---------------------------------------------------------------------------
 
 const InputGroupText = React.forwardRef<
   HTMLSpanElement,
@@ -154,17 +131,16 @@ const InputGroupText = React.forwardRef<
   return (
     <span
       ref={ref}
+      data-slot="input-group-text"
       className={cn(
-        "flex items-center gap-2 text-muted-foreground",
-        // ── Contextual Sizing (specificity = 0) ──────────────────────────
-        "group-data-[size=sm]/input-group:text-xs",
-        "group-data-[size=md]/input-group:text-sm",
-        "group-data-[size=lg]/input-group:text-sm",
-        // Icon sizing via :where() — overrideable by consumer
+        "flex items-center gap-1.5 text-neutral-500 dark:text-neutral-400",
+        "[:where([data-slot=input-group][data-size=sm]_&)]:text-xs",
+        "[:where([data-slot=input-group][data-size=md]_&)]:text-sm",
+        "[:where([data-slot=input-group][data-size=lg]_&)]:text-sm",
         "[:where(&>svg)]:pointer-events-none",
-        "group-data-[size=sm]/input-group:[:where(&>svg)]:size-3.5",
-        "group-data-[size=md]/input-group:[:where(&>svg)]:size-4",
-        "group-data-[size=lg]/input-group:[:where(&>svg)]:size-4",
+        "[:where([data-slot=input-group][data-size=sm]_&>svg)]:size-3.5",
+        "[:where([data-slot=input-group][data-size=md]_&>svg)]:size-4",
+        "[:where([data-slot=input-group][data-size=lg]_&>svg)]:size-4",
         className,
       )}
       {...props}
@@ -173,49 +149,41 @@ const InputGroupText = React.forwardRef<
 });
 InputGroupText.displayName = "InputGroupText";
 
-// ---------------------------------------------------------------------------
-// InputGroupButton
-// ---------------------------------------------------------------------------
-
 const inputGroupButtonVariants = cva(
   [
-    "inline-flex shrink-0 self-stretch cursor-pointer items-center justify-center gap-1.5 font-medium whitespace-nowrap transition-colors duration-150 select-none",
-
-    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:ring-offset-1 focus-visible:ring-offset-background",
+    "inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 font-medium whitespace-nowrap transition-colors duration-150 select-none outline-none",
+    "focus-visible:ring-3 focus-visible:ring-primary-500/20 dark:focus-visible:ring-primary-400/25",
     "disabled:pointer-events-none disabled:opacity-50",
-
-    "[&:not(:first-child)]:border-l [&:not(:last-child)]:border-r border-border",
-
-    // Icon sizing via :where() — overrideable by consumer
-    "group-data-[size=sm]/input-group:[:where(&>svg)]:size-3.5",
-    "group-data-[size=md]/input-group:[:where(&>svg)]:size-4",
-    "group-data-[size=lg]/input-group:[:where(&>svg)]:size-4",
+    "[:where([data-slot=input-group][data-size=sm]_&>svg)]:size-3.5",
+    "[:where([data-slot=input-group][data-size=md]_&>svg)]:size-4",
+    "[:where([data-slot=input-group][data-size=lg]_&>svg)]:size-4",
   ],
   {
     variants: {
       variant: {
         ghost:
-          "bg-transparent text-muted-foreground hover:bg-muted hover:text-foreground",
-        solid: "bg-primary text-primary-foreground hover:bg-primary/90",
-        soft: "bg-muted text-foreground hover:bg-muted/80",
+          "bg-transparent text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900 dark:text-neutral-400 dark:hover:bg-neutral-800 dark:hover:text-neutral-100",
+        solid:
+          "bg-primary-600 text-white hover:bg-primary-700 dark:bg-primary-600 dark:text-white dark:hover:bg-primary-500",
+        soft: "bg-neutral-100 text-neutral-700 hover:bg-neutral-200 dark:bg-neutral-800 dark:text-neutral-200 dark:hover:bg-neutral-700",
         outline:
-          "border border-input bg-transparent text-foreground hover:bg-muted/50",
+          "border border-neutral-200 bg-white text-neutral-700 hover:border-neutral-300 hover:bg-neutral-50 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:border-neutral-600 dark:hover:bg-neutral-800",
       },
       icon: {
         true: [
-          // ── Contextual Sizing (specificity = 0) ──────────────────────
-          "group-data-[size=sm]/input-group:w-7",
-          "group-data-[size=md]/input-group:w-8",
-          "group-data-[size=lg]/input-group:w-9",
+          "mx-1 self-center rounded-md",
+          "[:where([data-slot=input-group][data-size=sm]_&)]:size-5",
+          "[:where([data-slot=input-group][data-size=md]_&)]:size-6",
+          "[:where([data-slot=input-group][data-size=lg]_&)]:size-7",
         ],
         false: [
-          // ── Contextual Sizing (specificity = 0) ──────────────────────
-          "group-data-[size=sm]/input-group:px-2",
-          "group-data-[size=sm]/input-group:text-xs",
-          "group-data-[size=md]/input-group:px-2.5",
-          "group-data-[size=md]/input-group:text-sm",
-          "group-data-[size=lg]/input-group:px-3",
-          "group-data-[size=lg]/input-group:text-sm",
+          "self-stretch border-neutral-200 dark:border-neutral-800 [&:not(:first-child)]:border-l [&:not(:last-child)]:border-r",
+          "[:where([data-slot=input-group][data-size=sm]_&)]:px-2",
+          "[:where([data-slot=input-group][data-size=sm]_&)]:text-xs",
+          "[:where([data-slot=input-group][data-size=md]_&)]:px-2.5",
+          "[:where([data-slot=input-group][data-size=md]_&)]:text-sm",
+          "[:where([data-slot=input-group][data-size=lg]_&)]:px-3",
+          "[:where([data-slot=input-group][data-size=lg]_&)]:text-sm",
         ],
       },
     },
@@ -245,10 +213,6 @@ const InputGroupButton = React.forwardRef<
 });
 InputGroupButton.displayName = "InputGroupButton";
 
-// ---------------------------------------------------------------------------
-// InputGroupInput
-// ---------------------------------------------------------------------------
-
 const InputGroupInput = React.forwardRef<
   HTMLInputElement,
   React.ComponentPropsWithoutRef<"input">
@@ -259,17 +223,16 @@ const InputGroupInput = React.forwardRef<
       ref={ref}
       data-slot="input-group-control"
       className={cn(
-        "min-w-0 flex-1 bg-transparent outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed",
-        // ── Contextual Sizing (specificity = 0) ──────────────────────────
-        "group-data-[size=sm]/input-group:px-2",
-        "group-data-[size=sm]/input-group:py-0.5",
-        "group-data-[size=sm]/input-group:text-xs",
-        "group-data-[size=md]/input-group:px-2.5",
-        "group-data-[size=md]/input-group:py-1",
-        "group-data-[size=md]/input-group:text-sm",
-        "group-data-[size=lg]/input-group:px-3",
-        "group-data-[size=lg]/input-group:py-1.5",
-        "group-data-[size=lg]/input-group:text-sm",
+        "min-w-0 flex-1 bg-transparent text-neutral-900 outline-none placeholder:text-neutral-400 disabled:cursor-not-allowed dark:text-neutral-100 dark:placeholder:text-neutral-500",
+        "[:where([data-slot=input-group][data-size=sm]_&)]:px-2",
+        "[:where([data-slot=input-group][data-size=sm]_&)]:py-0.5",
+        "[:where([data-slot=input-group][data-size=sm]_&)]:text-xs",
+        "[:where([data-slot=input-group][data-size=md]_&)]:px-2.5",
+        "[:where([data-slot=input-group][data-size=md]_&)]:py-1",
+        "[:where([data-slot=input-group][data-size=md]_&)]:text-sm",
+        "[:where([data-slot=input-group][data-size=lg]_&)]:px-3",
+        "[:where([data-slot=input-group][data-size=lg]_&)]:py-1.5",
+        "[:where([data-slot=input-group][data-size=lg]_&)]:text-sm",
         className,
       )}
       {...props}
@@ -277,10 +240,6 @@ const InputGroupInput = React.forwardRef<
   );
 });
 InputGroupInput.displayName = "InputGroupInput";
-
-// ---------------------------------------------------------------------------
-// InputGroupTextarea
-// ---------------------------------------------------------------------------
 
 const InputGroupTextarea = React.forwardRef<
   HTMLTextAreaElement,
@@ -292,14 +251,13 @@ const InputGroupTextarea = React.forwardRef<
       ref={ref}
       data-slot="input-group-control"
       className={cn(
-        "min-w-0 flex-1 resize-none bg-transparent py-2 outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed",
-        // ── Contextual Sizing (specificity = 0) ──────────────────────────
-        "group-data-[size=sm]/input-group:px-2",
-        "group-data-[size=sm]/input-group:text-xs",
-        "group-data-[size=md]/input-group:px-2.5",
-        "group-data-[size=md]/input-group:text-sm",
-        "group-data-[size=lg]/input-group:px-3",
-        "group-data-[size=lg]/input-group:text-sm",
+        "min-w-0 flex-1 resize-none bg-transparent py-2 text-neutral-900 outline-none placeholder:text-neutral-400 disabled:cursor-not-allowed dark:text-neutral-100 dark:placeholder:text-neutral-500",
+        "[:where([data-slot=input-group][data-size=sm]_&)]:px-2",
+        "[:where([data-slot=input-group][data-size=sm]_&)]:text-xs",
+        "[:where([data-slot=input-group][data-size=md]_&)]:px-2.5",
+        "[:where([data-slot=input-group][data-size=md]_&)]:text-sm",
+        "[:where([data-slot=input-group][data-size=lg]_&)]:px-3",
+        "[:where([data-slot=input-group][data-size=lg]_&)]:text-sm",
         className,
       )}
       {...props}

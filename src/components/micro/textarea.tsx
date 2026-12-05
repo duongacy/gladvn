@@ -1,10 +1,3 @@
-/**
- * ✅ AUDITED & REFACTORED
- * - Design System Compliant (22 Commandments)
- * - WCAG AAA/AA
- * - Form Control Parity
- * - CSS Delegated Logic
- */
 import * as React from "react";
 
 import { type VariantProps, cva } from "class-variance-authority";
@@ -13,7 +6,7 @@ import { type Size } from "../../lib/types";
 import { cn } from "../../lib/utils";
 
 const textareaVariants = cva(
-  "flex field-sizing-content min-h-16 min-w-0 rounded-lg border border-input bg-transparent text-sm transition-colors outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-offset-1 focus-visible:ring-offset-background disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:focus-visible:ring-3 aria-invalid:focus-visible:ring-destructive/50 dark:bg-input/30 dark:aria-invalid:border-destructive/50 dark:aria-invalid:focus-visible:ring-destructive/50",
+  "flex field-sizing-content min-h-16 min-w-0 rounded-lg border border-neutral-200 bg-white text-sm text-neutral-900 transition-colors outline-none hover:border-neutral-300 placeholder:text-neutral-400 focus-visible:border-primary-600 focus-visible:ring-3 focus-visible:ring-primary-500/20 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive-500 aria-invalid:focus-visible:border-destructive-600 aria-invalid:focus-visible:ring-3 aria-invalid:focus-visible:ring-destructive-500/20 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-100 dark:hover:border-neutral-700 dark:placeholder:text-neutral-500 dark:focus-visible:border-primary-400 dark:focus-visible:ring-primary-400/25 dark:aria-invalid:border-destructive-500 dark:aria-invalid:focus-visible:border-destructive-400 dark:aria-invalid:focus-visible:ring-destructive-400/25",
   {
     variants: {
       size: {
@@ -30,11 +23,6 @@ export type TextareaProps = React.ComponentPropsWithoutRef<"textarea"> &
     size?: Size;
   };
 
-/**
- * @description Displays a form textarea.
- * @example
- * <Textarea placeholder="Type your message here." />
- */
 const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
   function Textarea({ className, size = "md", ...props }, ref) {
     return (
@@ -42,7 +30,7 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
         ref={ref}
         data-slot="textarea"
         data-size={size}
-        className={cn(textareaVariants({ size, className }))}
+        className={cn(textareaVariants({ size }), className)}
         {...props}
       />
     );

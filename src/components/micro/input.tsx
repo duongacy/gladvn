@@ -1,10 +1,3 @@
-/**
- * ✅ AUDITED & REFACTORED
- * - Design System Compliant (20 Commandments)
- * - WCAG AAA/AA
- * - Form Control Parity
- * - CSS Delegated Logic
- */
 import * as React from "react";
 
 import { Input as InputPrimitive } from "@base-ui/react/input";
@@ -14,7 +7,7 @@ import { type Size } from "../../lib/types";
 import { cn } from "../../lib/utils";
 
 const inputVariants = cva(
-  "min-w-0 rounded-lg border border-input bg-transparent transition-colors outline-none file:inline-flex file:h-6 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-offset-1 focus-visible:ring-offset-background disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:focus-visible:ring-3 aria-invalid:focus-visible:ring-destructive/50 dark:bg-input/30 dark:aria-invalid:border-destructive/50 dark:aria-invalid:focus-visible:ring-destructive/50",
+  "min-w-0 rounded-lg border border-neutral-200 bg-white text-neutral-900 transition-colors outline-none hover:border-neutral-300 file:inline-flex file:h-6 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-neutral-900 placeholder:text-neutral-400 focus-visible:border-primary-600 focus-visible:ring-3 focus-visible:ring-primary-500/20 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive-500 aria-invalid:focus-visible:border-destructive-600 aria-invalid:focus-visible:ring-3 aria-invalid:focus-visible:ring-destructive-500/20 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-100 dark:hover:border-neutral-700 dark:file:text-neutral-100 dark:placeholder:text-neutral-500 dark:focus-visible:border-primary-400 dark:focus-visible:ring-primary-400/25 dark:aria-invalid:border-destructive-500 dark:aria-invalid:focus-visible:border-destructive-400 dark:aria-invalid:focus-visible:ring-destructive-400/25",
   {
     variants: {
       size: {
@@ -34,11 +27,6 @@ export type InputProps = Omit<
     size?: Size;
   };
 
-/**
- * @description Displays a form input field or a component that looks like an input field.
- * @example
- * <Input type="email" placeholder="Email" />
- */
 const Input = React.forwardRef<
   React.ComponentRef<typeof InputPrimitive>,
   InputProps
@@ -48,7 +36,7 @@ const Input = React.forwardRef<
       ref={ref}
       data-slot="input"
       data-size={size}
-      className={cn(inputVariants({ size, className }))}
+      className={cn(inputVariants({ size }), className)}
       {...props}
     />
   );

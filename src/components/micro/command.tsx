@@ -1,13 +1,3 @@
-/**
- * ✅ AUDITED & REFACTORED
- * - Design System Compliant (32 Rules)
- * - WCAG AAA/AA
- * - CSS Delegated Logic (data-size CSS attribute selectors, no JS conditionals)
- * - Defensive context hook (presence check only, no size passing)
- * - Dialog-specific styles encapsulated inside CommandInput via [[data-slot=dialog-content]_&]
- * - Rule 7: Removed wildcard `*:` selectors from CommandItem, replaced with :where(&>svg)
- * - Rule 7: Icon (SearchIcon) now left-aligned via InputGroupAddon align="start"
- */
 "use client";
 
 import * as React from "react";
@@ -22,9 +12,9 @@ import {
 import { type Size } from "../../lib/types";
 import { cn } from "../../lib/utils";
 
-// Context is kept for structural presence-check only (defensive hook).
-// Size is no longer passed through context — it flows via data-size CSS attribute.
 type CommandContextValue = Record<string, never>;
+
+const EMPTY_COMMAND_CONTEXT: CommandContextValue = {};
 
 const CommandContext = React.createContext<CommandContextValue | null>(null);
 
@@ -34,24 +24,24 @@ function useCommandContext(): CommandContextValue {
     console.warn(
       "[Command] useCommandContext must be used within a <Command> component.",
     );
-    return {};
+    return EMPTY_COMMAND_CONTEXT;
   }
   return context;
 }
 
 const Command = React.forwardRef<
-  React.ElementRef<typeof CommandPrimitive>,
+  React.ComponentRef<typeof CommandPrimitive>,
   React.ComponentPropsWithoutRef<typeof CommandPrimitive> & {
     size?: Size;
   }
 >(({ className, size = "md", ...props }, ref) => (
-  <CommandContext.Provider value={{}}>
+  <CommandContext.Provider value={EMPTY_COMMAND_CONTEXT}>
     <CommandPrimitive
       ref={ref}
       data-slot="command"
       data-size={size}
       className={cn(
-        "group/command flex size-full flex-col overflow-hidden rounded-xl bg-popover text-popover-foreground",
+        "group/command flex size-full flex-col overflow-hidden rounded-xl bg-white text-neutral-900 dark:bg-neutral-900 dark:text-neutral-100",
         className,
       )}
       {...props}
@@ -61,7 +51,7 @@ const Command = React.forwardRef<
 Command.displayName = "Command";
 
 const CommandInput = React.forwardRef<
-  React.ElementRef<typeof CommandPrimitive.Input>,
+  React.ComponentRef<typeof CommandPrimitive.Input>,
   React.ComponentPropsWithoutRef<typeof CommandPrimitive.Input>
 >(({ className, ...props }, ref) => {
   useCommandContext();
@@ -69,42 +59,32 @@ const CommandInput = React.forwardRef<
     <div
       data-slot="command-input-wrapper"
       className={cn(
-        // Base padding
         "p-2",
-        // Size variants
-        "group-data-[size=sm]/command:p-1",
-        "group-data-[size=md]/command:p-2",
-        "group-data-[size=lg]/command:p-3",
+        "[:where([data-slot=command][data-size=sm]_&)]:p-1",
+        "[:where([data-slot=command][data-size=md]_&)]:p-2",
+        "[:where([data-slot=command][data-size=lg]_&)]:p-3",
       )}
     >
       <InputGroup
         className={cn(
-          // Base height
-          "h-10 rounded-lg border-input/30 bg-input/30 shadow-none",
-          // Size variants
-          "group-data-[size=sm]/command:h-8",
-          "group-data-[size=md]/command:h-10",
-          "group-data-[size=lg]/command:h-11",
+          "h-10 rounded-lg border-neutral-200 bg-neutral-50 dark:border-neutral-800 dark:bg-neutral-800/50",
+          "[:where([data-slot=command][data-size=sm]_&)]:h-8",
+          "[:where([data-slot=command][data-size=md]_&)]:h-10",
+          "[:where([data-slot=command][data-size=lg]_&)]:h-11",
         )}
       >
-        {/* Icon LEFT-aligned — standard search UX convention */}
         <InputGroupAddon
           align="start"
           className={cn(
             "shrink-0 pr-2",
-            "group-data-[size=sm]/command:pr-2",
-            "group-data-[size=md]/command:pr-2",
-            "group-data-[size=lg]/command:pr-3",
+            "[:where([data-slot=command][data-size=lg]_&)]:pr-3",
           )}
         >
           <SearchIcon
             aria-hidden="true"
             className={cn(
-              "size-4 opacity-50",
-              // Icon sizing via :where() — zero specificity, overrideable
-              "group-data-[size=sm]/command:size-4",
-              "group-data-[size=md]/command:size-4",
-              "group-data-[size=lg]/command:size-5",
+              "size-4 text-neutral-400 dark:text-neutral-500",
+              "[:where([data-slot=command][data-size=lg]_&)]:size-5",
             )}
           />
         </InputGroupAddon>
@@ -112,11 +92,8 @@ const CommandInput = React.forwardRef<
           ref={ref}
           data-slot="input-group-control"
           className={cn(
-            "w-full text-sm outline-hidden disabled:cursor-not-allowed disabled:opacity-50",
-            // Size variants
-            "group-data-[size=sm]/command:text-sm",
-            "group-data-[size=md]/command:text-sm",
-            "group-data-[size=lg]/command:text-base",
+            "min-w-0 flex-1 bg-transparent text-sm text-neutral-900 outline-hidden placeholder:text-neutral-400 disabled:cursor-not-allowed disabled:opacity-50 dark:text-neutral-100 dark:placeholder:text-neutral-500",
+            "[:where([data-slot=command][data-size=lg]_&)]:text-base",
             className,
           )}
           {...props}
@@ -128,7 +105,7 @@ const CommandInput = React.forwardRef<
 CommandInput.displayName = "CommandInput";
 
 const CommandList = React.forwardRef<
-  React.ElementRef<typeof CommandPrimitive.List>,
+  React.ComponentRef<typeof CommandPrimitive.List>,
   React.ComponentPropsWithoutRef<typeof CommandPrimitive.List>
 >(({ className, ...props }, ref) => (
   <CommandPrimitive.List
@@ -144,7 +121,7 @@ const CommandList = React.forwardRef<
 CommandList.displayName = "CommandList";
 
 const CommandEmpty = React.forwardRef<
-  React.ElementRef<typeof CommandPrimitive.Empty>,
+  React.ComponentRef<typeof CommandPrimitive.Empty>,
   React.ComponentPropsWithoutRef<typeof CommandPrimitive.Empty>
 >(({ className, ...props }, ref) => {
   useCommandContext();
@@ -153,11 +130,10 @@ const CommandEmpty = React.forwardRef<
       ref={ref}
       data-slot="command-empty"
       className={cn(
-        "py-6 text-center text-sm",
-        // Size variants
-        "group-data-[size=sm]/command:py-4 group-data-[size=sm]/command:text-xs",
-        "group-data-[size=md]/command:py-6 group-data-[size=md]/command:text-sm",
-        "group-data-[size=lg]/command:py-8 group-data-[size=lg]/command:text-base",
+        "py-6 text-center text-sm text-neutral-500 dark:text-neutral-400",
+        "[:where([data-slot=command][data-size=sm]_&)]:py-4 [:where([data-slot=command][data-size=sm]_&)]:text-xs",
+        "[:where([data-slot=command][data-size=md]_&)]:py-6 [:where([data-slot=command][data-size=md]_&)]:text-sm",
+        "[:where([data-slot=command][data-size=lg]_&)]:py-8 [:where([data-slot=command][data-size=lg]_&)]:text-base",
         className,
       )}
       {...props}
@@ -167,7 +143,7 @@ const CommandEmpty = React.forwardRef<
 CommandEmpty.displayName = "CommandEmpty";
 
 const CommandGroup = React.forwardRef<
-  React.ElementRef<typeof CommandPrimitive.Group>,
+  React.ComponentRef<typeof CommandPrimitive.Group>,
   React.ComponentPropsWithoutRef<typeof CommandPrimitive.Group>
 >(({ className, ...props }, ref) => {
   useCommandContext();
@@ -176,18 +152,11 @@ const CommandGroup = React.forwardRef<
       ref={ref}
       data-slot="command-group"
       className={cn(
-        "overflow-hidden text-foreground",
-        // cmdk exposes heading and items via its own DOM attributes — unavoidable
-        "[&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-muted-foreground",
-        "[&_[cmdk-group-items]]:flex [&_[cmdk-group-items]]:flex-col",
-        // Base (md)
-        "p-2 [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-items]]:gap-1",
-        // sm
-        "group-data-[size=sm]/command:p-1 group-data-[size=sm]/command:[&_[cmdk-group-heading]]:px-2 group-data-[size=sm]/command:[&_[cmdk-group-heading]]:py-1.5 group-data-[size=sm]/command:[&_[cmdk-group-heading]]:text-xs group-data-[size=sm]/command:[&_[cmdk-group-items]]:gap-0.5",
-        // md
-        "group-data-[size=md]/command:p-2 group-data-[size=md]/command:[&_[cmdk-group-heading]]:px-2 group-data-[size=md]/command:[&_[cmdk-group-heading]]:py-1.5 group-data-[size=md]/command:[&_[cmdk-group-heading]]:text-xs group-data-[size=md]/command:[&_[cmdk-group-items]]:gap-1",
-        // lg
-        "group-data-[size=lg]/command:p-3 group-data-[size=lg]/command:[&_[cmdk-group-heading]]:px-2 group-data-[size=lg]/command:[&_[cmdk-group-heading]]:py-2 group-data-[size=lg]/command:[&_[cmdk-group-heading]]:text-sm group-data-[size=lg]/command:[&_[cmdk-group-items]]:gap-1",
+        "overflow-hidden p-2 text-neutral-900 dark:text-neutral-100",
+        "[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-neutral-500 dark:[&_[cmdk-group-heading]]:text-neutral-400",
+        "[&_[cmdk-group-items]]:flex [&_[cmdk-group-items]]:flex-col [&_[cmdk-group-items]]:gap-1",
+        "[:where([data-slot=command][data-size=sm]_&)]:p-1 [:where([data-slot=command][data-size=sm]_&_[cmdk-group-items])]:gap-0.5",
+        "[:where([data-slot=command][data-size=lg]_&)]:p-3 [:where([data-slot=command][data-size=lg]_&_[cmdk-group-heading])]:py-2 [:where([data-slot=command][data-size=lg]_&_[cmdk-group-heading])]:text-sm",
         className,
       )}
       {...props}
@@ -197,20 +166,20 @@ const CommandGroup = React.forwardRef<
 CommandGroup.displayName = "CommandGroup";
 
 const CommandSeparator = React.forwardRef<
-  React.ElementRef<typeof CommandPrimitive.Separator>,
+  React.ComponentRef<typeof CommandPrimitive.Separator>,
   React.ComponentPropsWithoutRef<typeof CommandPrimitive.Separator>
 >(({ className, ...props }, ref) => (
   <CommandPrimitive.Separator
     ref={ref}
     data-slot="command-separator"
-    className={cn("-mx-1 h-px bg-border", className)}
+    className={cn("-mx-1 h-px bg-neutral-200 dark:bg-neutral-800", className)}
     {...props}
   />
 ));
 CommandSeparator.displayName = "CommandSeparator";
 
 const CommandItem = React.forwardRef<
-  React.ElementRef<typeof CommandPrimitive.Item>,
+  React.ComponentRef<typeof CommandPrimitive.Item>,
   React.ComponentPropsWithoutRef<typeof CommandPrimitive.Item>
 >(({ className, children, ...props }, ref) => {
   useCommandContext();
@@ -219,28 +188,14 @@ const CommandItem = React.forwardRef<
       ref={ref}
       data-slot="command-item"
       className={cn(
-        "group/command-item relative flex cursor-default select-none items-center outline-hidden",
-        // States
+        "group/command-item relative flex cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-sm text-neutral-700 transition-colors outline-hidden select-none dark:text-neutral-200",
         "aria-disabled:pointer-events-none aria-disabled:opacity-50",
-        "hover:bg-accent hover:text-accent-foreground",
-        "aria-selected:bg-accent aria-selected:text-accent-foreground",
-        // Icon styling via :where() — zero specificity, overrideable by consumer
-        // Rule 7 exception: querying SVGs directly is permitted for icon-hosting components
-        "[:where(&>svg)]:pointer-events-none [:where(&>svg)]:shrink-0 [:where(&>svg)]:opacity-70",
-        "aria-selected:[:where(&>svg)]:opacity-100",
-        "hover:[:where(&>svg)]:opacity-100",
-        // Base (md)
-        "gap-2 rounded-sm px-2 py-1.5 text-sm",
-        "[:where(&>svg)]:size-4",
-        // sm
-        "group-data-[size=sm]/command:gap-1.5 group-data-[size=sm]/command:rounded-sm group-data-[size=sm]/command:px-2 group-data-[size=sm]/command:py-1 group-data-[size=sm]/command:text-xs",
-        "group-data-[size=sm]/command:[:where(&>svg)]:size-3.5",
-        // md
-        "group-data-[size=md]/command:gap-2 group-data-[size=md]/command:rounded-sm group-data-[size=md]/command:px-2 group-data-[size=md]/command:py-1.5 group-data-[size=md]/command:text-sm",
-        "group-data-[size=md]/command:[:where(&>svg)]:size-4",
-        // lg
-        "group-data-[size=lg]/command:gap-3 group-data-[size=lg]/command:rounded-md group-data-[size=lg]/command:px-3 group-data-[size=lg]/command:py-2.5 group-data-[size=lg]/command:text-base",
-        "group-data-[size=lg]/command:[:where(&>svg)]:size-5",
+        "hover:bg-neutral-100 hover:text-neutral-900 dark:hover:bg-neutral-800 dark:hover:text-neutral-100",
+        "aria-selected:bg-neutral-100 aria-selected:text-neutral-900 dark:aria-selected:bg-neutral-800 dark:aria-selected:text-neutral-100",
+        "[:where(&>svg)]:pointer-events-none [:where(&>svg)]:size-4 [:where(&>svg)]:shrink-0 [:where(&>svg)]:opacity-70",
+        "aria-selected:[:where(&>svg)]:opacity-100 hover:[:where(&>svg)]:opacity-100",
+        "[:where([data-slot=command][data-size=sm]_&)]:gap-1.5 [:where([data-slot=command][data-size=sm]_&)]:px-2 [:where([data-slot=command][data-size=sm]_&)]:py-1 [:where([data-slot=command][data-size=sm]_&)]:text-xs [:where([data-slot=command][data-size=sm]_&>svg)]:size-3.5",
+        "[:where([data-slot=command][data-size=lg]_&)]:gap-3 [:where([data-slot=command][data-size=lg]_&)]:rounded-md [:where([data-slot=command][data-size=lg]_&)]:px-3 [:where([data-slot=command][data-size=lg]_&)]:py-2.5 [:where([data-slot=command][data-size=lg]_&)]:text-base [:where([data-slot=command][data-size=lg]_&>svg)]:size-5",
         className,
       )}
       {...props}
@@ -259,9 +214,8 @@ const CommandShortcut = React.forwardRef<
     ref={ref}
     data-slot="command-shortcut"
     className={cn(
-      "ml-auto text-xs tracking-widest text-muted-foreground",
-      // cmdk uses aria-selected attribute on the parent item
-      "group-aria-selected/command-item:text-foreground",
+      "ml-auto text-xs tracking-widest text-neutral-400 dark:text-neutral-500",
+      "group-aria-selected/command-item:text-neutral-600 dark:group-aria-selected/command-item:text-neutral-300",
       className,
     )}
     {...props}

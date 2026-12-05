@@ -127,23 +127,23 @@ function useCardExamples() {
         ),
         microCode: `<div className="@container/card size-full">
   <Card size="md" className="size-full">
-    <CardHeader className="border-b border-border bg-muted/40">
+    <CardHeader className="border-b border-neutral-200 dark:border-neutral-800 bg-neutral-50/80 dark:bg-neutral-900/60">
       <CardTitle>Team Members</CardTitle>
       <CardDescription>Manage your team and permissions.</CardDescription>
     </CardHeader>
     <CardContent className="divide-y divide-border">
       <div className="flex items-center gap-3 py-3">
-        <div className="flex size-8 items-center justify-center rounded-full bg-primary/20 text-xs font-bold">JD</div>
+        <div className="flex size-8 items-center justify-center rounded-full bg-primary-100 dark:bg-primary-900/60 text-primary-700 dark:text-primary-300 text-xs font-bold">JD</div>
         <div>
           <p className="text-sm font-medium">Jane Doe</p>
-          <p className="text-xs text-muted-foreground">Admin</p>
+          <p className="text-xs text-neutral-500 dark:text-neutral-400">Admin</p>
         </div>
       </div>
       <div className="flex items-center gap-3 py-3">
-        <div className="flex size-8 items-center justify-center rounded-full bg-secondary/40 text-xs font-bold">TN</div>
+        <div className="flex size-8 items-center justify-center rounded-full bg-secondary-200 dark:bg-secondary-800 text-secondary-700 dark:text-secondary-300 text-xs font-bold">TN</div>
         <div>
           <p className="text-sm font-medium">Trung Nguyen</p>
-          <p className="text-xs text-muted-foreground">Editor</p>
+          <p className="text-xs text-neutral-500 dark:text-neutral-400">Editor</p>
         </div>
       </div>
     </CardContent>
@@ -152,23 +152,23 @@ function useCardExamples() {
         microPreview: (
           <div className="@container/card size-full">
             <Card size={globalSize} className="size-full">
-              <CardHeader className="border-b border-border bg-muted/40">
+              <CardHeader className="border-b border-neutral-200 dark:border-neutral-800 bg-neutral-50/80 dark:bg-neutral-900/60">
                 <CardTitle>Team Members</CardTitle>
                 <CardDescription>Manage your team and permissions.</CardDescription>
               </CardHeader>
               <CardContent className="divide-y divide-border">
                 <div className="flex items-center gap-3 py-3">
-                  <div className="flex size-8 items-center justify-center rounded-full bg-primary/20 text-xs font-bold">JD</div>
+                  <div className="flex size-8 items-center justify-center rounded-full bg-primary-100 dark:bg-primary-900/60 text-primary-700 dark:text-primary-300 text-xs font-bold">JD</div>
                   <div>
                     <p className="text-sm font-medium">Jane Doe</p>
-                    <p className="text-xs text-muted-foreground">Admin</p>
+                    <p className="text-xs text-neutral-500 dark:text-neutral-400">Admin</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-3 py-3">
-                  <div className="flex size-8 items-center justify-center rounded-full bg-secondary/40 text-xs font-bold">TN</div>
+                  <div className="flex size-8 items-center justify-center rounded-full bg-secondary-200 dark:bg-secondary-800 text-secondary-700 dark:text-secondary-300 text-xs font-bold">TN</div>
                   <div>
                     <p className="text-sm font-medium">Trung Nguyen</p>
-                    <p className="text-xs text-muted-foreground">Editor</p>
+                    <p className="text-xs text-neutral-500 dark:text-neutral-400">Editor</p>
                   </div>
                 </div>
               </CardContent>
@@ -197,11 +197,11 @@ function useCardExamples() {
         </div>
         <div className="flex items-center justify-between px-6 py-3">
           <span className="text-sm">Revenue</span>
-          <span className="text-sm font-semibold text-success">$1,420</span>
+          <span className="text-sm font-semibold text-success-600 dark:text-success-400">$1,420</span>
         </div>
         <div className="flex items-center justify-between px-6 py-3">
           <span className="text-sm">Churn</span>
-          <span className="text-sm font-semibold text-destructive">-3</span>
+          <span className="text-sm font-semibold text-destructive-600 dark:text-destructive-400">-3</span>
         </div>
       </div>
     </CardContent>
@@ -222,11 +222,11 @@ function useCardExamples() {
                   </div>
                   <div className="flex items-center justify-between px-6 py-3">
                     <span className="text-sm">Revenue</span>
-                    <span className="text-sm font-semibold text-success">$1,420</span>
+                    <span className="text-sm font-semibold text-success-600 dark:text-success-400">$1,420</span>
                   </div>
                   <div className="flex items-center justify-between px-6 py-3">
                     <span className="text-sm">Churn</span>
-                    <span className="text-sm font-semibold text-destructive">-3</span>
+                    <span className="text-sm font-semibold text-destructive-600 dark:text-destructive-400">-3</span>
                   </div>
                 </div>
               </CardContent>

@@ -49,9 +49,9 @@ function DestructiveButtonPreview({ globalSize }: { globalSize: Size }) {
   }, [handleDeleteDone]);
 
   return (
-    <div className="w-full max-w-xs mx-auto rounded-lg border border-destructive/20 bg-destructive/5 p-4 flex flex-col gap-2">
+    <div className="w-full max-w-xs mx-auto rounded-lg border border-destructive-200 dark:border-destructive-800 bg-destructive-50/70 dark:bg-destructive-950/40 p-4 flex flex-col gap-2">
       <p className="text-sm font-medium">Delete Workspace</p>
-      <p className="text-xs text-muted-foreground">
+      <p className="text-xs text-neutral-500 dark:text-neutral-400">
         This action cannot be undone. All data will be lost.
       </p>
       <Button
@@ -247,9 +247,9 @@ function useButtonExamples() {
           "Xác nhận hành động nguy hiểm (xoá dữ liệu, huỷ tài khoản...).",
           "Confirm a dangerous action (e.g., delete data, cancel account...)."
         ),
-        microCode: `<div className="w-full max-w-xs mx-auto rounded-lg border border-destructive/20 bg-destructive/5 p-4 flex flex-col gap-2">
+        microCode: `<div className="w-full max-w-xs mx-auto rounded-lg border border-destructive-200 dark:border-destructive-800 bg-destructive-50/70 dark:bg-destructive-950/40 p-4 flex flex-col gap-2">
   <p className="text-sm font-medium">Delete Workspace</p>
-  <p className="text-xs text-muted-foreground">
+  <p className="text-xs text-neutral-500 dark:text-neutral-400">
     This action cannot be undone. All data will be lost.
   </p>
   <Button

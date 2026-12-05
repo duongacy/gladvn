@@ -41,11 +41,11 @@ function useKbdExamples() {
           "Hiển thị một phím bàn phím riêng lẻ dùng thẻ <kbd> semantic.",
           "Displays a single keyboard key using the semantic <kbd> tag."
         ),
-        microCode: `<p className="text-sm text-muted-foreground">
+        microCode: `<p className="text-sm text-neutral-600 dark:text-neutral-400">
   Press <Kbd>⌘</Kbd> <Kbd>K</Kbd> to open search.
 </p>`,
         microPreview: (
-          <p className="text-sm text-muted-foreground">
+          <p className="text-sm text-neutral-600 dark:text-neutral-400">
             Press <Kbd>⌘</Kbd> <Kbd>K</Kbd> to open search.
           </p>
         ),
@@ -56,7 +56,7 @@ function useKbdExamples() {
           "Nhóm nhiều phím cạnh nhau với khoảng cách đều. Sử dụng khi biểu diễn tổ hợp phím như Ctrl+Shift+P.",
           "Groups multiple keys side-by-side with equal spacing. Used for key combinations like Ctrl+Shift+P."
         ),
-        microCode: `<p className="text-sm text-muted-foreground flex items-center gap-2">
+        microCode: `<p className="text-sm text-neutral-600 dark:text-neutral-400 flex items-center gap-2">
   Open Command Palette
   <KbdGroup>
     <Kbd>⌘</Kbd>
@@ -65,7 +65,7 @@ function useKbdExamples() {
   </KbdGroup>
 </p>`,
         microPreview: (
-          <p className="text-sm text-muted-foreground flex items-center gap-2">
+          <p className="text-sm text-neutral-600 dark:text-neutral-400 flex items-center gap-2">
             Open Command Palette
             <KbdGroup>
               <Kbd>⌘</Kbd>
@@ -244,7 +244,7 @@ function useKbdExamples() {
           "Kbd dùng inline trong đoạn văn bản để gợi ý phím tắt — phổ biến trong help text, onboarding, documentation.",
           "Kbd used inline in text to hint at shortcuts — common in help text, onboarding, documentation."
         ),
-        microCode: `<p className="text-sm text-muted-foreground">
+        microCode: `<p className="text-sm text-neutral-600 dark:text-neutral-400">
   Press <Kbd>Enter</Kbd> {t("để gửi, hoặc ", "to send, or ")}
   <KbdGroup>
     <Kbd>⇧</Kbd>
@@ -254,7 +254,7 @@ function useKbdExamples() {
 </p>`,
         microPreview: (
           <div className="space-y-3">
-            <p className="text-sm text-muted-foreground">
+            <p className="text-sm text-neutral-600 dark:text-neutral-400">
               Press <Kbd>Enter</Kbd> {t("để gửi, hoặc ", "to send, or ")}
               <KbdGroup>
                 <Kbd>⇧</Kbd>
@@ -262,7 +262,7 @@ function useKbdExamples() {
               </KbdGroup>{" "}
               {t("xuống dòng.", "to newline.")}
             </p>
-            <p className="text-sm text-muted-foreground">
+            <p className="text-sm text-neutral-600 dark:text-neutral-400">
               Use <Kbd>Tab</Kbd> to switch fields, <Kbd>Esc</Kbd> to cancel.
             </p>
           </div>

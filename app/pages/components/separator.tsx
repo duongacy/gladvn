@@ -24,30 +24,30 @@ function useSeparatorExamples() {
           "Sử dụng để phân tách các khối nội dung từ trên xuống dưới.",
           "Used to separate content blocks from top to bottom.",
         ),
-        microCode: `<div className="w-full max-w-sm rounded-lg border border-border bg-card p-6">
+        microCode: `<div className="w-full max-w-sm rounded-lg border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-6">
   <div className="space-y-1">
     <h4 className="text-sm font-medium leading-none">
       Gladvn UI
     </h4>
-    <p className="text-sm text-muted-foreground">
+    <p className="text-sm text-neutral-500 dark:text-neutral-400">
       Open-source UI Component library.
     </p>
   </div>
   <Separator className="my-4" />
-  <div className="text-sm text-muted-foreground">
+  <div className="text-sm text-neutral-500 dark:text-neutral-400">
     Last updated: Today
   </div>
 </div>`,
         microPreview: (
-          <div className="w-full max-w-sm rounded-lg border border-border bg-card p-6">
+          <div className="w-full max-w-sm rounded-lg border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-6">
             <div className="space-y-1">
               <h4 className="text-sm font-medium leading-none">Gladvn UI</h4>
-              <p className="text-sm text-muted-foreground">
+              <p className="text-sm text-neutral-500 dark:text-neutral-400">
                 Open-source UI Component library.
               </p>
             </div>
             <Separator className="my-4" />
-            <div className="text-sm text-muted-foreground">
+            <div className="text-sm text-neutral-500 dark:text-neutral-400">
               Last updated: Today
             </div>
           </div>
@@ -96,13 +96,13 @@ function useSeparatorExamples() {
         ),
         microCode: `<div className="flex flex-col gap-6 w-full max-w-sm">
   <div>
-    <p className="text-xs text-muted-foreground mb-2">
+    <p className="text-xs text-neutral-500 dark:text-neutral-400 mb-2">
       Semantic (default — recognized by screen reader)
     </p>
     <Separator />
   </div>
   <div>
-    <p className="text-xs text-muted-foreground mb-2">
+    <p className="text-xs text-neutral-500 dark:text-neutral-400 mb-2">
       Decorative — <code className="text-xs">aria-hidden="true"</code>
     </p>
     <Separator aria-hidden="true" />
@@ -111,13 +111,13 @@ function useSeparatorExamples() {
         microPreview: (
           <div className="flex flex-col gap-6 w-full max-w-sm">
             <div>
-              <p className="text-xs text-muted-foreground mb-2">
+              <p className="text-xs text-neutral-500 dark:text-neutral-400 mb-2">
                 Semantic (default — recognized by screen reader)
               </p>
               <Separator />
             </div>
             <div>
-              <p className="text-xs text-muted-foreground mb-2">
+              <p className="text-xs text-neutral-500 dark:text-neutral-400 mb-2">
                 Decorative — <code className="text-xs">aria-hidden="true"</code>
               </p>
               <Separator aria-hidden="true" />

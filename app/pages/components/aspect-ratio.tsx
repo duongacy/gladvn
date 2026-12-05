@@ -21,16 +21,16 @@ function useAspectRatioExamples() {
       ),
       microCode: `<AspectRatio
   ratio={16 / 9}
-  className="bg-muted rounded-xl overflow-hidden flex items-center justify-center border border-border"
+  className="bg-neutral-100 dark:bg-neutral-800 rounded-xl overflow-hidden flex items-center justify-center border border-neutral-200 dark:border-neutral-800"
 >
-  <span className="text-foreground font-mono text-lg font-semibold">16:9</span>
+  <span className="text-neutral-900 dark:text-neutral-100 font-mono text-lg font-semibold">16:9</span>
 </AspectRatio>`,
       microPreview: (
         <AspectRatio
           ratio={16 / 9}
-          className="bg-muted rounded-xl overflow-hidden flex items-center justify-center border border-border"
+          className="bg-neutral-100 dark:bg-neutral-800 rounded-xl overflow-hidden flex items-center justify-center border border-neutral-200 dark:border-neutral-800"
         >
-          <span className="text-foreground font-mono text-lg font-semibold">
+          <span className="text-neutral-900 dark:text-neutral-100 font-mono text-lg font-semibold">
             16:9
           </span>
         </AspectRatio>
@@ -44,16 +44,16 @@ function useAspectRatioExamples() {
       ),
       microCode: `<AspectRatio
   ratio={4 / 3}
-  className="bg-muted rounded-xl overflow-hidden flex items-center justify-center border border-border"
+  className="bg-neutral-100 dark:bg-neutral-800 rounded-xl overflow-hidden flex items-center justify-center border border-neutral-200 dark:border-neutral-800"
 >
-  <span className="text-foreground font-mono text-lg font-semibold">4:3</span>
+  <span className="text-neutral-900 dark:text-neutral-100 font-mono text-lg font-semibold">4:3</span>
 </AspectRatio>`,
       microPreview: (
         <AspectRatio
           ratio={4 / 3}
-          className="bg-muted rounded-xl overflow-hidden flex items-center justify-center border border-border"
+          className="bg-neutral-100 dark:bg-neutral-800 rounded-xl overflow-hidden flex items-center justify-center border border-neutral-200 dark:border-neutral-800"
         >
-          <span className="text-foreground font-mono text-lg font-semibold">
+          <span className="text-neutral-900 dark:text-neutral-100 font-mono text-lg font-semibold">
             4:3
           </span>
         </AspectRatio>
@@ -67,16 +67,16 @@ function useAspectRatioExamples() {
       ),
       microCode: `<AspectRatio
   ratio={1}
-  className="bg-muted rounded-xl overflow-hidden flex items-center justify-center border border-border"
+  className="bg-neutral-100 dark:bg-neutral-800 rounded-xl overflow-hidden flex items-center justify-center border border-neutral-200 dark:border-neutral-800"
 >
-  <span className="text-foreground font-mono text-lg font-semibold">1:1</span>
+  <span className="text-neutral-900 dark:text-neutral-100 font-mono text-lg font-semibold">1:1</span>
 </AspectRatio>`,
       microPreview: (
         <AspectRatio
           ratio={1}
-          className="bg-muted rounded-xl overflow-hidden flex items-center justify-center border border-border"
+          className="bg-neutral-100 dark:bg-neutral-800 rounded-xl overflow-hidden flex items-center justify-center border border-neutral-200 dark:border-neutral-800"
         >
-          <span className="text-foreground font-mono text-lg font-semibold">
+          <span className="text-neutral-900 dark:text-neutral-100 font-mono text-lg font-semibold">
             1:1
           </span>
         </AspectRatio>
@@ -136,9 +136,9 @@ function useAspectRatioExamples() {
       ),
       microCode: `<AspectRatio
   ratio={16 / 9}
-  className="rounded-xl overflow-hidden bg-muted border border-border"
+  className="rounded-xl overflow-hidden bg-neutral-100 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-800"
 >
-  <div className="w-full h-full flex flex-col items-center justify-center gap-2 text-muted-foreground">
+  <div className="w-full h-full flex flex-col items-center justify-center gap-2 text-neutral-500 dark:text-neutral-400">
     <PlayCircle className="size-12 stroke-[1.5]" />
     <span className="font-medium">Video Player Placeholder</span>
   </div>
@@ -146,9 +146,9 @@ function useAspectRatioExamples() {
       microPreview: (
         <AspectRatio
           ratio={16 / 9}
-          className="rounded-xl overflow-hidden bg-muted border border-border"
+          className="rounded-xl overflow-hidden bg-neutral-100 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-800"
         >
-          <div className="w-full h-full flex flex-col items-center justify-center gap-2 text-muted-foreground">
+          <div className="w-full h-full flex flex-col items-center justify-center gap-2 text-neutral-500 dark:text-neutral-400">
             <PlayCircle className="size-12 stroke-[1.5]" aria-hidden="true" />
             <span className="font-medium">Video Player Placeholder</span>
           </div>
@@ -163,9 +163,9 @@ function useAspectRatioExamples() {
       ),
       microCode: `<AspectRatio
   ratio={4 / 3}
-  className="rounded-xl overflow-hidden bg-muted border border-border"
+  className="rounded-xl overflow-hidden bg-neutral-100 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-800"
 >
-  <div className="w-full h-full flex flex-col items-center justify-center gap-2 text-muted-foreground">
+  <div className="w-full h-full flex flex-col items-center justify-center gap-2 text-neutral-500 dark:text-neutral-400">
     <svg
       width="48"
       height="48"
@@ -186,9 +186,9 @@ function useAspectRatioExamples() {
       microPreview: (
         <AspectRatio
           ratio={4 / 3}
-          className="rounded-xl overflow-hidden bg-muted border border-border"
+          className="rounded-xl overflow-hidden bg-neutral-100 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-800"
         >
-          <div className="w-full h-full flex flex-col items-center justify-center gap-2 text-muted-foreground">
+          <div className="w-full h-full flex flex-col items-center justify-center gap-2 text-neutral-500 dark:text-neutral-400">
             <svg
               width="48"
               height="48"
@@ -214,16 +214,16 @@ function useAspectRatioExamples() {
       description: t("Tỷ lệ tùy chỉnh 2.35", "Custom ratio 2.35"),
       microCode: `<AspectRatio
   ratio={2.35}
-  className="bg-muted rounded-xl overflow-hidden flex items-center justify-center border border-dashed border-border"
+  className="bg-neutral-100 dark:bg-neutral-800 rounded-xl overflow-hidden flex items-center justify-center border border-dashed border-neutral-300 dark:border-neutral-700"
 >
-  <span className="text-muted-foreground font-mono text-sm">ratio={2.35}</span>
+  <span className="text-neutral-500 dark:text-neutral-400 font-mono text-sm">ratio={2.35}</span>
 </AspectRatio>`,
       microPreview: (
         <AspectRatio
           ratio={2.35}
-          className="bg-muted rounded-xl overflow-hidden flex items-center justify-center border border-dashed border-border"
+          className="bg-neutral-100 dark:bg-neutral-800 rounded-xl overflow-hidden flex items-center justify-center border border-dashed border-neutral-300 dark:border-neutral-700"
         >
-          <span className="text-muted-foreground font-mono text-sm">
+          <span className="text-neutral-500 dark:text-neutral-400 font-mono text-sm">
             ratio={2.35}
           </span>
         </AspectRatio>
@@ -234,16 +234,16 @@ function useAspectRatioExamples() {
       description: t("Tỷ lệ tùy chỉnh 1.85", "Custom ratio 1.85"),
       microCode: `<AspectRatio
   ratio={1.85}
-  className="bg-muted rounded-xl overflow-hidden flex items-center justify-center border border-dashed border-border"
+  className="bg-neutral-100 dark:bg-neutral-800 rounded-xl overflow-hidden flex items-center justify-center border border-dashed border-neutral-300 dark:border-neutral-700"
 >
-  <span className="text-muted-foreground font-mono text-sm">ratio={1.85}</span>
+  <span className="text-neutral-500 dark:text-neutral-400 font-mono text-sm">ratio={1.85}</span>
 </AspectRatio>`,
       microPreview: (
         <AspectRatio
           ratio={1.85}
-          className="bg-muted rounded-xl overflow-hidden flex items-center justify-center border border-dashed border-border"
+          className="bg-neutral-100 dark:bg-neutral-800 rounded-xl overflow-hidden flex items-center justify-center border border-dashed border-neutral-300 dark:border-neutral-700"
         >
-          <span className="text-muted-foreground font-mono text-sm">
+          <span className="text-neutral-500 dark:text-neutral-400 font-mono text-sm">
             ratio={1.85}
           </span>
         </AspectRatio>
@@ -254,16 +254,16 @@ function useAspectRatioExamples() {
       description: t("Tỷ lệ tùy chỉnh 0.8", "Custom ratio 0.8"),
       microCode: `<AspectRatio
   ratio={0.8}
-  className="bg-muted rounded-xl overflow-hidden flex items-center justify-center border border-dashed border-border"
+  className="bg-neutral-100 dark:bg-neutral-800 rounded-xl overflow-hidden flex items-center justify-center border border-dashed border-neutral-300 dark:border-neutral-700"
 >
-  <span className="text-muted-foreground font-mono text-sm">ratio={0.8}</span>
+  <span className="text-neutral-500 dark:text-neutral-400 font-mono text-sm">ratio={0.8}</span>
 </AspectRatio>`,
       microPreview: (
         <AspectRatio
           ratio={0.8}
-          className="bg-muted rounded-xl overflow-hidden flex items-center justify-center border border-dashed border-border"
+          className="bg-neutral-100 dark:bg-neutral-800 rounded-xl overflow-hidden flex items-center justify-center border border-dashed border-neutral-300 dark:border-neutral-700"
         >
-          <span className="text-muted-foreground font-mono text-sm">
+          <span className="text-neutral-500 dark:text-neutral-400 font-mono text-sm">
             ratio={0.8}
           </span>
         </AspectRatio>

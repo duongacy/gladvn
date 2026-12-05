@@ -46,15 +46,15 @@ function useCollapsibleExamples() {
         <span className="sr-only">Toggle</span>
       </CollapsibleTrigger>
     </div>
-    <div className="rounded-md border border-border bg-muted/50 px-4 py-3 font-mono text-sm">
+    <div className="rounded-md border border-neutral-200 dark:border-neutral-800 bg-neutral-100/70 dark:bg-neutral-800/60 px-4 py-3 font-mono text-sm">
       @radix-ui/primitives
     </div>
     <CollapsibleContent>
       <div className="flex flex-col gap-2">
-        <div className="rounded-md border border-border bg-muted/50 px-4 py-3 font-mono text-sm">
+        <div className="rounded-md border border-neutral-200 dark:border-neutral-800 bg-neutral-100/70 dark:bg-neutral-800/60 px-4 py-3 font-mono text-sm">
           @radix-ui/colors
         </div>
-        <div className="rounded-md border border-border bg-muted/50 px-4 py-3 font-mono text-sm">
+        <div className="rounded-md border border-neutral-200 dark:border-neutral-800 bg-neutral-100/70 dark:bg-neutral-800/60 px-4 py-3 font-mono text-sm">
           @stitches/react
         </div>
       </div>
@@ -81,15 +81,15 @@ function useCollapsibleExamples() {
                   <span className="sr-only">Toggle</span>
                 </CollapsibleTrigger>
               </div>
-              <div className="rounded-md border border-border bg-muted/50 px-4 py-3 font-mono text-sm">
+              <div className="rounded-md border border-neutral-200 dark:border-neutral-800 bg-neutral-100/70 dark:bg-neutral-800/60 px-4 py-3 font-mono text-sm">
                 @radix-ui/primitives
               </div>
               <CollapsibleContent>
                 <div className="flex flex-col gap-2">
-                  <div className="rounded-md border border-border bg-muted/50 px-4 py-3 font-mono text-sm">
+                  <div className="rounded-md border border-neutral-200 dark:border-neutral-800 bg-neutral-100/70 dark:bg-neutral-800/60 px-4 py-3 font-mono text-sm">
                     @radix-ui/colors
                   </div>
-                  <div className="rounded-md border border-border bg-muted/50 px-4 py-3 font-mono text-sm">
+                  <div className="rounded-md border border-neutral-200 dark:border-neutral-800 bg-neutral-100/70 dark:bg-neutral-800/60 px-4 py-3 font-mono text-sm">
                     @stitches/react
                   </div>
                 </div>
@@ -121,12 +121,12 @@ function useCollapsibleExamples() {
         <span className="sr-only">Toggle</span>
       </CollapsibleTrigger>
     </div>
-    <div className="rounded-md border border-border bg-muted/50 px-4 py-3 font-mono text-sm">
+    <div className="rounded-md border border-neutral-200 dark:border-neutral-800 bg-neutral-100/70 dark:bg-neutral-800/60 px-4 py-3 font-mono text-sm">
       @radix-ui/react-toolbar
     </div>
     <CollapsibleContent>
       <div className="flex flex-col gap-2">
-        <div className="rounded-md border border-border bg-muted/50 px-4 py-3 font-mono text-sm">
+        <div className="rounded-md border border-neutral-200 dark:border-neutral-800 bg-neutral-100/70 dark:bg-neutral-800/60 px-4 py-3 font-mono text-sm">
           @radix-ui/react-popover
         </div>
       </div>
@@ -151,12 +151,12 @@ function useCollapsibleExamples() {
                   <span className="sr-only">Toggle</span>
                 </CollapsibleTrigger>
               </div>
-              <div className="rounded-md border border-border bg-muted/50 px-4 py-3 font-mono text-sm">
+              <div className="rounded-md border border-neutral-200 dark:border-neutral-800 bg-neutral-100/70 dark:bg-neutral-800/60 px-4 py-3 font-mono text-sm">
                 @radix-ui/react-toolbar
               </div>
               <CollapsibleContent>
                 <div className="flex flex-col gap-2">
-                  <div className="rounded-md border border-border bg-muted/50 px-4 py-3 font-mono text-sm">
+                  <div className="rounded-md border border-neutral-200 dark:border-neutral-800 bg-neutral-100/70 dark:bg-neutral-800/60 px-4 py-3 font-mono text-sm">
                     @radix-ui/react-popover
                   </div>
                 </div>

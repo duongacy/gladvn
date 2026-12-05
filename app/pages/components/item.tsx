@@ -61,7 +61,7 @@ function useItemExamples() {
           "Item with icon or avatar.",
         ),
         microCode: `<Item className="w-full">
-  <ItemMedia className="bg-primary/10 text-primary rounded-md p-2">
+  <ItemMedia className="bg-primary-50 dark:bg-primary-950/60 text-primary-600 dark:text-primary-400 rounded-md p-2">
     <UserIcon className="size-4" />
   </ItemMedia>
   <ItemContent>
@@ -71,7 +71,7 @@ function useItemExamples() {
 </Item>`,
         microPreview: (
           <Item size={globalSize} className="w-full">
-            <ItemMedia className="bg-primary/10 text-primary rounded-md p-2">
+            <ItemMedia className="bg-primary-50 dark:bg-primary-950/60 text-primary-600 dark:text-primary-400 rounded-md p-2">
               <UserIcon className="size-4" />
             </ItemMedia>
             <ItemContent>
@@ -124,7 +124,7 @@ function useItemExamples() {
   <Item>
     <ItemMedia
       variant="icon"
-      className="bg-primary/10 text-primary"
+      className="bg-primary-50 dark:bg-primary-950/60 text-primary-600 dark:text-primary-400"
     >
       <CheckIcon className="size-4" />
     </ItemMedia>
@@ -133,8 +133,8 @@ function useItemExamples() {
     </ItemContent>
   </Item>
   <Item>
-    <ItemMedia variant="image" className="bg-muted">
-      <UserIcon className="size-4 text-muted-foreground" />
+    <ItemMedia variant="image" className="bg-neutral-100 dark:bg-neutral-800">
+      <UserIcon className="size-4 text-neutral-500 dark:text-neutral-400" />
     </ItemMedia>
     <ItemContent>
       <ItemTitle>Image Variant</ItemTitle>
@@ -144,7 +144,7 @@ function useItemExamples() {
         microPreview: (
           <div className="flex flex-col gap-3 w-full">
             <Item size={globalSize}>
-              <ItemMedia variant="icon" className="bg-primary/10 text-primary">
+              <ItemMedia variant="icon" className="bg-primary-50 dark:bg-primary-950/60 text-primary-600 dark:text-primary-400">
                 <CheckIcon className="size-4" />
               </ItemMedia>
               <ItemContent>
@@ -152,8 +152,8 @@ function useItemExamples() {
               </ItemContent>
             </Item>
             <Item size={globalSize}>
-              <ItemMedia variant="image" className="bg-muted">
-                <UserIcon className="size-4 text-muted-foreground" />
+              <ItemMedia variant="image" className="bg-neutral-100 dark:bg-neutral-800">
+                <UserIcon className="size-4 text-neutral-500 dark:text-neutral-400" />
               </ItemMedia>
               <ItemContent>
                 <ItemTitle>Image Variant</ItemTitle>
@@ -236,7 +236,7 @@ function useItemExamples() {
   <ItemSeparator />
   <Item>
     <ItemContent>
-      <ItemTitle className="text-destructive">
+      <ItemTitle className="text-destructive-600 dark:text-destructive-400">
         Delete Account
       </ItemTitle>
     </ItemContent>
@@ -258,7 +258,7 @@ function useItemExamples() {
             <ItemSeparator />
             <Item size={globalSize}>
               <ItemContent>
-                <ItemTitle className="text-destructive">
+                <ItemTitle className="text-destructive-600 dark:text-destructive-400">
                   Delete Account
                 </ItemTitle>
               </ItemContent>
@@ -273,13 +273,13 @@ function useItemExamples() {
           "Complex Item with ItemHeader and ItemFooter.",
         ),
         microCode: `<Item className="w-full max-w-sm mx-auto flex-col items-start gap-2">
-  <ItemHeader className="text-xs text-muted-foreground">
+  <ItemHeader className="text-xs text-neutral-500 dark:text-neutral-400">
     Order #12345
   </ItemHeader>
   <ItemContent>
     <ItemTitle>Mechanical Keyboard v2</ItemTitle>
   </ItemContent>
-  <ItemFooter className="text-xs text-success flex items-center gap-1">
+  <ItemFooter className="text-xs text-success-600 dark:text-success-400 flex items-center gap-1">
     <CheckIcon className="size-3" /> Delivered
   </ItemFooter>
 </Item>`,
@@ -288,13 +288,13 @@ function useItemExamples() {
             size={globalSize}
             className="w-full max-w-sm mx-auto flex-col items-start gap-2"
           >
-            <ItemHeader className="text-xs text-muted-foreground">
+            <ItemHeader className="text-xs text-neutral-500 dark:text-neutral-400">
               Order #12345
             </ItemHeader>
             <ItemContent>
               <ItemTitle>Mechanical Keyboard v2</ItemTitle>
             </ItemContent>
-            <ItemFooter className="text-xs text-success flex items-center gap-1">
+            <ItemFooter className="text-xs text-success-600 dark:text-success-400 flex items-center gap-1">
               <CheckIcon className="size-3" /> Delivered
             </ItemFooter>
           </Item>

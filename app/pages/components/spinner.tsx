@@ -34,16 +34,16 @@ function useSpinnerExamples() {
           "Truyền className để override màu sắc — Spinner kế thừa currentColor của SVG.",
           "Pass className to override colors — Spinner inherits currentColor from SVG."
         ),
-        microCode: `<Spinner className="text-primary" />
-<Spinner className="text-destructive" />
-<Spinner className="text-warning" />
-<Spinner className="text-success" />`,
+        microCode: `<Spinner className="text-primary-600 dark:text-primary-400" />
+<Spinner className="text-destructive-600 dark:text-destructive-400" />
+<Spinner className="text-warning-600 dark:text-warning-400" />
+<Spinner className="text-success-600 dark:text-success-400" />`,
         microPreview: (
           <div className="flex items-center gap-4">
-            <Spinner size={globalSize} className="text-primary" />
-            <Spinner size={globalSize} className="text-destructive" />
-            <Spinner size={globalSize} className="text-warning" />
-            <Spinner size={globalSize} className="text-success" />
+            <Spinner size={globalSize} className="text-primary-600 dark:text-primary-400" />
+            <Spinner size={globalSize} className="text-destructive-600 dark:text-destructive-400" />
+            <Spinner size={globalSize} className="text-warning-600 dark:text-warning-400" />
+            <Spinner size={globalSize} className="text-success-600 dark:text-success-400" />
           </div>
         ),
       },
@@ -55,20 +55,20 @@ function useSpinnerExamples() {
         ),
         microCode: `<button
   disabled
-  className="flex items-center gap-2 px-4 py-2 rounded-md bg-primary text-primary-foreground text-sm opacity-70"
+  className="flex items-center gap-2 px-4 py-2 rounded-md bg-primary-600 text-white text-sm opacity-70"
 >
   <Spinner
     size="sm"
-    className="text-primary-foreground"
+    className="text-white"
   />
   Saving...
 </button>`,
         microPreview: (
           <button
             disabled
-            className="flex items-center gap-2 px-4 py-2 rounded-md bg-primary text-primary-foreground text-sm opacity-70 cursor-not-allowed"
+            className="flex items-center gap-2 px-4 py-2 rounded-md bg-primary-600 text-white text-sm opacity-70 cursor-not-allowed"
           >
-            <Spinner size={globalSize} className="text-primary-foreground" />
+            <Spinner size={globalSize} className="text-white" />
             Saving...
           </button>
         ),
@@ -79,17 +79,17 @@ function useSpinnerExamples() {
           "Đặt Spinner trên một overlay để chặn tương tác trong khi tải nội dung.",
           "Place Spinner on an overlay to block interactions while loading content."
         ),
-        microCode: `<div className="relative rounded-xl border border-border bg-card h-32">
-  <div className="absolute inset-0 flex items-center justify-center bg-background/60 rounded-xl">
-    <Spinner size="lg" className="text-primary" />
+        microCode: `<div className="relative rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 h-32">
+  <div className="absolute inset-0 flex items-center justify-center bg-white/70 dark:bg-neutral-950/70 rounded-xl">
+    <Spinner size="lg" className="text-primary-600 dark:text-primary-400" />
   </div>
 </div>`,
         microPreview: (
-          <div className="relative rounded-xl border border-border bg-card h-32 w-full max-w-sm">
-            <div className="absolute inset-0 flex items-center justify-center bg-background/60 rounded-xl">
-              <Spinner size={globalSize} className="text-primary" />
+          <div className="relative rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 h-32 w-full max-w-sm">
+            <div className="absolute inset-0 flex items-center justify-center bg-white/70 dark:bg-neutral-950/70 rounded-xl">
+              <Spinner size={globalSize} className="text-primary-600 dark:text-primary-400" />
             </div>
-            <div className="p-4 text-sm text-muted-foreground">
+            <div className="p-4 text-sm text-neutral-500 dark:text-neutral-400">
               Content is loading...
             </div>
           </div>
@@ -123,7 +123,7 @@ export default function SpinnerShowcase() {
                 người dùng bật <DocsCode>prefers-reduced-motion</DocsCode> (
                 <DocsCode>motion-reduce:animate-none</DocsCode>). Màu mặc định
                 là <DocsCode>currentColor</DocsCode> — override bằng{" "}
-                <DocsCode>className="text-primary"</DocsCode> hoặc tương tự.
+                <DocsCode>className="text-primary-600 dark:text-primary-400"</DocsCode> hoặc tương tự.
               </>,
               <>
                 <DocsCode>Spinner</DocsCode> renders the{" "}
@@ -133,7 +133,7 @@ export default function SpinnerShowcase() {
                 <DocsCode>prefers-reduced-motion</DocsCode> (
                 <DocsCode>motion-reduce:animate-none</DocsCode>). Default color
                 is <DocsCode>currentColor</DocsCode> — override with{" "}
-                <DocsCode>className="text-primary"</DocsCode> or similar.
+                <DocsCode>className="text-primary-600 dark:text-primary-400"</DocsCode> or similar.
               </>
             )}
           </DocsP>

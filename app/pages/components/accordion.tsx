@@ -196,7 +196,7 @@ function useAccordionExamples() {
         "A specific AccordionItem with its own background to stand out."
       ),
       microCode: `<Accordion className="divide-y divide-border">
-  <AccordionItem value="featured" className="rounded-lg bg-primary/5 px-2">
+  <AccordionItem value="featured" className="rounded-lg bg-primary-50/70 dark:bg-primary-950/40 px-2">
     <AccordionTrigger>Featured Plan</AccordionTrigger>
     <AccordionContent>
       This is our most popular plan. Includes all features plus priority support.
@@ -217,7 +217,7 @@ function useAccordionExamples() {
 </Accordion>`,
       microPreview: (
         <Accordion className="divide-y divide-border">
-          <AccordionItem value="featured" className="rounded-lg bg-primary/5 px-2">
+          <AccordionItem value="featured" className="rounded-lg bg-primary-50/70 dark:bg-primary-950/40 px-2">
             <AccordionTrigger>Featured Plan</AccordionTrigger>
             <AccordionContent>
               This is our most popular plan. Includes all features plus priority support.
@@ -252,15 +252,15 @@ function useAccordionExamples() {
       <div className="divide-y divide-border">
         <div className="flex items-center justify-between px-6 py-3">
           <span className="text-sm">New signup</span>
-          <span className="text-xs text-muted-foreground">2 min ago</span>
+          <span className="text-xs text-neutral-500 dark:text-neutral-400">2 min ago</span>
         </div>
         <div className="flex items-center justify-between px-6 py-3">
           <span className="text-sm">Plan upgraded</span>
-          <span className="text-xs text-muted-foreground">1 hr ago</span>
+          <span className="text-xs text-neutral-500 dark:text-neutral-400">1 hr ago</span>
         </div>
         <div className="flex items-center justify-between px-6 py-3">
           <span className="text-sm">Invoice paid</span>
-          <span className="text-xs text-muted-foreground">Yesterday</span>
+          <span className="text-xs text-neutral-500 dark:text-neutral-400">Yesterday</span>
         </div>
       </div>
     </AccordionContent>
@@ -274,15 +274,15 @@ function useAccordionExamples() {
               <div className="divide-y divide-border">
                 <div className="flex items-center justify-between px-6 py-3">
                   <span className="text-sm">New signup</span>
-                  <span className="text-xs text-muted-foreground">2 min ago</span>
+                  <span className="text-xs text-neutral-500 dark:text-neutral-400">2 min ago</span>
                 </div>
                 <div className="flex items-center justify-between px-6 py-3">
                   <span className="text-sm">Plan upgraded</span>
-                  <span className="text-xs text-muted-foreground">1 hr ago</span>
+                  <span className="text-xs text-neutral-500 dark:text-neutral-400">1 hr ago</span>
                 </div>
                 <div className="flex items-center justify-between px-6 py-3">
                   <span className="text-sm">Invoice paid</span>
-                  <span className="text-xs text-muted-foreground">Yesterday</span>
+                  <span className="text-xs text-neutral-500 dark:text-neutral-400">Yesterday</span>
                 </div>
               </div>
             </AccordionContent>

@@ -10,7 +10,7 @@ import {
   AlertDescription,
   AlertIcon,
   type AlertProps,
-  AlertTitle
+  AlertTitle,
 } from "../../components/micro/alert";
 import { Button } from "../../components/micro/button";
 import { cn } from "../../lib/utils";
@@ -21,6 +21,7 @@ export type AlertPresetProps = AlertProps & {
   icon?: React.ReactElement;
   action?: React.ReactNode;
   dismissible?: boolean;
+  dismissAriaLabel?: string;
   onDismiss?: () => void;
   defaultOpen?: boolean;
 };
@@ -33,6 +34,7 @@ const AlertPreset = React.forwardRef<HTMLDivElement, AlertPresetProps>(
       icon,
       action,
       dismissible = false,
+      dismissAriaLabel = "Dismiss alert",
       onDismiss,
       defaultOpen = true,
       children,
@@ -44,19 +46,19 @@ const AlertPreset = React.forwardRef<HTMLDivElement, AlertPresetProps>(
   ) => {
     const [isOpen, setIsOpen] = React.useState(defaultOpen);
 
-    if (!isOpen) return null;
-
     const handleDismiss = React.useCallback(() => {
       setIsOpen(false);
       onDismiss?.();
     }, [onDismiss]);
+
+    if (!isOpen) return null;
 
     return (
       <Alert
         ref={ref}
         color={color}
         className={cn(
-          "flex w-full flex-col gap-3 @sm/alert:flex-row @sm/alert:items-start",
+          "flex flex-col gap-3 @sm/alert:flex-row @sm/alert:items-start",
           {
             "pr-8 data-[size=sm]:pr-7 data-[size=lg]:pr-10": dismissible,
           },
@@ -66,7 +68,7 @@ const AlertPreset = React.forwardRef<HTMLDivElement, AlertPresetProps>(
       >
         <div className="flex flex-1 items-start gap-3">
           {icon && <AlertIcon render={icon} className="mt-0.5 shrink-0" />}
-          <div className="flex-1 space-y-0.5">
+          <div className="min-w-0 flex-1 space-y-0.5">
             {title && <AlertTitle>{title}</AlertTitle>}
             {description && <AlertDescription>{description}</AlertDescription>}
             {children}
@@ -82,12 +84,12 @@ const AlertPreset = React.forwardRef<HTMLDivElement, AlertPresetProps>(
             variant="ghost"
             color={color as React.ComponentProps<typeof Button>["color"]}
             size="sm"
-            className="absolute right-1 top-1 p-0 size-6 data-[size=sm]:size-5 data-[size=lg]:size-7"
+            className="absolute top-1 right-1 size-6 p-0 data-[size=sm]:size-5 data-[size=lg]:size-7"
             onClick={handleDismiss}
-            aria-label="Dismiss alert"
+            aria-label={dismissAriaLabel}
             iconOnly
           >
-            <XIcon aria-hidden="true" className="size-3.5 data-[size=sm]:size-3 data-[size=lg]:size-4" />
+            <XIcon aria-hidden="true" />
           </Button>
         )}
       </Alert>

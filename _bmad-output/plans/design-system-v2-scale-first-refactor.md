@@ -2,7 +2,7 @@
 
 **Role:** Principal Design System Engineer responsible for upgrading `@gladvn` across `src/styles/*`, `src/components/micro/*`, `src/components/macro/*`, `src/components/blocks/*`, `app/*`, and test suites.
 **Baseline Branch:** `main` (`v0.2.72`)
-**Status:** In Progress (13 / 31 batches completed)
+**Status:** In Progress (14 / 31 batches completed)
 
 ---
 
@@ -164,7 +164,7 @@ Every single file in `src/components/micro/*` and `src/components/macro/*` must 
 - [x] **Batch 1.11 — Complex Widgets (5):** `calendar.tsx`, `carousel.tsx`, `chart.tsx`, `resizable.tsx`, `sidebar.tsx`.
 
 ### Phase 2 — 24 Existing Macro Presets + `PasswordInputPreset` & `TablePreset` (6 Batches + Unit Tests)
-- [ ] **Batch 2.1 — Display Presets (5):** `accordion-preset.tsx`, `alert-preset.tsx`, `avatar-preset.tsx`, `breadcrumb-preset.tsx`, `card-preset.tsx` (+ tests).
+- [x] **Batch 2.1 — Display Presets (5):** `accordion-preset.tsx`, `alert-preset.tsx`, `avatar-preset.tsx`, `breadcrumb-preset.tsx`, `card-preset.tsx` (+ tests).
 - [ ] **Batch 2.2 — Input Presets & New `PasswordInputPreset` (5 + exports):** `field-preset.tsx`, `input-preset.tsx`, `textarea-preset.tsx`, `input-otp-preset.tsx`, new `password-input-preset.tsx`, plus exports in `src/components/macro/index.ts`, `src/preset.ts`, `src/index.ts` (+ tests).
 - [ ] **Batch 2.3 — Choice & Range Presets (5):** `checkbox-preset.tsx`, `radio-group-preset.tsx`, `switch-preset.tsx`, `slider-preset.tsx`, `progress-preset.tsx` (+ tests).
 - [ ] **Batch 2.4 — Selection & Date Presets (3):** `select-preset.tsx`, `combobox-preset.tsx`, `date-picker.tsx`.

@@ -4,16 +4,16 @@ import {
   Accordion,
   AccordionContent,
   AccordionItem,
-  AccordionTrigger
+  AccordionTrigger,
 } from "../../components/micro/accordion";
 import { cn } from "../../lib/utils";
 
-export interface AccordionPresetItem {
+export type AccordionPresetItem = {
   value: string;
   title: React.ReactNode;
   content: React.ReactNode;
   disabled?: boolean;
-}
+};
 
 export type AccordionPresetProps = React.ComponentProps<typeof Accordion> & {
   items: AccordionPresetItem[];
@@ -24,7 +24,14 @@ const AccordionPreset = React.forwardRef<
   AccordionPresetProps
 >(({ items, className, ...accordionProps }, ref) => {
   return (
-    <Accordion ref={ref} className={cn("divide-y divide-border", className)} {...accordionProps}>
+    <Accordion
+      ref={ref}
+      className={cn(
+        "divide-y divide-neutral-200 dark:divide-neutral-800",
+        className,
+      )}
+      {...accordionProps}
+    >
       {items.map((item) => (
         <AccordionItem
           key={item.value}

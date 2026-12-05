@@ -4,7 +4,7 @@ import {
   Avatar,
   AvatarBadge,
   AvatarFallback,
-  AvatarImage
+  AvatarImage,
 } from "../../components/micro/avatar";
 import { cn } from "../../lib/utils";
 
@@ -38,15 +38,12 @@ const AvatarPreset = React.forwardRef<
       {status && (
         <AvatarBadge
           aria-label={status}
-          className={cn(
-            "absolute z-10 right-0 bottom-0",
-            {
-              "bg-success": status === "online",
-              "bg-warning": status === "away",
-              "bg-destructive": status === "busy",
-              "bg-muted-foreground/50": status === "offline",
-            }
-          )}
+          className={cn("absolute right-0 bottom-0 z-10", {
+            "bg-success-500 dark:bg-success-400": status === "online",
+            "bg-warning-500 dark:bg-warning-400": status === "away",
+            "bg-destructive-500 dark:bg-destructive-400": status === "busy",
+            "bg-neutral-400 dark:bg-neutral-500": status === "offline",
+          })}
         />
       )}
       {avatarProps.children}

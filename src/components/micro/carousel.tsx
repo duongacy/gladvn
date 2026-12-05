@@ -68,10 +68,10 @@ const Carousel = React.forwardRef<
     const [canScrollPrev, setCanScrollPrev] = React.useState(false);
     const [canScrollNext, setCanScrollNext] = React.useState(false);
 
-    const onSelect = React.useCallback((api: CarouselApi) => {
-      if (!api) return;
-      setCanScrollPrev(api.canScrollPrev());
-      setCanScrollNext(api.canScrollNext());
+    const onSelect = React.useCallback((emblaApi: CarouselApi) => {
+      if (!emblaApi) return;
+      setCanScrollPrev(emblaApi.canScrollPrev());
+      setCanScrollNext(emblaApi.canScrollNext());
     }, []);
 
     const scrollPrev = React.useCallback(() => {
@@ -128,19 +128,31 @@ const Carousel = React.forwardRef<
       };
     }, [api, onSelect]);
 
+    const contextValue = React.useMemo(
+      () => ({
+        carouselRef,
+        api,
+        opts,
+        orientation,
+        scrollPrev,
+        scrollNext,
+        canScrollPrev,
+        canScrollNext,
+      }),
+      [
+        carouselRef,
+        api,
+        opts,
+        orientation,
+        scrollPrev,
+        scrollNext,
+        canScrollPrev,
+        canScrollNext,
+      ],
+    );
+
     return (
-      <CarouselContext.Provider
-        value={{
-          carouselRef,
-          api,
-          opts,
-          orientation,
-          scrollPrev,
-          scrollNext,
-          canScrollPrev,
-          canScrollNext,
-        }}
-      >
+      <CarouselContext.Provider value={contextValue}>
         <div
           ref={ref}
           onKeyDownCapture={handleKeyDown}
@@ -166,7 +178,7 @@ const CarouselContent = React.forwardRef<
   const { carouselRef } = useCarousel();
 
   const setRefs = React.useCallback(
-    (node: HTMLDivElement) => {
+    (node: HTMLDivElement | null) => {
       carouselRef(node);
       if (typeof ref === "function") {
         ref(node);
@@ -209,7 +221,7 @@ const CarouselItem = React.forwardRef<
 CarouselItem.displayName = "CarouselItem";
 
 const carouselButtonClasses =
-  "inline-flex size-8 shrink-0 items-center justify-center rounded-full border border-border bg-background touch-manipulation transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50";
+  "inline-flex size-8 shrink-0 items-center justify-center rounded-full border border-neutral-200 bg-white text-neutral-700 touch-manipulation transition-colors outline-none hover:border-neutral-300 hover:bg-neutral-50 hover:text-neutral-900 focus-visible:border-primary-600 focus-visible:ring-3 focus-visible:ring-primary-500/20 disabled:pointer-events-none disabled:opacity-50 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:border-neutral-700 dark:hover:bg-neutral-800 dark:hover:text-neutral-100 dark:focus-visible:border-primary-400 dark:focus-visible:ring-primary-400/25";
 
 const CarouselPrevious = React.forwardRef<
   HTMLButtonElement,
@@ -260,19 +272,19 @@ CarouselNext.displayName = "CarouselNext";
 const CarouselDots = React.forwardRef<
   HTMLDivElement,
   React.ComponentProps<"div">
->(({ className, ...props }, ref) => {
+>(({ className, onClick, ...props }, ref) => {
   const { api } = useCarousel();
   const [selectedIndex, setSelectedIndex] = React.useState(0);
   const [scrollSnaps, setScrollSnaps] = React.useState<number[]>([]);
 
-  const onInit = React.useCallback((api: CarouselApi) => {
-    if (!api) return;
-    setScrollSnaps(api.scrollSnapList());
+  const onInit = React.useCallback((emblaApi: CarouselApi) => {
+    if (!emblaApi) return;
+    setScrollSnaps(emblaApi.scrollSnapList());
   }, []);
 
-  const onSelect = React.useCallback((api: CarouselApi) => {
-    if (!api) return;
-    setSelectedIndex(api.selectedScrollSnap());
+  const onSelect = React.useCallback((emblaApi: CarouselApi) => {
+    if (!emblaApi) return;
+    setSelectedIndex(emblaApi.selectedScrollSnap());
   }, []);
 
   React.useEffect(() => {
@@ -292,6 +304,21 @@ const CarouselDots = React.forwardRef<
     };
   }, [api, onInit, onSelect]);
 
+  const handleContainerClick = React.useCallback(
+    (e: React.MouseEvent<HTMLDivElement>) => {
+      onClick?.(e);
+      const target = (e.target as HTMLElement).closest<HTMLButtonElement>(
+        "[data-dot-index]",
+      );
+      if (!target) return;
+      const index = Number(target.dataset.dotIndex);
+      if (!Number.isNaN(index)) {
+        api?.scrollTo(index);
+      }
+    },
+    [api, onClick],
+  );
+
   if (scrollSnaps.length === 0) return null;
 
   return (
@@ -299,6 +326,7 @@ const CarouselDots = React.forwardRef<
       ref={ref}
       data-slot="carousel-dots"
       className={cn("flex items-center justify-center gap-2", className)}
+      onClick={handleContainerClick}
       {...props}
     >
       {scrollSnaps.map((_, index) => (
@@ -306,15 +334,15 @@ const CarouselDots = React.forwardRef<
           key={index}
           type="button"
           data-slot="carousel-dot"
+          data-dot-index={index}
           data-active={index === selectedIndex ? "" : undefined}
           aria-label={`Go to slide ${index + 1}`}
           aria-current={index === selectedIndex ? "true" : "false"}
           className={cn(
             "size-2 rounded-full transition-all duration-300 motion-reduce:transition-none",
-            "bg-primary/20 hover:bg-primary/40 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-            "data-active:w-6 data-active:bg-primary",
+            "bg-neutral-300 outline-none hover:bg-neutral-400 focus-visible:ring-3 focus-visible:ring-primary-500/20 dark:bg-neutral-700 dark:hover:bg-neutral-600 dark:focus-visible:ring-primary-400/25",
+            "data-active:w-6 data-active:bg-primary-600 dark:data-active:bg-primary-400",
           )}
-          onClick={() => api?.scrollTo(index)}
         />
       ))}
     </div>
@@ -330,5 +358,5 @@ export {
   CarouselNext,
   CarouselPrevious,
   useCarousel,
-  type CarouselApi
+  type CarouselApi,
 };

@@ -31,7 +31,7 @@ const inputOTPVariants = cva(
   },
 );
 
-type DistributiveOmit<T, K extends keyof unknown> = T extends unknown
+type DistributiveOmit<T, K extends PropertyKey> = T extends unknown
   ? Omit<T, K>
   : never;
 

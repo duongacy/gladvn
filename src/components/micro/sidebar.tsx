@@ -8,9 +8,7 @@ const Sidebar = React.forwardRef<
   HTMLDivElement,
   React.ComponentProps<"div"> & {
     defaultState?: "expanded" | "collapsed";
-    /** Width in pixels when expanded. Default: 256 (= w-64) */
     expandedWidth?: number;
-    /** Width in pixels when collapsed. Default: 56 (= w-14) */
     collapsedWidth?: number;
   }
 >(
@@ -24,22 +22,29 @@ const Sidebar = React.forwardRef<
     },
     ref,
   ) => {
-    
-    const handleTransitionStart = (
-      e: React.TransitionEvent<HTMLDivElement>,
-    ) => {
-      if (e.propertyName === "width")
-        e.currentTarget.style.willChange = "width";
-    };
-    const handleTransitionEnd = (e: React.TransitionEvent<HTMLDivElement>) => {
-      if (e.propertyName === "width") e.currentTarget.style.willChange = "auto";
-    };
+    const handleTransitionStart = React.useCallback(
+      (e: React.TransitionEvent<HTMLDivElement>) => {
+        if (e.propertyName === "width") {
+          e.currentTarget.style.willChange = "width";
+        }
+      },
+      [],
+    );
+
+    const handleTransitionEnd = React.useCallback(
+      (e: React.TransitionEvent<HTMLDivElement>) => {
+        if (e.propertyName === "width") {
+          e.currentTarget.style.willChange = "auto";
+        }
+      },
+      [],
+    );
 
     return (
-      
       <div
         ref={ref}
         role="navigation"
+        data-slot="sidebar"
         aria-expanded={defaultState === "expanded"}
         style={
           {
@@ -48,12 +53,12 @@ const Sidebar = React.forwardRef<
           } as React.CSSProperties
         }
         className={cn(
-          "group shrink-0 h-full overflow-hidden border-r border-r-border bg-sidebar text-sidebar-foreground",
-          "transition-[width,border-width] duration-[400ms]",
-          "data-[state=expanded]:w-[var(--sb-expanded)]",
-          "data-[state=collapsed]:w-[var(--sb-collapsed)]",
+          "group h-full shrink-0 overflow-hidden border-r border-r-neutral-200 bg-neutral-50 text-neutral-900 dark:border-r-neutral-800 dark:bg-neutral-900 dark:text-neutral-100",
+          "transition-[width,border-width] duration-300 motion-reduce:transition-none",
+          "data-[state=expanded]:w-(--sb-expanded)",
+          "data-[state=collapsed]:w-(--sb-collapsed)",
           {
-            "data-[state=collapsed]:border-r-0": collapsedWidth === 0
+            "data-[state=collapsed]:border-r-0": collapsedWidth === 0,
           },
           className,
         )}
@@ -61,7 +66,6 @@ const Sidebar = React.forwardRef<
         onTransitionStart={handleTransitionStart}
         onTransitionEnd={handleTransitionEnd}
       >
-        {/* Inner: ALWAYS expandedWidth. Never relayouts. Clipped by outer overflow-hidden. */}
         <div
           className="flex h-full flex-col p-2"
           style={{ width: `${expandedWidth}px` }}
@@ -73,9 +77,6 @@ const Sidebar = React.forwardRef<
 );
 Sidebar.displayName = "Sidebar";
 
-// ─────────────────────────────────────────────────────────────────────────────
-// 2. SidebarLogo
-// ─────────────────────────────────────────────────────────────────────────────
 const SidebarLogo = React.forwardRef<
   HTMLDivElement,
   React.ComponentProps<"div"> & {
@@ -86,20 +87,20 @@ const SidebarLogo = React.forwardRef<
   return (
     <div
       ref={ref}
+      data-slot="sidebar-logo"
       className={cn(
-        "flex h-12 items-center overflow-hidden text-sidebar-foreground",
+        "flex h-12 items-center overflow-hidden text-neutral-900 dark:text-neutral-100",
         className,
       )}
       {...props}
     >
-      {/* Icon container width matches collapsed sidebar width — reads CSS var from parent */}
       <div
         className="flex shrink-0 items-center justify-center"
         style={{ width: "calc(var(--sb-collapsed) - 16px)" }}
       >
         {icon}
       </div>
-      <span className="whitespace-nowrap font-semibold transition-opacity group-data-[state=collapsed]:opacity-0 group-data-[state=collapsed]:duration-[80ms] group-data-[state=expanded]:duration-[200ms] group-data-[state=expanded]:delay-[300ms]">
+      <span className="font-semibold whitespace-nowrap transition-opacity group-data-[state=collapsed]:opacity-0 group-data-[state=collapsed]:duration-75 group-data-[state=expanded]:delay-200 group-data-[state=expanded]:duration-200">
         {text}
       </span>
     </div>
@@ -107,9 +108,6 @@ const SidebarLogo = React.forwardRef<
 });
 SidebarLogo.displayName = "SidebarLogo";
 
-// ─────────────────────────────────────────────────────────────────────────────
-// 3. SidebarLabel
-// ─────────────────────────────────────────────────────────────────────────────
 const SidebarLabel = React.forwardRef<
   HTMLDivElement,
   React.ComponentProps<"div"> & {
@@ -120,21 +118,20 @@ const SidebarLabel = React.forwardRef<
   return (
     <div
       ref={ref}
+      data-slot="sidebar-label"
       className={cn(
-        "flex h-10 items-center overflow-hidden text-sm text-sidebar-foreground",
-        "hover:bg-sidebar-accent hover:text-sidebar-accent-foreground cursor-pointer rounded-md",
+        "flex h-10 cursor-pointer items-center overflow-hidden rounded-md text-sm text-neutral-700 transition-colors hover:bg-neutral-200/60 hover:text-neutral-900 dark:text-neutral-300 dark:hover:bg-neutral-800 dark:hover:text-neutral-100",
         className,
       )}
       {...props}
     >
-      {/* Icon container width matches collapsed sidebar width — reads CSS var from parent */}
       <div
         className="flex shrink-0 items-center justify-center [&>svg]:size-4"
         style={{ width: "calc(var(--sb-collapsed) - 16px)" }}
       >
         {icon}
       </div>
-      <span className="whitespace-nowrap transition-opacity group-data-[state=collapsed]:opacity-0 group-data-[state=collapsed]:duration-[80ms] group-data-[state=expanded]:duration-[200ms] group-data-[state=expanded]:delay-[300ms]">
+      <span className="whitespace-nowrap transition-opacity group-data-[state=collapsed]:opacity-0 group-data-[state=collapsed]:duration-75 group-data-[state=expanded]:delay-200 group-data-[state=expanded]:duration-200">
         {text}
       </span>
     </div>
@@ -142,9 +139,6 @@ const SidebarLabel = React.forwardRef<
 });
 SidebarLabel.displayName = "SidebarLabel";
 
-// ─────────────────────────────────────────────────────────────────────────────
-// 4. SidebarMenuItemList
-// ─────────────────────────────────────────────────────────────────────────────
 const SidebarMenuItemList = React.forwardRef<
   HTMLDivElement,
   React.ComponentProps<"div">
@@ -152,6 +146,7 @@ const SidebarMenuItemList = React.forwardRef<
   return (
     <div
       ref={ref}
+      data-slot="sidebar-menu-item-list"
       className={cn("flex flex-col gap-1", className)}
       {...props}
     />
@@ -159,9 +154,6 @@ const SidebarMenuItemList = React.forwardRef<
 });
 SidebarMenuItemList.displayName = "SidebarMenuItemList";
 
-// ─────────────────────────────────────────────────────────────────────────────
-// 5. SidebarMenuItem
-// ─────────────────────────────────────────────────────────────────────────────
 const SidebarMenuItem = React.forwardRef<
   HTMLDivElement,
   React.ComponentProps<"div"> & {
@@ -171,16 +163,15 @@ const SidebarMenuItem = React.forwardRef<
   return (
     <div
       ref={ref}
+      data-slot="sidebar-menu-item"
       className={cn(
-        "flex h-8 items-center pr-4 text-sm text-sidebar-foreground/70",
-        "hover:bg-sidebar-accent hover:text-sidebar-accent-foreground cursor-pointer rounded-md",
+        "flex h-8 cursor-pointer items-center rounded-md pr-4 text-sm text-neutral-600 transition-colors hover:bg-neutral-200/60 hover:text-neutral-900 dark:text-neutral-400 dark:hover:bg-neutral-800 dark:hover:text-neutral-100",
         className,
       )}
-      // Indent aligns with label text, which starts after the icon column (--sb-collapsed wide)
       style={{ paddingLeft: "calc(var(--sb-collapsed) - 16px)" }}
       {...props}
     >
-      <span className="whitespace-nowrap transition-opacity group-data-[state=collapsed]:opacity-0 group-data-[state=collapsed]:duration-[80ms] group-data-[state=expanded]:duration-[200ms] group-data-[state=expanded]:delay-[300ms]">
+      <span className="whitespace-nowrap transition-opacity group-data-[state=collapsed]:opacity-0 group-data-[state=collapsed]:duration-75 group-data-[state=expanded]:delay-200 group-data-[state=expanded]:duration-200">
         {text}
       </span>
     </div>
@@ -188,15 +179,11 @@ const SidebarMenuItem = React.forwardRef<
 });
 SidebarMenuItem.displayName = "SidebarMenuItem";
 
-// ─────────────────────────────────────────────────────────────────────────────
-// 6. Imperative Toggle Hook
-// ─────────────────────────────────────────────────────────────────────────────
 export function useSidebarToggle(
   initialState: "expanded" | "collapsed" = "expanded",
   onStateChange?: (state: "expanded" | "collapsed") => void,
 ) {
   const sidebarRef = React.useRef<HTMLDivElement>(null);
-  // Stable ref so setSidebarState callback never goes stale even if caller's onStateChange changes
   const onStateChangeRef = React.useRef(onStateChange);
   React.useEffect(() => {
     onStateChangeRef.current = onStateChange;
@@ -236,5 +223,5 @@ export {
   SidebarLabel,
   SidebarLogo,
   SidebarMenuItem,
-  SidebarMenuItemList
+  SidebarMenuItemList,
 };

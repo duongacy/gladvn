@@ -27,7 +27,10 @@ describe("Badge", () => {
     );
     const outlineBadge = screen.getByTestId("badge-outline-destructive");
     
-    expect(outlineBadge).toHaveClass("border-destructive", "text-destructive");
+    expect(outlineBadge).toHaveClass(
+      "border-destructive-300",
+      "text-destructive-700",
+    );
 
     rerender(
       <Badge variant="soft" color="success" data-testid="badge-soft-success">
@@ -35,7 +38,7 @@ describe("Badge", () => {
       </Badge>,
     );
     const softBadge = screen.getByTestId("badge-soft-success");
-    expect(softBadge).toHaveClass("bg-success/15", "text-success");
+    expect(softBadge).toHaveClass("bg-success-50", "text-success-700");
   });
 
   it("[3C.10-03] [P1] supports polymorphism via render prop", () => {

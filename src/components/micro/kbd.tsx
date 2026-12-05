@@ -1,23 +1,13 @@
-/**
- * ✅ AUDITED & REFACTORED
- * - Design System Compliant (22 Commandments)
- * - WCAG AAA/AA
- * - Form Control Parity
- * - CSS Delegated Logic
- */
+import * as React from "react";
+
 import { cn } from "../../lib/utils";
 
-/**
- * @description Displays a keyboard shortcut.
- * @example
- * <Kbd>⌘K</Kbd>
- */
 function Kbd({ className, ...props }: React.ComponentProps<"kbd">) {
   return (
     <kbd
       data-slot="kbd"
       className={cn(
-        "pointer-events-none inline-flex h-5 w-fit min-w-5 items-center justify-center gap-1 rounded-sm bg-muted px-1 font-sans text-xs font-medium text-muted-foreground select-none in-data-[slot=tooltip-content]:bg-background/20 in-data-[slot=tooltip-content]:text-background dark:in-data-[slot=tooltip-content]:bg-background/10 [:where(&>svg)]:size-3",
+        "pointer-events-none inline-flex h-5 w-fit min-w-5 items-center justify-center gap-1 rounded-sm border border-neutral-200 bg-neutral-100 px-1 font-sans text-xs font-medium text-neutral-600 select-none dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-300 [:where(&>svg)]:size-3",
         className,
       )}
       {...props}

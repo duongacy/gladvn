@@ -2,11 +2,6 @@ import { Separator as SeparatorPrimitive } from "@base-ui/react/separator";
 
 import { cn } from "../../lib/utils";
 
-/**
- * @description Visually or semantically separates content.
- * @example
- * <Separator orientation="vertical" />
- */
 function Separator({
   className,
   orientation = "horizontal",
@@ -17,7 +12,7 @@ function Separator({
       data-slot="separator"
       orientation={orientation}
       className={cn(
-        "shrink-0 bg-border data-[orientation=horizontal]:h-px data-[orientation=vertical]:w-px",
+        "shrink-0 bg-neutral-200 dark:bg-neutral-800 data-[orientation=horizontal]:h-px data-[orientation=vertical]:w-px",
         className,
       )}
       {...props}

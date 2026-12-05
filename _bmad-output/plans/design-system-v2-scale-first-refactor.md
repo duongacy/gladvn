@@ -2,7 +2,7 @@
 
 **Role:** Principal Design System Engineer responsible for upgrading `@gladvn` across `src/styles/*`, `src/components/micro/*`, `src/components/macro/*`, `src/components/blocks/*`, `app/*`, and test suites.
 **Baseline Branch:** `main` (`v0.2.72`)
-**Status:** In Progress (2 / 31 batches completed)
+**Status:** In Progress (3 / 31 batches completed)
 
 ---
 
@@ -151,7 +151,7 @@ Every single file in `src/components/micro/*` and `src/components/macro/*` must 
 - [x] **Batch 0.2 — Token & Global CSS Refactor:** Rebuild `src/styles/tokens.css` (single `:root` with 8 × 11 OKLCH scales, fonts, `--radius`; remove `.light`, `.dark`, `--sidebar-*`, `--chart-*`, semantic surface/foreground vars); update `src/styles/gladvn.css` (map 8 × 11 scales into `@theme inline`, keep `@custom-variant dark` and accordion keyframes, remove landing animations, **no** global `@layer base` border reset); update `app/index.css` to `var(--neutral-*)` for light and `.dark`.
 
 ### Phase 1 — 54 Micro Components (11 Batches + Unit Tests)
-- [ ] **Batch 1.1 — Core Actions & Inline (5):** `button.tsx`, `badge.tsx`, `kbd.tsx`, `separator.tsx`, `spinner.tsx` (+ related `*.test.tsx`).
+- [x] **Batch 1.1 — Core Actions & Inline (5):** `button.tsx`, `badge.tsx`, `kbd.tsx`, `separator.tsx`, `spinner.tsx` (+ related `*.test.tsx`).
 - [ ] **Batch 1.2 — Structural & Layout (5):** `card.tsx`, `aspect-ratio.tsx`, `collapsible.tsx`, `direction.tsx`, `theme-provider.tsx` (+ related `*.test.tsx`).
 - [ ] **Batch 1.3 — Form Controls I (5):** `label.tsx`, `field.tsx`, `input.tsx`, `textarea.tsx`, `input-group.tsx` (+ related `*.test.tsx`).
 - [ ] **Batch 1.4 — Form Controls II (5):** `checkbox.tsx`, `radio-group.tsx`, `switch.tsx`, `slider.tsx`, `input-otp.tsx` (+ related `*.test.tsx`).
